@@ -368,3 +368,6 @@ The owner reported the property screen «Ваша Власність» (F4): "pr
 
 ## R71 — 2026-12-02 — No absolute paths or personal details in the repository
 The owner, on a local path in binding.md: "absolute path or any personal details like this is forbidden". The repository (public since R62) holds no absolute paths and no personal details (user names, home folders, e-mail addresses, machine names). Paths are written relative to the repository or with placeholders (`<root>`, `<roles>`, `<scratch>`, `<skills>`, `~`, defined in binding.md). The owner's chosen public credit (R46, R59) is not a personal detail in this sense. Existing tracked files were cleaned on 2026-12-02; the git history is not rewritten (R65).
+
+## R72 — 2026-12-02 — The public history becomes one beta-release commit
+The owner asked to clean the public history of security risks and personal details. Options offered: rewrite with citation fixes, rewrite leaving citations stale, squash to one commit, or no rewrite. Owner answer: "squash and say it as beta-release"; e-mail: "Keep the Gmail". The public `main` was replaced by one commit, «Komersant: beta release», tagged `v1.0.0-beta.1`, and force-pushed. The 1801-commit development history is kept privately (a local bundle and the local branch `history-before-beta`); commit IDs cited in tracker/ refer to it.
