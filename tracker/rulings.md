@@ -371,3 +371,6 @@ The owner, on a local path in binding.md: "absolute path or any personal details
 
 ## R72 — 2026-12-02 — The public history becomes one beta-release commit
 The owner asked to clean the public history of security risks and personal details. Options offered: rewrite with citation fixes, rewrite leaving citations stale, squash to one commit, or no rewrite. Owner answer: "squash and say it as beta-release"; e-mail: "Keep the Gmail". The public `main` was replaced by one commit, «Komersant: beta release», tagged `v1.0.0-beta.1`, and force-pushed. The 1801-commit development history is kept privately (a local bundle and the local branch `history-before-beta`); commit IDs cited in tracker/ refer to it.
+
+## R73 — 2026-12-02 — Yes/no prompts say what "no" is
+The owner: "in some messages like restaraunt we saying that 1-yes, but not saying how to skip. worth fixing?" In the original any key but 1 (and Y) answers no, but the prompt shows only «[1 - так]». The coordinator proposed «[1 - так, інше - ні]» as the shortest clear wording. Owner: "agree". The three uk strings (the shared tail str_0000_293e and the full questions str_0000_431c and str_05d0_12b8) change to that form; behaviour is unchanged. A departure (KOM-346).
