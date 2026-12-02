@@ -1,0 +1,60 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+DS:48F2	crt_window_min_x	byte (Crt WindMin x, 0-based)	0ab6e: read +1 in FillWindowChars; Crt contract re/decomp/rtl.md (Crt state DS:48F2/48f3)
+DS:48F3	crt_window_min_y	byte (Crt WindMin y, 0-based)	0AB6:0017, same
+DS:48F4	crt_window_max_x	byte (Crt WindMax x, 0-based)	0AB6:0020, same
+DS:48F5	crt_window_max_y	byte (Crt WindMax y, 0-based)	0AB6:0029, same
+DS:1D0F	last_key	byte	0AB6:089D, 0b731: stored from U0DB6.proc_01e4 (ReadKeyExt); 0AB6:0BD4 compares with 0xd3
+DS:4694	player_count	byte	0AB6:0DF0, 0AB6:0F27, 0AB6:109D, 0bc00: upper bound of every 1..n player loop (set outside range, ? by DC1-4)
+DS:4695	player_idx	byte	loop variable of the player loops 1..player_count (0AB6:0DFD, 0AB6:0F37, 0AB6:10AD); also the index used by U0DB6.proc_0fd1 (0DB6:0FDF)
+DS:468C	loop_i	byte	global loop counter shared by Intro, InitRandomGameData (63 uses in range) and U0DB6 helpers (0fd1: 0DB6:106F)
+DS:468D	intro_flag_468d?	byte	0b5a2: set to 1 in Intro, never read in range; purpose unknown (Open question)
+DS:4699	intro_boxes_colored	Boolean	0AB6:08B2 := 1, 0AB6:09C4 := 0 around the box loop; read by U0DB6.proc_0662 (0DB6:06A5-06D9): while set, text colour is x1 div 4 + 1 and background x1 div 4
+DS:469C	intro_flag_469c?	byte	0AB6:085C := 0 at the start of Intro, never read in range; purpose unknown (Open question)
+DS:469E	sound_enabled?	Boolean	0AB6:0964, 0AB6:0AA9, 0AB6:0AC0, 0AB6:0B17 gate the Sound/Delay calls; 0AB6:0A4C := 1; 0AB6:0B83 := 0; 0AB6:0BE1 := (key <> 0xd3); name ? (guess from use, Open question 12); MAIN sets it to 0 at 0000:5B1A before calling proc_084d
+DS:46A1	cmr_file_open	Boolean	set by U0DB6.proc_5488 (13021, 13028) after opening comcase.cmr; tested 0AB6:0B7C
+DS:46A2	intro_text	string[80]	StrStore maxlen 0x50 at 0AB6:08E4, 0AB6:09DC; chars indexed at 0AB6:0A92, 0AB6:0BAC
+DS:4874	intro_tick	word	0AB6:0A49 := 0; 0AB6:0B6D inc; 0AB6:0B74 compare 0x1f3; 0AB6:0B8D := 0x1f4
+DS:4672	game_speed_divisor	word (array base: [p] at 4672+2p is birthday_day?, see 4674)	0AB6:1021 := 2 (DR-1 F11 a: seconds divisor of the tick); [di+4672] with di=2p at 0AB6:12A7, 0AB6:12C2
+DS:4674	birthday_day?	array[1..player_count] of word (starts at 4674; element 0 is DS:4672) [extent inferred by implementer]	0AB6:12A5-12A7: = proc_19c0(0x1c) if DS:467C[p]=2 else proc_19c0(0x1e); name ? (Open question 12)
+DS:467C	birthday_month?	array[1..player_count] of word, DS:467C+2p (? element 0 at 467c is unused) [extent inferred by implementer]	0bddc: := U0DB6.proc_19c0(12) = Random(12)+1; 0AB6:128B compares with 2; name ? (guess from the month/day pairing, Open question 12)
+DS:4480	rate_a?	Real	0AB6:0D73-0D87: (Random(15)+7)/100.0, range 0.07..0.21; ? meaning (an interest/rate), see Open questions
+DS:4486	rate_b?	Real	0AB6:0D8B-0DB0: (Random(7)+1)/100.0, range 0.01..0.07; ? meaning
+DS:44CE	base_x?	Real	0b927: 200+Random(200); read at 0AB6:118E and by proc_12f1 (0DB6:1323) and proc_0fd1 context; ? meaning
+DS:44D4	per_player_real?	array[0..player_count] of Real (6*(n+1) bytes, starts 44d4) [extent inferred by implementer]	[0] = 20+Random(20) at 0AB6:0DE5; [p] = Sqr(Ln(Random*50000+50000)/3) at 0AB6:0E51; element 1 is DS:44DA, read at 0AB6:0E6A; ? meaning
+DS:44B6	total_a?	Real	0ba09: per_player_real?[1]*Random/4 + per_player_real?[1]/4; ? meaning
+DS:449E	rand_a?	Real	0bb98: Random(3)+1 as Real; ? meaning
+DS:4688	word_4688?	word	0bbaf: Random(10)+8; ? meaning
+DS:468A	word_468a?	word	0bbbe: Random(10)+8; ? meaning
+DS:4691	byte_4691?	byte	0bbcd: Random(50)+50; ? meaning
+DS:4692	byte_4692?	byte	0bbdc: Random(50)+50; ? meaning
+DS:3FF3	flags_3ff3?	array[0..11] of byte (12 bytes) [extent inferred by implementer]	0bbf1: zeroed for i=0..11; ? meaning
+DS:3FFA	pr_3ffa?	array[1..player_count] of Real (starts 3ffa+6p, 6*5 bytes assumed) [extent inferred by implementer]	0AB6:10C5-10D1: zeroed
+DS:4018	pr_4018?	array[1..player_count] of Real (starts 4018+6p) [extent inferred by implementer]	0AB6:10E6-10F2: zeroed
+DS:401E	debt_balance	array[1..12, 1..5] of Real, element (i,p) at DS:401E+30i+6p, first used element DS:4042 [extent inferred by implementer]	0AB6:0F97-0FA3: zeroed for i = 1..12, p = 1..player_count; hold_* names ? (Open question 12)
+DS:4186	credit_balance	array[1..12, 1..5] of Real, element (i,p) at DS:4186+30i+6p, first used element DS:41AA (0AB6:0FB8-0FC6: di = 0x1e*i + 6*p) [extent inferred by implementer]	0AB6:0FC6-0FD2: zeroed; name ? (Open question 12)
+DS:403B	flag_403b?	array[1..player_count] of byte [extent inferred by implementer]	0be2d: := 0
+DS:430C	credit_rate	array[1..12, 1..5] of byte, element (i,p) at DS:430C+5i+p, first used element DS:4312 [extent inferred by implementer]	0bb4d: zeroed; name ? (Open question 12)
+DS:4348	debt_rate	array[1..12, 1..5] of byte, element (i,p) at DS:4348+5i+p, first used element DS:434E [extent inferred by implementer]	0bb67: zeroed; name ? (Open question 12)
+DS:437E	debt_due_day	array[1..12, 1..5] of word, element (i,p) at DS:437E+10i+2p, first used element DS:438A [extent inferred by implementer]	0bad6: zeroed; name ? (Open question 12)
+DS:43F6	credit_due_day	array[1..12, 1..5] of word, element (i,p) at DS:43F6+10i+2p, first used element DS:4402 [extent inferred by implementer]	0bab9: zeroed; name ? (Open question 12)
+DS:44C2	tbl_c2_value?	Real	0bd90: := DS:45E4[6*kind_a?[p]]
+DS:44C8	tbl_c8_value?	Real	0bdbe: := DS:4626[6*kind_b?[p]]
+DS:44DA	per_player_real_1?	Real (= element 1 of DS:44D4)	0AB6:0E6A, 0b9ea: scalar read of element 1
+DS:44F2	pr_44f2?	array[1..player_count] of Real (6p) [extent inferred by implementer]	0bd29: pr_4510?[p]*base_x? + Random(20000) + 20000.0
+DS:4510	pr_4510?	array[1..player_count] of Real (6p) [extent inferred by implementer]	0bc80: 50+Random(50) as Real
+DS:452E	pr_452e?	array[1..player_count] of Real (6p) [extent inferred by implementer]	0bcb4: 150+Random(150) as Real
+DS:455A	oil_price_history	array[1..12] of Real (6i) [extent inferred by implementer]	0ba7b: 20+Random(20) as Real; ? name and meaning (Open question 12); 12 = goods count is inferred from the loop bound 0xc
+DS:45A2	land_price_history	array[1..12] of Real (6i) [extent inferred by implementer]	0ba47: 200+Random(200) as Real; ? name and meaning (Open question 12)
+DS:45E4	tbl_45e4?	array[1..7] of Real (6k, filled elsewhere) [extent inferred by implementer]	read 0AB6:1224 with k = kind_a?[p]; not initialised in range (> DS:1D10)
+DS:4626	tbl_4626?	array[1..7] of Real (6k, filled elsewhere) [extent inferred by implementer]	read 0AB6:1252 with k = kind_b?[p]
+DS:4878	kind_a?	array[1..player_count] of byte [extent inferred by implementer]	0bd48: Random(7)+1
+DS:487E	kind_b?	array[1..player_count] of byte [extent inferred by implementer]	0bd5f: Random(7)+1
+DS:00FC	intro_tune_notes	array[1..12] of byte (elements at DS:00FC..0107 = 1,3,5,3,5,6,5,6,8,8,5,1; settled, spec table 6 and re/globals.tsv)	0AB6:0972, 0b631: [di+0xfb] indexed by loop_i; bytes read from re/image.bin
+DS:0101	intro_box_text	array[1..3] of string[6] (7-byte slots; DS:0108 ' Rada ', DS:010F ' (c) ', DS:0116 ' 1991 ') [extent inferred by implementer]	0AB6:08CC-08E4: ds:0x101 + 7*i, i = 1..3
+DS:011E	key_labels	array[0..5] of string[3] (4-byte slots): ' F1',' F2',' F3',' F4',' F9','Esc' [extent inferred by implementer]	0b83a: DS:011E + 4i
+DS:0136	menu_names	array[0..5] of string[10] (11-byte slots): 'Банк ','Рынок ','Биржа ','Хозяйство ','Секретарь ','Выход ' [extent inferred by implementer]	0b892: DS:0136 + 11i
+DS:0178	frame_chars	array[0..2] of 6 bytes (stride 6; spec table 10, re/globals.tsv); style [0] = 1,9,18,27,40,54 at DS:0178..017d is the F-key bar column set	0AB6:0CC2, 0AB6:0D06, 0b866: [di+0x178]; U0DB6.DrawFrame (proc_04ab) reads the same table with stride 6 ([48e8*6+178], 0DB6:04D7, 0DB6:0502; 0DB6:04C8..0DB6:04D7 (lin 0E028..0E037) shl/mov/shl/add = x6), so one table and style 0 is the F-key bar columns
+DS:1C54	note_freq	array[1..9] of Real48 (base 1C4E, element k at 1C4E+6k; [1]=32.703 .. [7]=2093.0, [8]=4186.0, [9]=8372.02 Hz, doubling; spec table 39, re/globals.tsv)	0b68d: [di+1c4e] with di = 6*tune_pos (tune_pos 2..5); values decoded with real48.py --bytes
+DS:1C60	c3_base_freq	Real = 130.8127826503478 (note_freq[3])	0AB6:098E, 0b64d: RealMul operand
+DS:1C8A	semitone_ratio	array[1..12] of Real48 (base 1C84, element k at 1C84+6k; DS:1C8A = 1.0, DS:1C90 = 1.0595 ... 2^((k-1)/12); spec table 40, re/globals.tsv); 1C84 itself is note_freq[9], not a ratio	0AB6:0982, 0b641: [di+1c84] with di = 6*intro_tune_notes[...]
+DS:1C96	d_ratio	Real = 1.1224620483098988 (semitone_ratio[3])	0b699: second RealMul operand

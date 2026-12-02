@@ -1,0 +1,23 @@
+dosbox-x: DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.
+COMERSNT.EXE sha256: f1fdc7285db37f852f38ec0a3e7658596405b189eff8628dfb31dde0d38d1b3a
+VCLOCK.COM sha256: 8cfed9bb069fbe22b042c33c47ea257e5358825166dcc2863c25c7acfb6cdb74
+clock: VCLOCK, starts 12:00:00.00, date 1991-09-27, +37 hundredths per INT 16h AH=00h key read
+seed: ea563412 (4 bytes written in this order to DS:1D08 at every Randomize return)
+keys: fed by VCLOCK (no typing)
+peer check 0.07 s
+BPINT 21 2C sent 0.10 s after the peer check
+intro Randomize stop seen 1.45 s after the peer check
+code segment 1d1c
+DS 1ee3
+randomize hit 1 at 2.4 s: seed read before 000c0000, set ea563412, stop 0.3 s
+randomize hit 2 at 7.2 s: seed read before 000c4a00, set ea563412, stop 0.2 s
+feed: 363 keys from VCLOCK.COM, a stop at every key read (BPINT 16 00), dump k after k keys; longest stop 0.9 s
+host: Mac16,8, macOS 27.0.1; start 2026-12-01 03:57:14 load { 5.45 10.21 13.39 }; end 04:05:45 load { 6.85 6.77 10.08 } (load averages 1/5/15 min)
+run time: run 1 8 min 31 s (03:57:14 to 04:05:45), run 2 8 min 31 s, 363 keys, the restaurant music (all four blocks) included
+route (coordinator Q2): E25's invitation on 23-Jan, `1` at key 126 (dump 125); the stranger («Чувак!», 879 barrels at 11, dump 127) is bought, `1` at key 129 (dump 128); the police (dump 157) is asked for a court, `1` at key 158. The first 136 keys are the keys of KOM-184's events-oilshock-ea563412
+target: the court verdict, predicted 6-Mar-2000 at dump 357 («дело выграно», str_05d0_13ca); fired on 6-Mar-2000 at dump 357, costs «Судебные издержки составили 10 Гроблей» at 358 (events.md E27: value 0, so the costs are exactly 10.0). On the way: police, stolen oil seized, 29-Jan (157); «Мы приняли дело на рассмотрение» 6-Feb (200); also E17 oil shock 24-Jan (131-132), income tax at the January month end (173), E11 debts branch 5-Feb (195-196), tax-rate decree 5-Mar (352)
+final check: run 2's `final` file was the wrong screen (the runner took the last file in text order, 99.txt), so run 2 reported a mismatch; final.txt is now screen 363 of run 1, and run 2's screen 363 is byte-identical to it (`cmp`), as `diff -r` of all screens also shows
+corrective runs: none
+records: the full records of both runs are in ~/work/agent-tmp/kom185-runs/events-stranger-ea563412/run1/record and run2/record; this directory keeps only the dumps and screens expect.tsv cites and the last (363) (ST6's rule, KOM-179 Q2)
+host load: the 1-minute load was 5 to 20 during the window (the host lines of meta.txt and meta-run2.txt of the five runs); no other agent of this project ran (coordinator's stand window), `pgrep -lf dosbox-x` found nothing before each run; the dumps and screens of both runs are identical (`diff -r`)
+expect.tsv: written by a scratch script (KOM-185, R11 item 4; a copy of KOM-184's) from run 1's screens and dumps: the panel (date, weekday, account, BC) at the first main screen, the target and the last dump; every box line from the first main screen on under the catalogue id it starts with, cited at the first dump it shows; a typed prompt's row is what follows its colon; the memdumps at every cited dump; lines that are not a whole field are left out and named in PR-185

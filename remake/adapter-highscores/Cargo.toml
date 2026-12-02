@@ -1,0 +1,10 @@
+[package]
+name = "adapter-highscores"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+app = { path = "../app" }
+domain = { path = "../domain" }
+rec = { path = "../../tools/rec" }
+libc = "0.2"

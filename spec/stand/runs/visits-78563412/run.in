@@ -1,0 +1,21 @@
+# KOM-249 ST9: the visits recording, one player, seed 78563412 (LongInt 12345678), from the start to the quit advert's last key wait (217 keys, 1-Jan-2000 to 2-Feb-2000)
+seed 78563412
+clock vclock
+feed
+final final.txt
+memdump DS:44F8 6 cash
+memdump DS:44DA 6 bc
+memdump DS:4534 6 oil
+memdump DS:4516 6 land
+memdump DS:03BE 1 hosp
+memdump DS:03A2 8 date
+memdump DS:4879 1 car
+memdump DS:487F 1 rooms
+memdump DS:44C2 6 carvalue
+memdump DS:44C8 6 housevalue
+memdump DS:44CE 6 landprice
+memdump DS:44D4 6 oilprice
+memdump DS:469B 1 exclosed
+memdump DS:440C 2 dueday
+memdump DS:4697 1 carins
+keys enter 2 enter 1 enter a enter space space space f3 space f2 down down down down down down enter 1 f2 right down down down down down down enter space f3 space f3 z 1 0 enter f3 n 1 0 enter f4 z 5 enter f4 n 5 enter f4 a f3 space f2 enter space f1 space 1 1 0 0 0 enter 1 enter space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space f9 space A enter space esc 1 space space space

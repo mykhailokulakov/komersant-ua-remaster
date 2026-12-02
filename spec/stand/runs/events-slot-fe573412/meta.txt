@@ -1,0 +1,23 @@
+dosbox-x: DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.
+COMERSNT.EXE sha256: f1fdc7285db37f852f38ec0a3e7658596405b189eff8628dfb31dde0d38d1b3a
+VCLOCK.COM sha256: c16f9360a6f81a37cb2676031409e733a0ff18007bc7faca487b11027d5636ca
+clock: VCLOCK, starts 12:00:00.00, date 1991-09-27, +37 hundredths per INT 16h AH=00h key read
+seed: fe573412 (4 bytes written in this order to DS:1D08 at every Randomize return)
+keys: fed by VCLOCK (no typing)
+peer check 0.09 s
+BPINT 21 2C sent 0.10 s after the peer check
+intro Randomize stop seen 1.48 s after the peer check
+code segment 1cff
+DS 1ec6
+randomize hit 1 at 2.5 s: seed read before 000c0000, set fe573412, stop 0.3 s
+randomize hit 2 at 6.2 s: seed read before 000c4a00, set fe573412, stop 0.2 s
+feed: 136 keys from VCLOCK.COM, a stop at every key read (BPINT 16 00), dump k after k keys; longest stop 0.6 s
+host: Mac16,8, macOS 27.0.1; start 2026-12-01 03:51:46 load { 11.98 14.41 15.50 }; end 03:54:26 load { 11.10 13.78 15.10 } (load averages 1/5/15 min)
+run time: run 1 2 min 40 s (03:51:46 to 03:54:26), run 2 2 min 41 s, 136 keys, the spin and the win tune included
+answers (coordinator Q4): the casino of Saturday 22-Jan (dump 125): `f1` at key 126; the bet `1 0 enter` at keys 127-129 (10); `space` at key 130 closes the result; `0 enter` at keys 131-132 ends the slot loop (casino.md C5); `1` at key 133 answers «Крупье». The seed draws the 5% joke box at the start, so the script has one `enter` more at key 4
+target: a slot win, str_0db6_3312 «ВАШ ВЫИГРЫШ», predicted 22-Jan-2000 at dump 129; fired on 22-Jan-2000 at dump 129, «20 Гроблей» on a bet of 10 (1:2), balance 35243 before (126) and 35253 after (130)
+final check: run 2's `final` file was the wrong screen (the runner took the last file in text order, 99.txt), so run 2 reported a mismatch; final.txt is now screen 136 of run 1, and run 2's screen 136 is byte-identical to it (`cmp`), as `diff -r` of all screens also shows
+corrective runs: none
+records: the full records of both runs are in ~/work/agent-tmp/kom185-runs/events-slot-fe573412/run1/record and run2/record; this directory keeps only the dumps and screens expect.tsv cites and the last (136) (ST6's rule, KOM-179 Q2)
+host load: the 1-minute load was 5 to 20 during the window (the host lines of meta.txt and meta-run2.txt of the five runs); no other agent of this project ran (coordinator's stand window), `pgrep -lf dosbox-x` found nothing before each run; the dumps and screens of both runs are identical (`diff -r`)
+expect.tsv: written by a scratch script (KOM-185, R11 item 4; a copy of KOM-184's) from run 1's screens and dumps: the panel (date, weekday, account, BC) at the first main screen, the target and the last dump; every box line from the first main screen on under the catalogue id it starts with, cited at the first dump it shows; a typed prompt's row is what follows its colon; the memdumps at every cited dump; lines that are not a whole field are left out and named in PR-185

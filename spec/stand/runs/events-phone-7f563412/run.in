@@ -1,0 +1,12 @@
+# KOM-184 ST7: E32 phone call with a deal; 1 at key 65 flies, the seven dial keys are space (fault F2), the joke box adds the enter at key 4; LongInt 1234567f; str_05d0_18da on 10-1-2000 after 66 keys; the script ends at the next day's first panel (71 keys)
+seed 7f563412
+clock vclock
+feed
+final final.txt
+memdump DS:44F8 6 cash
+memdump DS:44DA 6 bc
+memdump DS:4534 6 oil
+memdump DS:4516 6 land
+memdump DS:03BE 1 hosp
+memdump DS:03A2 8 date
+keys enter 2 enter enter 1 enter a enter space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space 1 space space space space space space

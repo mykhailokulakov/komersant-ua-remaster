@@ -1,0 +1,50 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+DS:03A1	last_result_row?	Byte	read at 0DB6:4196 (40cb) and compared with the row counter DS:468C; the row that is highlighted in the high-score table. Written elsewhere (not in range), meaning inferred from its use only
+DS:03A3	game_length_years?	Byte	0DB6:419F, 0DB6:5416; MAIN 0000:09C2 passes DS:03A3-1 to the table viewer (40cb) and 0000:0942 computes 12*DS:03A3 + month into DS:03C4. Meaning inferred; see Open question 7
+DS:03A4	day_of_month?	Word	written := 1 at 0DB6:5459 (4796); MAIN 0000:0933 sets it to 1 together with month increment
+DS:03A6	month	Word	written := 1 at 0DB6:5453 (4796); MAIN 0000:093E increments it, compares with 0Dh at 0000:0968
+DS:03A8	year	Word	incremented at 0DB6:5468 (4796); MAIN 0000:0AD1 compares it with 07D0h (2000) and takes it mod 5
+DS:0340	author_rows	array[1..4,1..19] of Byte	typed constant (name from spec/ds-typed-constants.md table 16, base 0340, address = base + 19*row + col); each byte + column index = a CP866 character (0DB6:5819..0DB6:581F); decoded text in dc12.notes.md
+DS:04DD	player_bankrupt?	array[player] of Byte	set := 1 at 0DB6:5444 (4796) for the current player; read at 0DB6:14C0, 0DB6:152B (148b); index is DS:4695 (1-based)
+DS:1705	car_name	array[0..] of string[12]	(base is element 0; spec/ds-typed-constants.md table 28 starts at element 1 = DS:1705) 13-byte records, 0DB6:48D5..12446 (record = 0Dh * car type); Write at 12447 with width 0
+DS:1C4E	note_freq	array[0..9] of Real48	(base is element 0; spec/comcase-cmr.md table 39 starts at element 1 = DS:1C54) 6-byte records indexed by octave; multiplied with DS:1C84[semitone] and rounded to give Sound(Hz): 0DB6:5632..0DB6:5641 (54d3), 0DB6:1986..0DB6:199A (194f)
+DS:1C8A	semitone_ratio	array[0..13] of Real48	(base is element 0; spec table 40 starts at element 1 = DS:1C8A) 6-byte records indexed by semitone; index 13 reads zero = rest (spec/comcase-cmr.md); see DS:1C4E
+DS:1D0F	last_key	Byte	scratch for the last key / dialog result: written at 0DB6:43B4, 0DB6:47EB, 0DB6:4856 and others
+DS:1D1A	screen_backdrop	array[1..2000] of Word	word at DS:1D18 + 2*cell is stored to B800:(2*cell-2) by 43ed (0DB6:4423, 0DB6:4431; B000 on a mono adapter, 0DB6:4445); cell = Cell(x,y) from 03dc; an uninitialised variable (offset above 1d10)
+DS:2CBA	screen_save_buffer	array[0..3999] of Byte	4000 bytes saved from / restored to B800:0000 with MoveNoOverlap, 0DB6:40E4, 0DB6:43CF, 0DB6:4863, 12114
+DS:3C5A	music_file	file	Assign/Reset/Eof/Read/Close at 0DB6:54A9..13078; record size 2 (13013)
+DS:3CDA	music_octave	Byte	rec[0] mod 10 (0DB6:5544); index into DS:1C4E (note_freq)
+DS:3CDB	music_semitone	Byte	rec[0] div 10 (0DB6:5552); index into DS:1C84 (semitone_ratio); later rotated with DS:4696 (0DB6:5685) and used as the animation colour
+DS:3CDC	music_gap	Byte	round(2^(rec[1] div 16) * 0.8) (0DB6:55AE); Delay at 0DB6:5785
+DS:3CDD	music_duration	Word	round(2^(rec[1] mod 16) * 0.8) (0DB6:55FB); Delay at 0DB6:5766, 0DB6:577A
+DS:3D34	high_score_table	array[1..15] of HighScoreRow (44 bytes)	0DB6:41C5 (40cb); record layout in spec/formats.md (FMT1)
+DS:4000	debt_total	array[player] of Real48 (owed TO the player; displaced base DS:3FFA)	6-byte stride from DS:4695; 0DB6:5080..0DB6:51E4 (4796): the money the player lent, scaled by Random(30)+30 percent, shown as "5. Долг без N процентов", added to money, cleared. Direction: MAIN 0000:1779 prints Вам должны with [di+3FFA] (H2-1)
+DS:4042	debt_balance	array[1..12] of array[player] of Real48 (month, player; displaced base DS:401E)	0DB6:5212..12d84: address 401e + 1Eh*k + 6*player, k = 1..12 (listing 0DB6:51F5..0DB6:5212), zeroed together with DS:3FFA (re/globals.tsv debt_balance)
+DS:448C	sale_proceeds	Real48	temp: proceeds of the item being sold (4796) and, in 4796 step 5, the Random(30)+30 percent
+DS:44C2	car_value	Real48	0DB6:488E..124e8: divided by the price ratio, added to money, zeroed. Index-free scalar for the current player (assumed)
+DS:44C8	house_value	Real48	0DB6:49BD..12608, same pattern
+DS:44CE	land_price	Real48	per-acre price; divided by the ratio at 0DB6:4D9C (4796). Name from "4. Земля - N акр. по price" at 0DB6:4F8A..0DB6:4FDA
+DS:44D4	oil_price_bc	array[0..5] of Real48; [0] = oil price, [1..5] = player BC	[0] read unindexed: per-barrel price; divided by the ratio at 0DB6:4AE3. Name from "3. Нефть - N Баррл. по price" at 0DB6:4CDC..0DB6:4D1E
+DS:44F2	player_money	array[player] of Real48	6-byte stride from DS:4695; negative means debt (0DB6:52A9 prints Abs); sales added at 0DB6:4956, 0DB6:4A7C, 0DB6:4CAB, 0DB6:4F64; compared with 0 after each step
+DS:4510	player_land	array[player] of Real48	acres; sold down at 0DB6:4EB9..0DB6:4EF0
+DS:452E	player_oil	array[player] of Real48	barrels; sold down at 0DB6:4C00..12797
+DS:4694	player_count	Byte	0DB6:540F (lin 12F6F) compared with 1: single-player game ends the game; this is the starting player count, one store at 0AB6:1E45 (H2-2); read also at 0DB6:1543 (148b)
+DS:4695	current_player	Byte	1-based index; used as Real48 array index 6*p and byte array index; 46 reads in range
+DS:4696	music_colour_phase	Byte	0..15, incremented per note; 0DB6:565B..0DB6:566B
+DS:469C	music_display_on?	Byte	0DB6:5651: if nonzero the note animation (colour bars, random spaces) is drawn
+DS:469D	advert_screen_mode	Byte	set := 1 at 0DB6:61D6 (61cc), := 0 at 0DB6:6323; read at 0DB6:5B70, 0DB6:5C1F, 0DB6:5C3A (5b45) to pick colours
+DS:469E	sound_on?	Byte	read at 0DB6:432F, 0DB6:52C8, 1315e: gates the jingles in 40cb and 4796 and the Sound in 54d3; the Sound(2000) in 4454 (0DB6:4544) is not gated
+DS:46A1	music_file_present	Byte	set 1/0 at 0DB6:54C1, 13028 (5488)
+DS:46A2	scratch_string	string[80]	StrLong / StrReal target, 0DB6:410A, 12384
+DS:4831	player_names	array[player] of string[10]	11-byte records, 0DB6:53D4..0DB6:53E4; copied into DS:3D34 name field (spec/formats.md)
+DS:468C	loop_index	Byte	global loop counter, rows 1..15 in 40cb (0DB6:418B..0DB6:4325)
+DS:468E	loop_index_2	Byte	global counter k = 1..12 in 4796 (0DB6:51EA..0DB6:5229), then holds the bankrupt player's index (0DB6:544C) for the wrap test at 0DB6:5462
+DS:4878	player_car_type	array[player] of Byte	0DB6:48CE..12435: index of the car name in DS:16F8
+DS:487E	player_house_rooms	array[player] of Byte	0DB6:4A04..1256a: number printed before "-комнатный"
+DS:48E6	ui_background_colour	Byte	set := 3 at 0DB6:6328 (61cc)
+DS:48E7	ui_frame_colour?	Byte	set := 4 at 0DB6:632D (61cc)
+DS:48F2	window_left_x	Byte	Crt WindMin low byte (rtl.md); read by 5aab at 0DB6:5AB9
+DS:48F3	window_top_y	Byte	Crt WindMin high byte; read at 0DB6:5AC2
+DS:48F4	window_right_x	Byte	Crt WindMax low byte; read at 0DB6:5ACB
+DS:48F5	window_bottom_y	Byte	Crt WindMax high byte; read at 0DB6:5AD4
+DS:49FE	output_text	Text	standard Output text file (all Write/WriteLn at 0DB6:414B..); passed as DS:49FE far pointer

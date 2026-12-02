@@ -1,0 +1,48 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+DS:03A2	weekday	Byte	1..7, wraps 8->1 at 0000:1220-122B; 7 = Sunday (bank refuses at 2224); name shown from DS:0508+12*n at 16e9; initial value 5 in image.bin (lin 16290 + DS:03A2)
+DS:03A4	day_of_month	Word	incremented once per tick at 121c; compared with 1c/1d/1e/1f/20 at 130f-137d; written by Write at 1669 (width 2) after "Сегодня :"; initial 0x1f (31)
+DS:03A6	month	Word	1..12; month name from DS:0564+4*n at 168c; Feb test at 1319; maturity-month subscript at 1389; term arithmetic at 1d95; initial 12
+DS:03A8	year	Word	mod 4 tests at 1323/133d (leap Feb); written after the month name at 16a5; initial 0x07cf (1999)
+DS:03BD	hospital_days	array[1..5] of Byte (element p at DS:03BD+p)	p=DS:4695; ==1 triggers the bill at 1237; decremented at 130b; >0 blocks events 1987 and the bank 21fb; p is 1-based, see dc2.notes.md Array layout
+DS:00DA	suffix_broken_car	array[0..1] of string[4] (stride 5)	1b60: DS:00DA+5*car_broken[car]; image.bin holds 'лась' then 'на' (builds 'сломалась' / 'сломана')
+DS:0508	weekday_name	array[1..7] of string[11] (stride 12)	16e9: DS:0508+12*weekday; image.bin: Понедельник .. ВОСКРЕСЕНЬЕ (names padded to 11 characters)
+DS:0568	month_abbr	array[1..12] of string[3] (stride 4)	168c: DS:0564+4*month; image.bin: Jan..Dec
+DS:1D0E	borrow_count	Byte	read 25dd/25fa, incremented 261c after every loan; raises borrow_rate_pct; initial 0
+DS:1D0F	last_key	Byte	stores the result of ShowMessage/ReadKeyCode (al) at 12f3, 1c32, 21e7, 22d9...; compared with 0x1b/0x59/0x4e/0x30/0x31 at 21ea-2311
+DS:1D10	clock_hour	Word	GetTime var parameter 1 at 11d8-11ec (rtl.md: U13F2.GetTime stores 1d10); not read in range
+DS:1D12	clock_minute	Word	GetTime var parameter 2 at 11dd; not read in range
+DS:1D14	last_tick_second	Word	read at 1205 (tick only if clock_second differs), written at 1219; not a GetTime output; uninitialised (0) at start
+DS:1D16	clock_second	Word	GetTime var parameter 3 at 11e2; read at 11f1, 1202, 1216
+DS:1D18	clock_sec100	Word	GetTime var parameter 4 at 11e7; not read in range
+DS:2CBA	screen_save	array[0..3999] of Byte	Move target/source of the 4000-byte (0xfa0) copy of B800:0000 at 198e-19cf; saved around the daily events
+DS:3FF3	car_broken	array[car] of Byte	1b8c: read at index player_car[p]; set to 1 at 1c17; index is a car number (see player_car); flag 0 working / 1 broken
+DS:3FFA	owed_to_player	array[1..5] of Real (element p at DS:3FFA+6*p)	label "Вам должны" at 1779, value pushed from 3ffa at 178d-1795; +amount when lending 27e0; -deposit at maturity 15a1
+DS:4018	owed_by_player	array[1..5] of Real (element p at DS:4018+6*p)	label "Вы должны" at 1751, value at 1765-176d; +amount when borrowing 24a7; -loan at maturity 142b
+DS:401E	deposit_amount	array[1..12,1..5] of Real (m,p at DS:401E+30*m+6*p)	money the player lent to the bank, by maturity month; bank table row "+" at 1fe6-200b/2062-208c; added at 272e; returned at 1533; cleared 160f
+DS:4186	loan_amount	array[1..12,1..5] of Real (m,p at DS:4186+30*m+6*p)	money the player borrowed, by maturity month; bank table row "-" at 20ef-2119/216c-2196; repaid at 13bd; added at 255d; cleared 1499
+DS:430C	loan_rate	array[1..12,1..5] of Byte (DS:430C+5*m+p)	written at 25d9 from the low byte of borrow_rate_pct; read outside range (DC1 month-end?)
+DS:4348	deposit_rate	array[1..12,1..5] of Byte (DS:4348+5*m+p)	written at 2844 from the low byte of lend_rate_pct; read outside range
+DS:437E	deposit_due_day	array[1..12,1..5] of Word (DS:437E+10*m+2*p)	day of month on which deposit_amount returns; compared with day_of_month at 150b; set at 2536/2707/2712; cleared 1638
+DS:43F6	loan_due_day	array[1..12,1..5] of Word (DS:43F6+10*m+2*p)	day of month on which loan_amount is repaid; compared with day_of_month at 1395; set at 2536/253c/2559; cleared at 14c2
+DS:447A	money_snapshot	Real	"Итого прибыль" = cash[p] - DS:447A at 17b5-17cd (RealSub); a cash snapshot, written at 0000:033D and 0DB6:1598 (hunt 4 F5), not start capital
+DS:4480	house_fee_rate	Real	"Плата за дом" printed as 4480*100.0 with ':2:1' and '%' at 17ff-1832; the name follows the label
+DS:4486	land_fee_rate	Real	"Плата за землю" printed as 4486*100.0 with ':2:1' and '%' at 1851-1884
+DS:448C	amount	Real	scratch amount: written by U05D0.proc_0000 (random charge) and by U0DB6.proc_02d8 (typed amount); read at 12d5-12dd, 2413-24ca etc.
+DS:449E	income_tax	Real	"Подоходный налог:" label 18f2; printed ':2:0' at 1901-1914; the name follows the label
+DS:44C2	car_price_a	Real	divided by RandomReal*16+4 at 1bc4 and copied to used_car_price[car]; also an addend of U0DB6.proc_1b34 (0DB6:1C3A); meaning "price of a (new) car"? unconfirmed, see Open questions
+DS:44D4	bc_rating	array[1..5] of Real (element p at DS:44D4+6*p)	label "BC:" printed ':5:0' at 1947-195a; written by U0DB6.proc_1b34 (0DB6:1CAD/0f844) from Ln of net worth; DS:44D4 itself is also read as a scalar by proc_1b34 at 0DB6:1BBF, hence p is 1-based; "BC" is not expanded in the listing
+DS:44F2	cash	array[1..5] of Real (element p at DS:44F2+6*p)	"У Вас на счету:" label 1729; value pushed 173d-1745; changed by every loan/charge in range
+DS:4510	asset_4510	array[1..5] of Real (element p at DS:4510+6*p)	compared with bc_rating[p] at 2345-2354 for the bank refusal "мало земли"; multiplied with DS:44CE in U0DB6.proc_1b34 (0DB6:1B84-1B9C); meaning (land?) unconfirmed
+DS:45E4	used_car_price	array[car] of Real (stride 6)	1bfc-1c04: car_price_a / (RandomReal*16+4) stored under the broken car's number
+DS:4672	tick_divisor	Word	11f6: div word [DS:4672]; set to 2 at 0AB6:1021 (0AB6:1021) (U0AB6.proc_0d4d, called from MAIN at 0000:5B2E) before the first tick; toggles 1<->2 at 0000:5BD4-5BE3 on key 0xC7; image.bin has no initial value (above 0x1d10)
+DS:4688	borrow_rate_pct	Word	label "Процент под кредит:" 189e; WriteLong width 4 at 18ae; stored (low byte) in loan_rate at 25c2-25d9; increased at 25dd-2619
+DS:468A	lend_rate_pct	Word	label "Процент под долг  :" 18c3; WriteLong width 4 at 18dd; stored (low byte) in deposit_rate at 282d-2844
+DS:468C	loop_i	Byte	global loop counter used as the for variable of the bank table, 1f70-21b5
+DS:468E	loop_row	Byte	global loop counter for blanking rows 3..6 at 1703-1724
+DS:4695	current_player	Byte	71 uses in range; index of every per-player array; written outside range (U0AB6, e.g. 0AB6:0DFD (0AB6:0DFD))
+DS:4876	rating	Word	result of U0DB6.proc_1b34 stored at 1213 each tick; not read in range
+DS:4878	player_car	array[1..5] of Byte (element p at DS:4878+p)	car number owned by player p, 0 = none (2251: 0 -> "no car" notice); cleared at 1c23 when the car breaks
+DS:48E5	box_fg	Byte	set to 0 at 1a8f; read by U0DB6.proc_0662 (0e219: TextColor); name by role
+DS:48E6	box_bg	Byte	set to 3 at 1a8a; read by U0DB6.proc_0662 (0e235: TextBackground)
+DS:48E8	box_style	Byte	set to 2 then 1 at 1a94/1aaf before DrawWindow; semantics (border style?) not read in range
+DS:49FE	Output	Text (file variable)	pushed as the file argument of every Write/WriteLn/WriteEnd (26 uses in range)

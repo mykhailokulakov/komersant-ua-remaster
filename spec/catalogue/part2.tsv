@@ -1,0 +1,238 @@
+id	addr	ru	uk	context	speaker
+str_05d0_1382	05D0:1382	Суд	Суд	U05D0.proc_19ce	court
+str_05d0_1386	05D0:1386	Мы приняли дело на рассмотрение	Ми прийняли справу до розгляду	U05D0.proc_19ce	court
+str_05d0_13a6	05D0:13A6	К сожалению, ничем не можем помочь!	На жаль, нічим не можемо допомогти!	U05D0.proc_19ce	court
+str_05d0_13ca	05D0:13CA	Поздравляем, дело выграно, Вам вернут деньги!	Вітаємо, справу виграно, Вам повернуть гроші!	U05D0.proc_19ce	court
+str_05d0_13f8	05D0:13F8	Судебные издержки составили 	Судові витрати склали 	U05D0.proc_19ce; fragment: amount follows	court
+str_05d0_1415	05D0:1415	Пожарная часть	Пожежна частина	U05D0.proc_19ce; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	fire brigade
+str_05d0_1424	05D0:1424	На нефтехранилище пожар	У нафтосховищі пожежа	U05D0.proc_19ce	fire brigade
+str_05d0_143c	05D0:143C	Сводка	Зведення	U05D0.proc_19ce; title: news bulletin; speaker is the bulletin of the preceding event; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	fire brigade
+str_05d0_1443	05D0:1443	Сгорело 	Згоріло 	U05D0.proc_19ce; fragment: number follows	fire brigade
+str_05d0_144c	05D0:144C	 баррл. нефти	 барелів нафти	U05D0.proc_19ce; fragment after a number; full form «барелів», рішення координатора R31 за зразком власника (KOM-144); the number is not agreed, as in the original; [no-fit: ширина 14 проти 13 оригіналу, у межах вікна] | власник (KOM-148, R31): «барелів» скрізь	fire brigade
+str_05d0_145a	05D0:145A	МетеоСлужба	Метеослужба	U05D0.proc_19ce	weather service
+str_05d0_1466	05D0:1466	Крупное землетрясение!	Сильний землетрус!	U05D0.proc_19ce	weather service
+str_05d0_147d	05D0:147D	 акр. земли непригодно для использования	 акр. землі непридатні до використання	U05D0.proc_19ce; fragment after a number (acres, glossary "акр")	weather service
+str_05d0_14a6	05D0:14A6	Министерство Обороны	Міністерство оборони	U05D0.proc_19ce	defence ministry
+str_05d0_14bb	05D0:14BB	На Вашу землю случайно упал бомбардировщик с атомной бомбой!	На Вашу землю випадково впав бомбардувальник з атомною бомбою!	U05D0.proc_19ce; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	defence ministry
+str_05d0_14f8	05D0:14F8	Почтальон	Листоноша	U05D0.proc_19ce	postman
+str_05d0_1502	05D0:1502	Вам посылочка, за доставку -	Вам посилка, за доставку -	U05D0.proc_19ce; glossary: parcel = посилка (the diminutive of the Russian is dropped to keep the glossary term); amount follows	postman
+str_05d0_151f	05D0:151F	Дедушка	Дідусь	U05D0.proc_19ce	grandfather
+str_05d0_1527	05D0:1527	Внучек, шлю тебе дарственную на 	Онучку, шлю тобі дарчу на 	U05D0.proc_19ce; ти (grandfather to grandson); "онучку" = vocative of the diminutive "онучок" (Russian «внучек»); "дарча" = deed of gift; number follows	grandfather
+str_05d0_1548	05D0:1548	 акр. земли.	 акр. землі.	U05D0.proc_19ce; fragment after a number	grandfather
+str_05d0_1555	05D0:1555	Берегитесь	Бережіться	U05D0.proc_19ce	narrator
+str_05d0_1560	05D0:1560	В посылке БОМБА с часовым механизмом!!!	У посилці БОМБА з годинниковим механізмом!!!	U05D0.proc_19ce; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	narrator
+str_05d0_1588	05D0:1588	Саперы	Сапери	U05D0.proc_19ce	sappers
+str_05d0_158f	05D0:158F	Взрывом разнесло вдребезги дом и машину!	Вибухом рознесло вщент будинок і машину!	U05D0.proc_19ce	sappers
+str_05d0_15b8	05D0:15B8	Ущербы от взрывов не по нашей части!	Збитки від вибухів - не наша справа!	U05D0.proc_19ce; Russian idiom «не по нашей части» rendered for meaning; title of this box is «Страховое агенство» (05D0:0DFA, part1)	insurance agency
+str_05d0_15dd	05D0:15DD	Вас ранило осколками - срочно в больницу!	Вас поранило уламками - терміново до лікарні!	U05D0.proc_19ce; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	doctor
+str_05d0_1607	05D0:1607	Вам звонил 	Вам дзвонив 	U05D0.proc_19ce; honorific and caller name follow	secretary
+str_05d0_1613	05D0:1613	. Просил срочно позвонить ему!	. Просив негайно передзвонити!	U05D0.proc_19ce; same length as the Russian: honorific and surname vary, the message box sizes itself up to 74 columns	secretary
+str_05d0_1632	05D0:1632	.........	.........	U05D0.proc_19ce; not text: dots joining the name and the phone number	system
+str_05d0_163c	05D0:163C	-	-	U05D0.proc_19ce; not text: dash in the phone number	system
+str_05d0_163e	05D0:163E	Телефон	Телефон	U05D0.proc_19ce; title of the telephone window	system
+str_05d0_1646	05D0:1646	 1 2 3	 1 2 3	U05D0.proc_19ce; not text: keypad row	system
+str_05d0_164d	05D0:164D	 4 5 6	 4 5 6	U05D0.proc_19ce; not text: keypad row	system
+str_05d0_1654	05D0:1654	 7 8 9	 7 8 9	U05D0.proc_19ce; not text: keypad row	system
+str_05d0_165b	05D0:165B	 \x0f 0 #	 \x0f 0 #	U05D0.proc_19ce; not text: keypad row, contains the glyph \x0f	system
+str_05d0_1682	05D0:1682	Вы неправильно	Ви неправильно	U05D0.proc_19ce; three-line box «Вы неправильно / набрали / номер»; read together	system
+str_05d0_1691	05D0:1691	   набрали    	   набрали    	U05D0.proc_19ce; centred in 14 columns, same as the original	system
+str_05d0_16a0	05D0:16A0	    номер     	    номер     	U05D0.proc_19ce; centred in 14 columns, same as the original	system
+str_05d0_16af	05D0:16AF	Никого нет дома	Нікого немає вдома	U05D0.proc_19ce; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	secretary
+str_05d0_16bf	05D0:16BF	Привет! Можно купить 	Привіт! Можна купити 	U05D0.proc_19ce; ти (caller is the seller, a peer); number follows	caller
+str_05d0_16d5	05D0:16D5	 акр. земли по 	 акр. землі по 	U05D0.proc_19ce; fragment between two numbers	caller
+str_05d0_16e5	05D0:16E5	Это город 	Це місто 	U05D0.proc_19ce; city name follows (nominative table)	caller
+str_05d0_16f0	05D0:16F0	. Ты можешь срочно вылететь?  [1 - Да]	. Можеш негайно вилетіти? [1 - Так]	U05D0.proc_19ce; ти; the pronoun is dropped, as Ukrainian does; key is 1	caller
+str_05d0_1717	05D0:1717	Билет на самолет стоил 	Квиток на літак коштував 	U05D0.proc_19ce; glossary: plane ticket = квиток на літак; amount follows; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	secretary
+str_05d0_172f	05D0:172F	Внимание!	Увага!	U05D0.proc_19ce	narrator
+str_05d0_1739	05D0:1739	Самолет, следовавший рейсом 17567 потерпел аварию	Літак рейсу 17567 зазнав аварії	U05D0.proc_19ce; glossary: car accident = аварія	narrator
+str_05d0_176b	05D0:176B	Голос Америки	Голос Америки	U05D0.proc_19ce; proper name kept in meaning: radio «Голос Америки»	Voice of America
+str_05d0_1779	05D0:1779	Все пассажиры погибли!	Усі пасажири загинули!	U05D0.proc_19ce	Voice of America
+str_05d0_1790	05D0:1790	Не волнуйтесь	Не хвилюйтеся	U05D0.proc_19ce	narrator
+str_05d0_179e	05D0:179E	Вы летели другим рейсом	Ви летіли іншим рейсом	U05D0.proc_19ce	narrator
+str_05d0_17b6	05D0:17B6	После нервного потрясения Вам нужно полежать в больнице	Після нервового струсу Вам треба полежати в лікарні	U05D0.proc_19ce	doctor
+str_05d0_17ee	05D0:17EE	Стюардесса	Стюардеса	U05D0.proc_19ce	stewardess
+str_05d0_17f9	05D0:17F9	Товарищи пассажиры! Наш самолет захвачен террористами.	Товариші пасажири! Наш літак захоплено терористами.	U05D0.proc_19ce	stewardess
+str_05d0_1830	05D0:1830	И мы теперь летим в 	І тепер ми летимо у 	U05D0.proc_19ce; destination (accusative, from the DS table ds_19e4..1a43) follows; "у" fits every table entry	stewardess
+str_05d0_1845	05D0:1845	Увы, ты опоздал на сделку, земля уже продана!	Ех, ти спізнився на угоду - землю вже продано!	U05D0.proc_19ce; ти (the seller, as in the Russian); width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	caller
+str_05d0_1873	05D0:1873	Билет на самолет обратно стоил 	Квиток на літак назад коштував 	U05D0.proc_19ce; amount follows	secretary
+str_05d0_1893	05D0:1893	У вас террористы украли Ваш чемоданчик с деньгами	Терористи вкрали у Вас чемоданчик з грошима	U05D0.proc_19ce; Ви: police; the Russian «У вас ... Ваш» reworded without the doubled pronoun	police
+str_05d0_18c5	05D0:18C5	Акт	Акт	U05D0.proc_19ce	police
+str_05d0_18c9	05D0:18C9	Всего похищенно 	Усього викрадено 	U05D0.proc_19ce; amount follows (spelling «похищенно» of the original is not carried over); width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	police
+str_05d0_18da	05D0:18DA	Поздравляю с удачной сделкой!	Вітаю з вдалою угодою!	U05D0.proc_19ce	caller
+str_05d0_18f8	05D0:18F8	Спокойно!	Спокійно!	U05D0.proc_19ce	kidnapper
+str_05d0_1902	05D0:1902	Ваша жена в надежном месте	Ваша дружина в надійному місці	U05D0.proc_19ce; Ви here, ти in the next lines: as in the original; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	kidnapper
+str_05d0_191d	05D0:191D	Выкуп!	Викуп!	U05D0.proc_19ce	kidnapper
+str_05d0_1924	05D0:1924	Если хочешь увидеть ее живой, гони 	Якщо хочеш побачити її живою, гони 	U05D0.proc_19ce; ти, street register «гони» as the Russian; amount follows	kidnapper
+str_05d0_1948	05D0:1948	Последнее предупреждение	Останнє попередження	U05D0.proc_19ce	kidnapper
+str_05d0_1961	05D0:1961	Если согласен, нажми единицу, если нет - хорошенько подумай!	Якщо згоден - тисни одиницю, а ні - добре подумай!	U05D0.proc_19ce; ти; threatening «хорошенько подумай» -> «добре подумай»	kidnapper
+str_05d0_199e	05D0:199E	Молодец!	Молодець!	U05D0.proc_19ce; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	kidnapper
+str_05d0_19a7	05D0:19A7	Ты себя спас от больших неприятностей!	Ти врятував себе від великих неприємностей!	U05D0.proc_19ce; ти; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	kidnapper
+str_0ab6_083c	0AB6:083C	    КОММЕРСАНТЪ	    КОМЕРСАНТ	U0AB6.proc_084d; game title, glossary «Комерсант»; centred with the same indent	system
+str_0ab6_084c	0AB6:084C			U0AB6.proc_084d; empty in the original, nothing to translate	system
+str_0ab6_0c4b	0AB6:0C4B	Rada Ltd.	Rada Ltd.	U0AB6.proc_0c5c; verbatim: copyright/company name (S6, Value 2)	system
+str_0ab6_0c55	0AB6:0C55	1991	1991	U0AB6.proc_0c5c; verbatim: copyright year (S6, Value 2)	system
+str_0ab6_0c5a	0AB6:0C5A	-	-	U0AB6.proc_0c5c; not text: dash of the copyright line	system
+str_0ab6_12e1	0AB6:12E1	Биржевые ведомости	Біржові відомості	U0AB6.proc_1327; title of the price-chart box	system
+str_0ab6_12f4	0AB6:12F4	Изменение цен на 	Зміна цін на 	U0AB6.proc_1327; commodity (accusative, rows 88-89) follows; the original right-aligns the sentence in 40 columns	system
+str_0ab6_1306	0AB6:1306	 в 	 у 	U0AB6.proc_1327; month name follows	system
+str_0ab6_130a	0AB6:130A	 году.	 році.	U0AB6.proc_1327; year precedes	system
+str_0ab6_1311	0AB6:1311	│	│	U0AB6.proc_1327; not text: chart glyph	system
+str_0ab6_1313	0AB6:1313	─	─	U0AB6.proc_1327; not text: chart glyph	system
+str_0ab6_1315	0AB6:1315	└	└	U0AB6.proc_1327; not text: chart glyph	system
+str_0ab6_1317	0AB6:1317	\x18	\x18	U0AB6.proc_1327; not text: chart glyph	system
+str_0ab6_1319	0AB6:1319	\x1a	\x1a	U0AB6.proc_1327; not text: chart glyph	system
+str_0ab6_131b	0AB6:131B	┬	┬	U0AB6.proc_1327; not text: chart glyph	system
+str_0ab6_131d	0AB6:131D	┤	┤	U0AB6.proc_1327; not text: chart glyph	system
+str_0ab6_131f	0AB6:131F	▒▒▒	▒▒▒	U0AB6.proc_1327; not text: chart glyph	system
+str_0ab6_1323	0AB6:1323	█	█	U0AB6.proc_1327; not text: chart glyph	system
+str_0ab6_1325	0AB6:1325	▄	▄	U0AB6.proc_1327; not text: chart glyph	system
+str_0ab6_18d3	0AB6:18D3	нефть	нафту	U0AB6.proc_191c; accusative after «на», as the Russian «нефть» is a nominative label used after «цен на» (chart title); glossary: oil = нафта	system
+str_0ab6_18d9	0AB6:18D9	землю	землю	U0AB6.proc_191c; accusative after «на»; glossary: land = земля	system
+str_0ab6_18df	0AB6:18DF	Вперед	Вперед	U0AB6.proc_191c; title of the 1999 message	narrator
+str_0ab6_18e6	0AB6:18E6	К сияющим вершинам Бизнеса!	До сяючих вершин Бізнесу!	U0AB6.proc_191c; 2000 greeting; «Бизнеса» is capitalised in the original	narrator
+str_0ab6_1902	0AB6:1902	Анонимка	Анонімка	U0AB6.proc_191c; anonymous letter (new-year greeting)	anonymous
+str_0ab6_190b	0AB6:190B	С Новым 	З Новим 	U0AB6.proc_191c; year follows	anonymous
+str_0ab6_1914	0AB6:1914	 Годом!	 роком!	U0AB6.proc_191c; year precedes: «З Новим 2000 роком!»	anonymous
+str_0ab6_1a6a	0AB6:1A6A	\t	\t	U0AB6.proc_1c3a; not text: tab glyph	system
+str_0ab6_1a6c	0AB6:1A6C	КОММЕРСАНТЪ -	КОМЕРСАНТ -	U0AB6.proc_1c3a; game title; text continues in rows 97-98	system
+str_0ab6_1a7a	0AB6:1A7A	 является не коммерческой программой,	 некомерційна програма,	U0AB6.proc_1c3a; glossary: non-commercial program = некомерційна програма	system
+str_0ab6_1aa0	0AB6:1AA0	свободной для тиражирования.	 вільна для поширення.	U0AB6.proc_1c3a; «свободной для тиражирования» = free to copy (Value 2: the program is non-commercial)	system
+str_0ab6_1abd	0AB6:1ABD	Будем благодарны Вам за Ваши предложения и замечания	Будемо вдячні Вам за Ваші пропозиції та зауваження	U0AB6.proc_1c3a; Ви (the vendor to the user)	Rada
+str_0ab6_1af2	0AB6:1AF2	<<  Телефон для связи  >>	<< Телефон для зв'язку >>	U0AB6.proc_1c3a; spaces trimmed so that the line keeps the 25 columns the Russian uses	Rada
+str_0ab6_1b0c	0AB6:1B0C	(044) 443-01-54	(044) 443-01-54	U0AB6.proc_1c3a; verbatim: contact telephone (credit text)	Rada
+str_0ab6_1b1c	0AB6:1B1C	  Rada Ltd.  КИЕВ	  Rada Ltd.  КИЇВ	U0AB6.proc_1c3a; verbatim: company name and place (credit text, as KOM-48 treats «КИЕВ   1991»); uk city name per R32	Rada
+str_0ab6_1b2e	0AB6:1B2E	Rada	Rada	U0AB6.proc_1c3a; verbatim: company name (credit text)	Rada
+str_0ab6_1b33	0AB6:1B33	ДОБРО ПОЖАЛОВАТЬ В НЕСЧАСТНЫЙ БИЗНЕС!	ЛАСКАВО ПРОСИМО У НЕЩАСНИЙ БІЗНЕС!	U0AB6.proc_1c3a; rare 5% joke; Russian pairs НЕСЧАСТНЫЙ with ЧАСТНЫЙ (rows 104/105): the wordplay is not kept in Ukrainian, the meaning is (adaptation; no Ukrainian pair of words with the same sound play fits the 37-column box, so the meaning is kept)	Rada
+str_0ab6_1b59	0AB6:1B59	ДОБРО ПОЖАЛОВАТЬ В ЧАСТНЫЙ БИЗНЕС!	ЛАСКАВО ПРОСИМО У ПРИВАТНИЙ БІЗНЕС!	U0AB6.proc_1c3a; «ЧАСТНЫЙ» = private; see row 104 (adaptation); width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	Rada
+str_0ab6_1b7c	0AB6:1B7C	Коммерсантъ	Комерсант	U0AB6.proc_1c3a; title of the player-count box; game title	system
+str_0ab6_1b88	0AB6:1B88	Количество игроков [1..5]	Кількість гравців [1..5]	U0AB6.proc_1c3a; glossary: number of players = кількість гравців	system
+str_0ab6_1bc2	0AB6:1BC2	Бюрократ	Бюрократ	U0AB6.proc_1c3a; glossary: bureaucrat = бюрократ	bureaucrat
+str_0ab6_1bcb	0AB6:1BCB	Игрок 	Гравець 	U0AB6.proc_1c3a; glossary: player = гравець; number follows; width: 40-column text in the box (15,10,65,16), the whole line is shorter than the Russian	bureaucrat
+str_0ab6_1bd2	0AB6:1BD2	 Вам необходимо зарегистрироваться	 Вам потрібно зареєструватися	U0AB6.proc_1c3a; Ви (institution); glossary: to register = зареєструватися	bureaucrat
+str_0ab6_1bf5	0AB6:1BF5	Имя [10 букв] :	Ім'я, 10 літер:	U0AB6.proc_1c3a; must end before the name field at column 17 (15 columns, as the Russian «Имя [10 букв] :»)	system
+str_0ab6_1c05	0AB6:1C05	____________________________	____________________________	U0AB6.proc_1c3a; not text: input underline	system
+str_0ab6_1c22	0AB6:1C22	   Приступайте к работе	   Починайте роботу	U0AB6.proc_1c3a; Ви-imperative (institution); follows the player name	system
+str_0db6_0660	0DB6:0660	 	 	U0DB6.proc_0662; not text: blank cell	system
+str_0db6_0907	0DB6:0907	 	 	U0DB6.proc_0909; not text: blank cell	system
+str_0db6_0ad2	0DB6:0AD2	ь 	ня 	U0DB6.proc_0b1e; unit suffix after a number ending in 1: «Гробл»+«ь» = гробль; the original applies this by last digit only, teens included, reproduced as is	system
+str_0db6_0ad5	0DB6:0AD5	я 	ні 	U0DB6.proc_0b1e; after last digit 2-4: «Гробл»+«і» = гроблі	system
+str_0db6_0ad8	0DB6:0AD8	ей	ень	U0DB6.proc_0b1e; all other endings: «Гробл»+«ів» = гроблів; the Russian row is the whole ending «ей»	system
+str_0db6_0afb	0DB6:0AFB	 Гробл	 грив	U0DB6.proc_0b1e; glossary: grobl (the currency); the ending comes from rows 116-118	system
+str_0db6_0b02	0DB6:0B02	 Гроблей	 гривень	U0DB6.proc_0b1e; short unit after млн/млрд/трлн: genitive plural, glossary grobl	system
+str_0db6_0b0b	0DB6:0B0B	 млн	 млн	U0DB6.proc_0b1e	system
+str_0db6_0b10	0DB6:0B10	 млрд	 млрд	U0DB6.proc_0b1e	system
+str_0db6_0b16	0DB6:0B16	 трлн	 трлн	U0DB6.proc_0b1e	system
+str_0db6_0b1c	0DB6:0B1C	E	E	U0DB6.proc_0b1e; not text: the letter E is searched in the exponent form of a number (Pos('E', s)); it must stay Latin	system
+str_0db6_143d	0DB6:143D	Коммерсант	Комерсант	U0DB6.proc_148b; box title (game title, glossary)	system
+str_0db6_1448	0DB6:1448	Увы, Вы обанкротились, прощайте!	Ех, Ви збанкрутували, прощавайте!	U0DB6.proc_148b; Ви; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	system
+str_0db6_1469	0DB6:1469	Коммерсантъ	Комерсант	U0DB6.proc_148b; game title	system
+str_0db6_1475	0DB6:1475	, теперь Ваша очередь	, тепер Ваш хід	U0DB6.proc_148b; the player name precedes; glossary: turn = хід	system
+str_0db6_15a7	0DB6:15A7	СЭР!	СЕР!	U0DB6.proc_15e3; title of the insult box	broker
+str_0db6_15ac	0DB6:15AC	Биржа	Біржа	U0DB6.proc_15e3; glossary: exchange = біржа	broker
+str_0db6_15b2	0DB6:15B2	К глубокому сожалению мы не можем ВАС обслужить!	Із глибоким жалем ми не можемо обслужити ВАС!	U0DB6.proc_15e3; Ви; the capitals of ВАС are the original's emphasis	broker
+str_0db6_1679	0DB6:1679	0	0	U0DB6.proc_167b; not text: digit used to zero-pad a number	system
+str_0db6_16ee	0DB6:16EE	0	0	U0DB6.proc_16f0; not text: digit used to zero-pad a number	system
+str_0db6_1763	0DB6:1763	Comers	Comers	U0DB6.proc_1783; not text: file name of the high-score file	system
+str_0db6_176a	0DB6:176A	.rec	.rec	U0DB6.proc_1783; not text: file extension	system
+str_0db6_176f	0DB6:176F	**********	**********	U0DB6.proc_1783; not text: placeholder name of an empty high-score record (10 asterisks)	system
+str_0db6_177a	0DB6:177A	DD-MM-YY	ДД-ММ-РР	U0DB6.proc_1783; placeholder date of an empty record, 8 characters as in the original (DD-MM-YY)	system
+str_0db6_1a7e	0DB6:1A7E	:	:	U0DB6.proc_1a80; not text: time separator	system
+str_0db6_1e2c	0DB6:1E2C	-	-	U0DB6.proc_1e2e; not text: dash	system
+str_0db6_20ce	0DB6:20CE	Ипподром	Іподром	U0DB6.proc_225b; glossary: racetrack = іподром	system
+str_0db6_20d7	0DB6:20D7	 ставка  1:	 ставка 1:	U0DB6.proc_225b; glossary: bet = ставка; odds number follows; uk has one blank before 1:, not two (KOM-211, R43 item 1, R40)	system
+str_0db6_20e3	0DB6:20E3	______________________________________________	______________________________________________	U0DB6.proc_225b; not text: separator line	system
+str_0db6_2112	0DB6:2112	Вы ставите на : 	Ви ставите на : 	U0DB6.proc_225b	system
+str_0db6_2163	0DB6:2163	лошадь по кличке 	коня на кличку 	U0DB6.proc_225b; glossary: horse = кінь; horse name follows	system
+str_0db6_2175	0DB6:2175	  Сколько:	  Скільки:	U0DB6.proc_225b	system
+str_0db6_2180	0DB6:2180	Секретарь	Секретар	U0DB6.proc_225b	secretary
+str_0db6_218a	0DB6:218A	У Вас нет столько денег!	У Вас бракує грошей!	U0DB6.proc_225b; Ви; glossary: money = гроші	secretary
+str_0db6_21a3	0DB6:21A3	            	            	U0DB6.proc_225b; not text: blanks	system
+str_0db6_21b0	0DB6:21B0	+++++++++++++++++++++++++++++++++++++++++++++++++	+++++++++++++++++++++++++++++++++++++++++++++++++	U0DB6.proc_225b; not text: track line	system
+str_0db6_21e2	0DB6:21E2	  \x0b	  \x0b	U0DB6.proc_225b; not text: horse glyph	system
+str_0db6_21e6	0DB6:21E6	Круг 	Коло 	U0DB6.proc_225b; glossary: lap = коло; number follows	system
+str_0db6_21ec	0DB6:21EC	На очередной круг вышла лошадь 	На наступне коло вийшов кінь 	U0DB6.proc_225b; horse name follows	system
+str_0db6_220c	0DB6:220C	Лошадь 	Кінь 	U0DB6.proc_225b; horse name and the mishap text (DS table) follow	system
+str_0db6_2214	0DB6:2214	Победила лошадь по кличке 	Переміг кінь на кличку 	U0DB6.proc_225b; horse name follows	system
+str_0db6_222f	0DB6:222F	Поздравляю!	Вітаю!	U0DB6.proc_225b	system
+str_0db6_223b	0DB6:223B	Вы выиграли 	Ви виграли 	U0DB6.proc_225b; glossary: to win = виграти; amount follows	system
+str_0db6_2248	0DB6:2248	Увы!	Ех!	U0DB6.proc_225b; «Увы!»	system
+str_0db6_224d	0DB6:224D	Вы проиграли!	Ви програли!	U0DB6.proc_225b; glossary: to lose = програти	system
+str_0db6_2a89	0DB6:2A89	 	 	U0DB6.proc_2a8b; not text: blank cell	system
+str_0db6_2b51	0DB6:2B51	\x0f	\x0f	U0DB6.proc_2b53; not text: glyph	system
+str_0db6_2d55	0DB6:2D55	Вышибала	Вишибайло	U0DB6.proc_2da4; casino bouncer; term not in the glossary (see PR-23); width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	bouncer
+str_0db6_2d5e	0DB6:2D5E	Уже поздно, закрываем	Вже пізно, зачиняємо	U0DB6.proc_2da4	bouncer
+str_0db6_2d74	0DB6:2D74	Ваша Ставка:	Ваша Ставка:	U0DB6.proc_2da4	system
+str_0db6_2d81	0DB6:2D81	Секретарь	Секретар	U0DB6.proc_2da4	secretary
+str_0db6_2d8b	0DB6:2D8B	У Вас нет столько денег!	У Вас бракує грошей!	U0DB6.proc_2da4; Ви	secretary
+str_0db6_2ee9	0DB6:2EE9	У Вас на счету :	У Вас на рахунку :	U0DB6.proc_2f29; glossary: account = рахунок; amount follows, row 10 of the 75-column casino window; width: inside the 75-column casino window	system
+str_0db6_2efa	0DB6:2EFA	Секретарь	Секретар	U0DB6.proc_2f29	secretary
+str_0db6_2f04	0DB6:2F04	Вы проигрались вчистую, пошли домой!	Ви програлися до нитки, йдіть додому!	U0DB6.proc_2f29; Ви; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	secretary
+str_0db6_2fe3	0DB6:2FE3	$	$	U0DB6.proc_2fe9; not text: slot-machine symbol	system
+str_0db6_2fe5	0DB6:2FE5	$$$	$$$	U0DB6.proc_2fe9; not text: slot-machine symbols	system
+str_0db6_3204	0DB6:3204	Казино	Казино	U0DB6.proc_34cc; term not in the glossary (see PR-23)	system
+str_0db6_320b	0DB6:320B	F1 - Однорукий Джо    F2 - Рулетка  Esc - Выход	 1 - Однорукий Джо     2 - Рулетка  Esc - Вихід	U0DB6.proc_34cc; «Однорукий Джо» = slot machine, name kept (nickname, adaptation); R36: digit N for FN, the F replaced by a space so the digit keeps its column	system
+str_0db6_325b	0DB6:325B	Однорукий Джо	Однорукий Джо	U0DB6.proc_34cc; slot machine nickname, kept	system
+str_0db6_3269	0DB6:3269	$$$ - 1:1000    $$ - 1:50    $ - 1:2	$$$ - 1:1000    $$ - 1:50    $ - 1:2	U0DB6.proc_34cc; not text: payout table in symbols	system
+str_0db6_328e	0DB6:328E	Три одинаковых     - 1:50	Три однакові       - 1:50	U0DB6.proc_34cc; columns kept aligned, dash at column 20 like the original	system
+str_0db6_32a8	0DB6:32A8	Две одинаковых + $ - 1:10	Дві однакові + $   - 1:10	U0DB6.proc_34cc; columns kept aligned	system
+str_0db6_32c2	0DB6:32C2	\x03\x03                 - 1:10	\x03\x03                 - 1:10	U0DB6.proc_34cc; two hearts (\x03\x03 counted as 2 characters); same columns as the original	system
+str_0db6_32dc	0DB6:32DC	┌───────┐	┌───────┐	U0DB6.proc_34cc; not text: reel frame	system
+str_0db6_32e6	0DB6:32E6	│       │	│       │	U0DB6.proc_34cc; not text: reel frame	system
+str_0db6_32f0	0DB6:32F0	╞═══════╡	╞═══════╡	U0DB6.proc_34cc; not text: reel frame	system
+str_0db6_32fa	0DB6:32FA	└───────┘	└───────┘	U0DB6.proc_34cc; not text: reel frame	system
+str_0db6_3304	0DB6:3304	ВЫ ПРОИГРАЛИ!	ВИ ПРОГРАЛИ!	U0DB6.proc_34cc	system
+str_0db6_3312	0DB6:3312	ВАШ ВЫИГРЫШ : 	ВАШ ВИГРАШ : 	U0DB6.proc_34cc	system
+str_0db6_3321	0DB6:3321	Рулетка	Рулетка	U0DB6.proc_34cc; term not in the glossary (see PR-23)	system
+str_0db6_3329	0DB6:3329	F1 -  Цвет 1 - Черный  0 - Красный > 1:2	1 - Колір, далі 1 Чорний/0 Червоний > 1:2	U0DB6.proc_34cc; width: inside the 42-column help area left of the board (cells from window column 44, 0DB6:2C30), one column kept blank; R36 addendum: the bet kind is digit 1, then the answer 1 or 0 at the next read, so the line says «далі»	system
+str_0db6_3352	0DB6:3352	F2 -       1 - Нечет   0 - Чет     > 1:2	2 - Парність, далі 1 Непарне/0 Парне > 1:2	U0DB6.proc_34cc; roulette: parity bet; width: inside the 42-column help area left of the board (cells from window column 44, 0DB6:2C30), one column kept blank; R36 addendum: bet kind 2, then the answer 1 or 0 («далі»)	system
+str_0db6_337b	0DB6:337B	F3 - Число     > 1:36	3 - Число, далі 0..35 > 1:36	U0DB6.proc_34cc; width: inside the 42-column help area left of the board (cells from window column 44, 0DB6:2C30), one column kept blank; R36 addendum: bet kind 3, then the number 0 to 35 («далі»)	system
+str_0db6_3391	0DB6:3391	Esc - Выход	Esc - Вихід	U0DB6.proc_34cc	system
+str_0db6_339d	0DB6:339D	------------------------------------	------------------------------------	U0DB6.proc_34cc; not text: separator	system
+str_0db6_33c2	0DB6:33C2	                                  	                                  	U0DB6.proc_34cc; not text: blanks	system
+str_0db6_33e5	0DB6:33E5	Вы ставите на 	Ви ставите на 	U0DB6.proc_34cc; row 2: «на» then row 192, 195 follow	system
+str_0db6_3414	0DB6:3414	 цвет - 	 колір - 	U0DB6.proc_34cc; width: inside the 75-column casino window	system
+str_0db6_343d	0DB6:343D	Красный	Червоний	U0DB6.proc_34cc; width: inside the 75-column casino window	system
+str_0db6_3445	0DB6:3445	Черный	Чорний	U0DB6.proc_34cc	system
+str_0db6_344c	0DB6:344C	 F2 - 	 парність - 	U0DB6.proc_34cc; width: inside the 75-column casino window; R36: the original echoes the key « F2 - » before the answer; with digits «2 - Парне» would read as two answers, so the bet kind is named, as « колір - » does for F1	system
+str_0db6_3453	0DB6:3453	 Чет	 Парне	U0DB6.proc_34cc; width: inside the 75-column casino window	system
+str_0db6_3458	0DB6:3458	 Нечет	 Непарне	U0DB6.proc_34cc; width: inside the 75-column casino window	system
+str_0db6_345f	0DB6:345F	Число:      	Число:      	U0DB6.proc_34cc	system
+str_0db6_348c	0DB6:348C	Крупье	Круп'є	U0DB6.proc_34cc; term not in the glossary (see PR-23)	croupier
+str_0db6_3493	0DB6:3493	Вы уже уходите? [1 - Да]	Ви вже йдете? [1 - Так]	U0DB6.proc_34cc; Ви	croupier
+str_0db6_3fb2	0DB6:3FB2	Лучшие коммерсанты 	Найкращі комерсанти 	U0DB6.proc_40cb; glossary: best businessmen = найкращі комерсанти; year follows; width: 80-column title line	system
+str_0db6_3fc6	0DB6:3FC6	 года	 року	U0DB6.proc_40cb; year precedes	system
+str_0db6_3fcc	0DB6:3FCC	    ИМЯ          ГРОБЛИ       ЗЕМЛЯ         НЕФТЬ   ВРЕМЯ   ДАТА   ИТОГО	    ІМ'Я         ГРИВНІ       ЗЕМЛЯ         НАФТА   ЧАС     ДАТА   РАЗОМ	U0DB6.proc_40cb; each column starts where the Russian one does; glossary: name, time, date, total	system
+str_0db6_4015	0DB6:4015	_________________________________________________________________________	_________________________________________________________________________	U0DB6.proc_40cb; not text: underline	system
+str_0db6_405f	0DB6:405F	Правило подсчета очков в конце игры	Правило підрахунку очок наприкінці гри	U0DB6.proc_40cb; glossary: scoring rule = підрахунок очок; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	system
+str_0db6_4083	0DB6:4083	Учитывается стоимость всего имущества, отношения с кредиторами и время.	Враховується вартість усього майна, стосунки з кредиторами та час.	U0DB6.proc_40cb; glossary: assets = майно	system
+str_0db6_455b	0DB6:455B	Судебный исполнитель	Судовий виконавець	U0DB6.proc_4599; glossary: bailiff = судовий виконавець	bailiff
+str_0db6_4570	0DB6:4570	Вам удалось избежать краха, продолжайте!	Вам вдалося уникнути краху, продовжуйте!	U0DB6.proc_4599; glossary: collapse = крах	bailiff
+str_0db6_45d2	0DB6:45D2	Банкрот!	Банкрут!	U0DB6.proc_4796; glossary: bankrupt = банкрут	bailiff
+str_0db6_45db	0DB6:45DB	Простите, но Вы прогорели! Вы должны 	Вибачте, але Ви прогоріли! Ви винні 	U0DB6.proc_4796; Ви; the player owes (money <= 0); amount follows	bailiff
+str_0db6_4601	0DB6:4601	Судебный исполнитель	Судовий виконавець	U0DB6.proc_4796	bailiff
+str_0db6_4616	0DB6:4616	Будем продавать Ваше имущество по ценам в 	Будемо продавати Ваше майно у 	U0DB6.proc_4796; the number is "2.00" or "3.00" (dc12.pas): «рази» agrees with both	bailiff
+str_0db6_4641	0DB6:4641	 раз ниже существующих	 рази дешевше від існуючих цін	U0DB6.proc_4796; number precedes; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	bailiff
+str_0db6_4658	0DB6:4658	Акт на продажу имущества	Акт на продаж майна	U0DB6.proc_4796; title of the sale record	system
+str_0db6_4671	0DB6:4671	1. Автомобиль 	1. Автомобіль 	U0DB6.proc_4796; glossary: car = автомобіль	system
+str_0db6_4680	0DB6:4680	 ............... 	 ............... 	U0DB6.proc_4796; not text: dot leader	system
+str_0db6_4692	0DB6:4692	2. Дом 	2. Будинок 	U0DB6.proc_4796; glossary: house = будинок; room count follows; width: whole line equals the Russian width (see row 218)	system
+str_0db6_469a	0DB6:469A	-комнатный        ................ 	-кімнатний    ................ 	U0DB6.proc_4796; same total width as the original (4 blanks fewer than the Russian make up for «Будинок» being longer than «Дом»); glossary: room = кімнатний	system
+str_0db6_46be	0DB6:46BE	3. Нефть - 	3. Нафта - 	U0DB6.proc_4796; glossary: oil = нафта	system
+str_0db6_46ca	0DB6:46CA	 Баррл. по 	 Барел. по 	U0DB6.proc_4796; glossary: barrel = барель (abbreviated); «Барел.» kept (KOM-144): the whole line «3. Нафта - » + amount + this + price + «. Разом :» + proceeds is at least 65 columns, over the 55 inside DrawTitledWindow(12, 12, 68, 21), so a longer word is not added	system
+str_0db6_46d6	0DB6:46D6	. Итого :	. Разом :	U0DB6.proc_4796; glossary: total = разом	system
+str_0db6_46e0	0DB6:46E0	4. Земля - 	4. Земля - 	U0DB6.proc_4796	system
+str_0db6_46ec	0DB6:46EC	 акр. по 	 акр. по 	U0DB6.proc_4796	system
+str_0db6_46f6	0DB6:46F6	5. Долг без 	5. Вам винні без 	U0DB6.proc_4796; DS:3FFA is money owed TO the player (X1 merge, hunt 4 F6): «Вам винні», the pair of «Ви винні» (DS:4018); wording as TR2 posted on KOM-56; percent number follows; width: inside the 57-column act window (12,12,68,21); whole line fits	system
+str_0db6_4703	0DB6:4703	 процентов - 	 відсотків - 	U0DB6.proc_4796; glossary: interest/percent = відсоток; amount follows	system
+str_0db6_4711	0DB6:4711	________________________________________________	________________________________________________	U0DB6.proc_4796; not text: underline	system
+str_0db6_4742	0DB6:4742	Итого Остаток Долга:	Разом залишок боргу:	U0DB6.proc_4796; glossary: remaining debt = залишок боргу; the sum the player still owes	system
+str_0db6_4757	0DB6:4757	Прощайте 	Прощавайте, 	U0DB6.proc_4796; player name follows; width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	bailiff
+str_0db6_4761	0DB6:4761	Буду Рада видеть Вас в любой удобный для Вас момент!	Буду Рада бачити Вас у будь-який зручний для Вас момент!	U0DB6.proc_4796; Ви; «Рада» is capitalised on purpose in the Russian: a wink at the company Rada Ltd., which Ukrainian keeps («рада» = glad) (adaptation kept); width: MessageBox sizes itself to its longer line (max 74 columns, dc10.pas MessageBox), the line fits	bailiff
+str_0db6_5470	0DB6:5470	Comcase.cmr	Comcase.cmr	U0DB6.proc_5488; not text: file name	system
+str_0db6_547c	0DB6:547C	comcase.cmr	comcase.cmr	U0DB6.proc_5488; not text: file name	system
+str_0db6_54d1	0DB6:54D1	 	 	U0DB6.proc_54d3; not text: blank cell	system
+str_0db6_5b41	0DB6:5B41	   	   	U0DB6.proc_5b45; not text: blanks	system
+str_0db6_5c91	0DB6:5C91	Rada Ltd. Предлагает...	Rada Ltd. Пропонує...	U0DB6.proc_61cc; company name kept as printed; advertising page, Ви; shown at every normal end (0000:5CD9, spec/intro-credits.md rules 17 and 18)	Rada
+str_0db6_5ca9	0DB6:5CA9	SoftMaker Tools! - Это мощная инструментальная среда разработчика	SoftMaker Tools! - це потужне інструментальне середовище розробника	U0DB6.proc_61cc; product name kept; shown at every normal end (0000:5CD9, spec/intro-credits.md rules 17 and 18); width: inside the 71-column advert window (4,2,76,22), after a 3-blank lead	Rada
+str_0db6_5ceb	0DB6:5CEB	в среде Turbo Pascal	у середовищі Turbo Pascal	U0DB6.proc_61cc; product name kept; shown at every normal end (0000:5CD9, spec/intro-credits.md rules 17 and 18); width: inside the 71-column advert window (4,2,76,22), after a 3-blank lead	Rada
+str_0db6_5d00	0DB6:5D00	Используя процедуры и функции SoftMaker Tools!, Вы - 	Використовуючи процедури та функції SoftMaker Tools!, Ви - 	U0DB6.proc_61cc; advertising text, translated; not author credit (see PR-23, question); shown at every normal end (0000:5CD9, spec/intro-credits.md rules 17 and 18); width: inside the 71-column advert window (4,2,76,22), after a 3-blank lead	Rada

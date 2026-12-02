@@ -1,0 +1,13 @@
+# dump	keys	field	value	line
+0	10	date	1-Jan-2000	main.txt:5
+0	10	weekday	Суббота	main.txt:6
+0	10	account	43375	main.txt:5
+0	10	you owe	0	main.txt:6
+0	10	owed to you	0	main.txt:7
+0	10	profit	0	main.txt:8
+0	10	house_fee_rate	8.0%	main.txt:10
+0	10	land_fee_rate	4.0%	main.txt:11
+0	10	credit_rate_percent	9	main.txt:11
+0	10	lent_rate_percent	7	main.txt:12
+0	10	income_tax_rate	3	main.txt:13
+0	10	BC	15	main.txt:14

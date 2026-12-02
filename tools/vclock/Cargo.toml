@@ -1,0 +1,5 @@
+[package]
+name = "vclock"
+version = "0.1.0"
+edition = "2021"
+description = "Writes VCLOCK.COM, a DOS resident virtual clock for the reference stand (DR-1 section 5 fallback)"

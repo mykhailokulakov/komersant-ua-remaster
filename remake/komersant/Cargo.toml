@@ -1,0 +1,21 @@
+[package]
+name = "komersant"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+app = { path = "../app" }
+domain = { path = "../domain" }
+adapter-terminal = { path = "../adapter-terminal" }
+adapter-messages = { path = "../adapter-messages" }
+adapter-highscores = { path = "../adapter-highscores" }
+adapter-random = { path = "../adapter-random" }
+adapter-clock = { path = "../adapter-clock" }
+adapter-sound = { path = "../adapter-sound" }
+adapter-debuglog = { path = "../adapter-debuglog" }
+printable = { path = "../../tools/printable" }
+
+[dev-dependencies]
+catalogue = { path = "../../tools/catalogue" }
+screen = { path = "../../tools/screen" }
+stand = { path = "../../tools/stand" }

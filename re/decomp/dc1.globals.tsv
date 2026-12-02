@@ -1,0 +1,56 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+DS:0002	holiday_greetings	array[1..3] of string[27] (stride 28; typed constant)	0000:00BB-00C8 address 0002+28*(holiday_index-1); text printed after 'C '; contents read from re/image.bin DS+0002
+DS:0056	dream_phrases	array[1..3] of string[43] (stride 44, first element at DS:0056; typed constant)	0000:0161-0178 address 002a+44*r, r=Random(3)+1; texts 'купить прекрасный Кольт и 1 патрон', 'целый день кататься на трамвае', 'наконец-то плюнуть на все и сходить в музей'
+DS:03A3	year_number	Byte	0000:0B01-0B07 := year - 0x7cf (year - 1999); 0000:0942-0950 times 12; file number 'Comers'+(year_number-1)+'.rec' at 0000:09E9-09F5
+DS:03A4	day_of_month	Word (initial 31)	0000:0933 := 1 at month change; 0000:0071-0082 compared with 1 and 7; caller compares with 28..32 at 0000:130F-137A
+DS:03A6	month	Word (initial 12)	0000:093E inc at month change; 0000:0968 = 13 closes the year; 0000:0AC1 := 1; 0000:0066-0093 holiday test
+DS:03A8	year	Word (initial 1999)	0000:0AD1-0AEE compared with 0x7d0 (2000) and mod 5; 0000:0AF8 inc; 0000:0B01 minus 0x7cf
+DS:03B1	year_wrapped	Byte (boolean, initial 1)	0000:0AF1-0AFC year := year+1 when set, then cleared; written by U0DB6.proc_148b at 0DB6:1540 (new current_player <= old one, i.e. the round of players wrapped)
+DS:03C4	month_number	Word (initial 0)	0000:021D guard (> 0 else skip bills); 0000:094C-0950 := year_number*12 + month (months since Dec 1999 = 12)
+DS:04A6	friend_debt_due	array[p] of Real48 (stride 6)	0000:028D-02C7 > 0.0 triggers message 'С Вас за прошлый месяц - ' and is charged; set by U05D0 friend event at 05D0:1D35
+DS:04C6	play_seconds	array[p] of LongInt (stride 4)	0000:0998-09B9 += elapsed seconds of the player's year (U0DB6.proc_19e6)
+DS:04FB	friend_debt_active	array[p] of Byte (boolean?)	0000:0274 must be nonzero for the friend bill; written at 05D0:1EA4
+DS:1D0E	credit_counter?	Byte (initial 0)	0000:0953-0965 halved at every month change; zeroed at 0000:5ADA, incremented at 0000:261C in the credit routine (name uncertain, see Open questions)
+DS:1D0F	last_key	Byte	every Msg call site stores al after U0DB6.proc_0909 here (0000:003A, 00d2, 0182, 031f, 03d0, 047d, 07a8, 08e6)
+DS:1D10	clock_hour	Word	0000:0A6F-0A83 first var argument of U13F2.GetTime(Hour, Minute, Second, Sec100); read at 0a88
+DS:1D12	clock_minute	Word	second argument of GetTime at 0000:0A74-0A7D; read at 0aa6
+DS:1D16	clock_second	Word	third argument of GetTime at 0000:0A79-0A7D; read at 0aae
+DS:1D18	clock_sec100	Word	fourth argument of GetTime at 0000:0A7E-0A82; not read in this range
+DS:3CE0	rec_file	file variable (record size 44 = 0x2c; Comers<NN>.rec)	0000:0A04 FileAssign, 0a12 FileRewrite(f, 0x2c), 0a3c FileWrite, 0a54 FileClose
+DS:3D34	high_score_table	array[1..15] of 44-byte record (record i at 3d34 + 44*i)	0000:0A1C-0A49 writes records 1..15 with Write(rec_file, record); format: spec/formats.md
+DS:3FFA	debt_total	array[p] of Real48 (stride 6)	0000:0B6D-0B8C := 0.0 then summed over the 12 slots at 0e51-0e73; the money the player lent (receivable, F6); printed in U0DB6 (0DB6:1C00, 0DB6:5080)
+DS:4018	credit_total	array[p] of Real48 (stride 6)	0000:0B4C-0B6B := 0.0 then summed at 0ce2-0d04; printed 'Вы должны' (0000:1116, listing 0000:1751): what the player himself owes (borrowed, F6)
+DS:401E	debt_balance	array[slot 1..12][p] of Real48; address 401e + 30*slot + 6*p	0000:0D08-0DFB grows by debt_rate percent per month; cleared at 0DB6:5212 in the bankruptcy routine
+DS:403B	mafia_share_percent	array[p] of Byte	0000:03F6-0440 percent of profit taken by the mafia ('Должок'); set Random+2 at 05D0:1BC0-1BCC
+DS:4186	credit_balance	array[slot 1..12][p] of Real48; address 4186 + 30*slot + 6*p	0000:0BC8-0C94 grows by credit_rate percent per month
+DS:430C	credit_rate	array[slot 1..12][p] of Byte; address 430c + 5*slot + p	0000:0BD2-0BEF used as percent; assigned from credit_rate_percent at 0000:25D9
+DS:4348	debt_rate	array[slot 1..12][p] of Byte; address 4348 + 5*slot + p	0000:0D4D-0D5E used as percent; assigned from debt_rate_percent at 0000:2844
+DS:447A	cash_snapshot	Real48	0000:0251-0269 profit := cash[p] - cash_snapshot; 0000:033D-0344 := cash[p]; also written at 0DB6:1598 in NextPlayer
+DS:4480	house_rate	Real48	0000:06F5-0701 multiplies house_value; 0000:073D-0744 := (Random(15)+7)/100.0
+DS:4486	land_rate	Real48	0000:0814-0820 multiplier of the land charge; 0000:085A-0861 := (Random(7)+1)/100.0
+DS:448C	bill_amount	Real48 (scratch)	0000:0764-076B and 08a2-08a9; shown with MoneyStr in 'Счет за дом' / 'Счет за землю'
+DS:4498	profit	Real48 (scratch)	0000:0262-0269 := cash[p] - cash_snapshot; > 0.0 enables tax and mafia share (0000:0348-0360)
+DS:449E	income_tax_percent	Real48	0000:036E-037A profit * DS:449E / 100.0 under 'Налоговая инспекция'; set from a byte at 05D0:25F9
+DS:44A4	tax_or_share	Real48 (scratch)	0000:038C-0393 tax; 0000:0439-0440 reused for the mafia share
+DS:44B6	oil_usage	Real48	0000:04BE-04CA subtracted from oil_stock[p]; assigned at 0000:05B9, 063c, 06b2 (seasonal)
+DS:44C8	house_value	Real48	0000:06CF-06E5 > 0.0 and multiplied by house_rate; kind of value uncertain (Open questions)
+DS:44CE	land_price	Real48	0000:07F7-080F multiplied with acres; 0000:1057-1076 copied to land_price_history[month]; changed by U0DB6.proc_12f1
+DS:44D4	oil_price	array[0..] of Real48 (stride 6; element 0 is the charted oil price, elements p>=1 are read per player)	0000:107A-1099 element [0] copied to oil_price_history; [p] read at twelve sites between 0000:055F and 0000:0FDA (Open questions 1)
+DS:44F2	cash	array[p] of Real48 (stride 6)	0000:0236-0269 and 08e9-092f: balance reduced by the month's bills; 'У Вас на счету' on the screen at 0000:1106
+DS:4510	land_acres	array[p] of Real48 (stride 6)	0000:07BD-082E multiplied by land_price and land_rate; 'акр' in the glossary
+DS:452E	oil_stock	array[p] of Real48 (stride 6)	0000:04A3-0533 reduced by oil_usage, clamped at 0.0; meaning (barrels owned) assumed
+DS:4552	session_start_seconds	LongInt	0000:0A88-0ABD := hour*3600 + minute*60 + second at year change; read by U0DB6.proc_19e6 (0DB6:1A3D)
+DS:455A	oil_price_history	array[1..12] of Real48, first element at DS:455A (address 4554 + 6*month)	0000:107A-1099 := oil_price[0]; charted as 'нефть' by U0AB6.proc_191c (0AB6:1944 passes 455a)
+DS:4556	elapsed_seconds	LongInt (scratch)	0000:0981-098D := ElapsedSeconds; added to play_seconds[p]
+DS:45A2	land_price_history	array[1..12] of Real48, first element at DS:45A2 (address 459c + 6*month)	0000:1057-1076 := land_price; charted as 'землю' by U0AB6.proc_191c (0AB6:1957 passes 45a2)
+DS:4688	credit_rate_percent	Word	0000:1000-100A Round(...)+3; printed under 'Процент под кредит:' (0000:18A3); stored to credit_rate at 0000:25C2
+DS:468A	debt_rate_percent	Word	0000:0F3E-0F44 Round(...)+3, then 0000:100D-1021 capped to 31..39 when > 40; printed under 'Процент под долг  :' (0000:18D2); stored to debt_rate at 0000:282D
+DS:468D	holiday_index	Byte	0000:0061-0095 set 0..3 by the calendar test; selects the greeting text
+DS:468E	slot	Byte (loop counter 1..12)	0000:0B8E-0E7E loop variable for credit_balance / debt_balance slots
+DS:4695	current_player	Byte (1-based)	indexes every per-player table in this range; advanced by U0DB6.proc_148b (0DB6:1510-151F)
+DS:469B	exchange_notice_shown	Byte (boolean?)	0000:0939 := 0 at month change; set to 1 after a message at 0000:31D1 and 0000:3721, tested at 0000:36CE and 0000:4658 ('Биржа')
+DS:469E	sound_enabled	Byte (boolean)	0000:0B16 gates the descending beeps; also tested at 0AB6:198A
+DS:469F	special_day_flag	Byte (boolean?)	0000:0ACC := 0 at year change; set to 1 at 05D0:1A03 and 05D0:20CA
+DS:46A0	jubilee_year	Byte (boolean?)	0000:0AD1-0AEE := year > 2000 and year mod 5 = 0; tested at 05D0:0A8C and 05D0:1A1E
+DS:4831	player_name	array[p] of string[10] (stride 11)	0000:0120-0142 'Дорогой ' + name + '!'; also 0DB6:1561
+DS:487F	friend_name	array[p] of string[16] (stride 17)	0000:02CA-02DB title of the friend's bill; filled by StrStore at 05D0:1D5F-1D6E

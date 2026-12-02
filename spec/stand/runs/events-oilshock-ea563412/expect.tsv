@@ -1,0 +1,109 @@
+# dump	keys	field	value	line
+10	10	date	1-Jan-2000	screens/10.txt:5
+10	10	weekday	Суббота	screens/10.txt:6
+10	10	account	50210	screens/10.txt:5
+10	10	BC	16	screens/10.txt:14
+10	10	player_money[1]	900000002244	mem DS:44F8
+10	10	oil_price_bc[1]	847895d04b78	mem DS:44DA
+10	10	player_oil[1]	88000000003a	mem DS:4534
+10	10	player_land[1]	870000000044	mem DS:4516
+10	10	hospital_days_left[1]	00	mem DS:03BE
+10	10	date	060101000100d007	mem DS:03A2
+10	10	oil_price_bc[0]	860000000000	mem DS:44D4
+65	65	str_05d0_0e5b	Инюрколлегия	screens/65.txt:15
+65	65	str_05d0_0e68	С прискорбием сообщаем, что у Вас умер дедушка	screens/65.txt:17
+65	65	player_money[1]	900000002244	mem DS:44F8
+65	65	oil_price_bc[1]	849fa3c36b7a	mem DS:44DA
+65	65	player_oil[1]	88000000003a	mem DS:4534
+65	65	player_land[1]	870000000044	mem DS:4516
+65	65	hospital_days_left[1]	00	mem DS:03BE
+65	65	date	03010c000100d007	mem DS:03A2
+65	65	oil_price_bc[0]	860000000000	mem DS:44D4
+66	66	str_05d0_0e8f	Завещание	screens/66.txt:15
+66	66	str_05d0_0e99	Вы получили наследство  65931 Гробль	screens/66.txt:17
+66	66	player_money[1]	91374a64d662	mem DS:44F8
+66	66	oil_price_bc[1]	849fa3c36b7a	mem DS:44DA
+66	66	player_oil[1]	88000000003a	mem DS:4534
+66	66	player_land[1]	870000000044	mem DS:4516
+66	66	hospital_days_left[1]	00	mem DS:03BE
+66	66	date	03010c000100d007	mem DS:03A2
+66	66	oil_price_bc[0]	860000000000	mem DS:44D4
+125	125	str_05d0_0bd1	Секретарь	screens/125.txt:15
+125	125	str_05d0_12b8	Не хотите ли расслабиться, сходить в ресторан [1 - да]	screens/125.txt:17
+125	125	player_money[1]	91374a64d662	mem DS:44F8
+125	125	oil_price_bc[1]	85c122475a05	mem DS:44DA
+125	125	player_oil[1]	88000000003a	mem DS:4534
+125	125	player_land[1]	870000000044	mem DS:4516
+125	125	hospital_days_left[1]	00	mem DS:03BE
+125	125	date	070117000100d007	mem DS:03A2
+125	125	oil_price_bc[0]	860000000000	mem DS:44D4
+126	126	str_05d0_01f4	Color Music	screens/126.txt:13
+126	126	str_05d0_0200	Официант	screens/126.txt:15
+126	126	str_05d0_0209	Извините, с Вами хочет поговорить какой-то странный тип	screens/126.txt:17
+126	126	player_money[1]	91374a64d662	mem DS:44F8
+126	126	oil_price_bc[1]	85c122475a05	mem DS:44DA
+126	126	player_oil[1]	88000000003a	mem DS:4534
+126	126	player_land[1]	870000000044	mem DS:4516
+126	126	hospital_days_left[1]	00	mem DS:03BE
+126	126	date	070117000100d007	mem DS:03A2
+126	126	oil_price_bc[0]	860000000000	mem DS:44D4
+127	127	ds_1c42	Чувак!	screens/127.txt:15
+127	127	str_05d0_0241	Я могу продать Вам    879 баррл. нефти по     11 Гробль	screens/127.txt:17
+127	127	player_money[1]	91374a64d662	mem DS:44F8
+127	127	oil_price_bc[1]	85c122475a05	mem DS:44DA
+127	127	player_oil[1]	88000000003a	mem DS:4534
+127	127	player_land[1]	870000000044	mem DS:4516
+127	127	hospital_days_left[1]	00	mem DS:03BE
+127	127	date	070117000100d007	mem DS:03A2
+127	127	oil_price_bc[0]	860000000000	mem DS:44D4
+128	128	str_05d0_0267	Думай скорее	screens/128.txt:15
+128	128	str_05d0_0274	Если согласен, нажми 1	screens/128.txt:17
+128	128	player_money[1]	91374a64d662	mem DS:44F8
+128	128	oil_price_bc[1]	85c122475a05	mem DS:44DA
+128	128	player_oil[1]	88000000003a	mem DS:4534
+128	128	player_land[1]	870000000044	mem DS:4516
+128	128	hospital_days_left[1]	00	mem DS:03BE
+128	128	date	070117000100d007	mem DS:03A2
+128	128	oil_price_bc[0]	860000000000	mem DS:44D4
+129	129	str_05d0_0200	Официант	screens/129.txt:15
+129	129	str_05d0_02ab	С Вас по счету -    126 Гроблей	screens/129.txt:17
+129	129	player_money[1]	916e66434750	mem DS:44F8
+129	129	oil_price_bc[1]	85c122475a05	mem DS:44DA
+129	129	player_oil[1]	8b9d99412105	mem DS:4534
+129	129	player_land[1]	870000000044	mem DS:4516
+129	129	hospital_days_left[1]	00	mem DS:03BE
+129	129	date	070117000100d007	mem DS:03A2
+129	129	oil_price_bc[0]	860000000000	mem DS:44D4
+131	131	str_05d0_1084	Программа "Время"	screens/131.txt:15
+131	131	ds_1aea	Забастовка рабочих нефтеперерабатывающей промышленности	screens/131.txt:17
+131	131	date	24-Jan-2000	screens/131.txt:5
+131	131	weekday	Понедельник	screens/131.txt:6
+131	131	account	106639	screens/131.txt:5
+131	131	BC	17	screens/131.txt:14
+131	131	player_money[1]	916e66434750	mem DS:44F8
+131	131	oil_price_bc[1]	85dcdfa53807	mem DS:44DA
+131	131	player_oil[1]	8b9d99412105	mem DS:4534
+131	131	player_land[1]	870000000044	mem DS:4516
+131	131	hospital_days_left[1]	00	mem DS:03BE
+131	131	date	010118000100d007	mem DS:03A2
+131	131	oil_price_bc[0]	840000000000	mem DS:44D4
+132	132	str_05d0_1096	Super Channel	screens/132.txt:15
+132	132	str_05d0_10a4	В результате чего нефть упала в цене в 4.12 раза!	screens/132.txt:17
+132	132	player_money[1]	916e66434750	mem DS:44F8
+132	132	oil_price_bc[1]	85dcdfa53807	mem DS:44DA
+132	132	player_oil[1]	8b9d99412105	mem DS:4534
+132	132	player_land[1]	870000000044	mem DS:4516
+132	132	hospital_days_left[1]	00	mem DS:03BE
+132	132	date	010118000100d007	mem DS:03A2
+132	132	oil_price_bc[0]	840000000000	mem DS:44D4
+136	136	date	25-Jan-2000	screens/136.txt:5
+136	136	weekday	Вторник	screens/136.txt:6
+136	136	account	106639	screens/136.txt:5
+136	136	BC	17	screens/136.txt:14
+136	136	player_money[1]	916e66434750	mem DS:44F8
+136	136	oil_price_bc[1]	851c2a209e04	mem DS:44DA
+136	136	player_oil[1]	8b9d99412105	mem DS:4534
+136	136	player_land[1]	870000000044	mem DS:4516
+136	136	hospital_days_left[1]	00	mem DS:03BE
+136	136	date	020119000100d007	mem DS:03A2
+136	136	oil_price_bc[0]	840000000000	mem DS:44D4

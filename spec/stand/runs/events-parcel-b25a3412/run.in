@@ -1,0 +1,15 @@
+# KOM-184 ST7: E31 parcel, the bomb branch (events.md OQ1: play_time_origin); LongInt 12345ab2; str_05d0_1560 on 5-1-2000 after 29 keys; the script ends at the next day's first panel (33 keys)
+seed b25a3412
+clock vclock
+feed
+final final.txt
+memdump DS:44F8 6 cash
+memdump DS:44DA 6 bc
+memdump DS:4534 6 oil
+memdump DS:4516 6 land
+memdump DS:03BE 1 hosp
+memdump DS:03A2 8 date
+memdump DS:4552 4 ptime
+memdump DS:4879 1 car
+memdump DS:487F 1 rooms
+keys enter 2 enter 1 enter a enter space space space space space space space space space space space space space space space space space space space space space space space space space space

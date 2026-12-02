@@ -1,0 +1,327 @@
+# dump	keys	field	value	line
+10	10	date	1-Jan-2000	screens/10.txt:5
+10	10	weekday	Суббота	screens/10.txt:6
+10	10	account	41041	screens/10.txt:5
+10	10	BC	15	screens/10.txt:14
+10	10	player_money[1]	900000005120	mem DS:44F8
+10	10	oil_price_bc[1]	84c8a0c9c469	mem DS:44DA
+10	10	player_oil[1]	88000000001e	mem DS:4534
+10	10	player_land[1]	87000000000e	mem DS:4516
+10	10	hospital_days_left[1]	00	mem DS:03BE
+10	10	date	060101000100d007	mem DS:03A2
+10	10	amount	000000000000	mem DS:448C
+10	10	ransom_refused[1]	00	mem DS:04F0
+10	10	wife_lost[1]	00	mem DS:0502
+10	10	mafia_extorting[1]	00	mem DS:04F6
+10	10	mafia_share_percent[1]	00	mem DS:403C
+10	10	detective_hired[1]	00	mem DS:04FC
+28	28	str_05d0_0bd1	Секретарь	screens/28.txt:15
+28	28	str_05d0_1607	Вам звонил мистер Надирадзе. Просил срочно позвонить ему!	screens/28.txt:17
+28	28	player_money[1]	900000005120	mem DS:44F8
+28	28	oil_price_bc[1]	840d9aef316e	mem DS:44DA
+28	28	player_oil[1]	88000000001e	mem DS:4534
+28	28	player_land[1]	87000000000e	mem DS:4516
+28	28	hospital_days_left[1]	00	mem DS:03BE
+28	28	date	030105000100d007	mem DS:03A2
+28	28	amount	000000000000	mem DS:448C
+28	28	ransom_refused[1]	00	mem DS:04F0
+28	28	wife_lost[1]	00	mem DS:0502
+28	28	mafia_extorting[1]	00	mem DS:04F6
+28	28	mafia_share_percent[1]	00	mem DS:403C
+28	28	detective_hired[1]	00	mem DS:04FC
+29	29	str_05d0_163e	Телефон	screens/29.txt:14
+29	29	player_money[1]	900000005120	mem DS:44F8
+29	29	oil_price_bc[1]	840d9aef316e	mem DS:44DA
+29	29	player_oil[1]	88000000001e	mem DS:4534
+29	29	player_land[1]	87000000000e	mem DS:4516
+29	29	hospital_days_left[1]	00	mem DS:03BE
+29	29	date	030105000100d007	mem DS:03A2
+29	29	amount	000000000000	mem DS:448C
+29	29	ransom_refused[1]	00	mem DS:04F0
+29	29	wife_lost[1]	00	mem DS:0502
+29	29	mafia_extorting[1]	00	mem DS:04F6
+29	29	mafia_share_percent[1]	00	mem DS:403C
+29	29	detective_hired[1]	00	mem DS:04FC
+36	36	ds_10ec	Надирадзе	screens/36.txt:15
+36	36	str_05d0_16bf	Привет! Можно купить     46 акр. земли по    188 Гроблей	screens/36.txt:17
+36	36	player_money[1]	900000005120	mem DS:44F8
+36	36	oil_price_bc[1]	840d9aef316e	mem DS:44DA
+36	36	player_oil[1]	88000000001e	mem DS:4534
+36	36	player_land[1]	87000000000e	mem DS:4516
+36	36	hospital_days_left[1]	00	mem DS:03BE
+36	36	date	030105000100d007	mem DS:03A2
+36	36	amount	000000000000	mem DS:448C
+36	36	ransom_refused[1]	00	mem DS:04F0
+36	36	wife_lost[1]	00	mem DS:0502
+36	36	mafia_extorting[1]	00	mem DS:04F6
+36	36	mafia_share_percent[1]	00	mem DS:403C
+36	36	detective_hired[1]	00	mem DS:04FC
+37	37	str_05d0_16e5	Это город Москва. Ты можешь срочно вылететь?  [1 - Да]	screens/37.txt:17
+37	37	player_money[1]	900000005120	mem DS:44F8
+37	37	oil_price_bc[1]	840d9aef316e	mem DS:44DA
+37	37	player_oil[1]	88000000001e	mem DS:4534
+37	37	player_land[1]	87000000000e	mem DS:4516
+37	37	hospital_days_left[1]	00	mem DS:03BE
+37	37	date	030105000100d007	mem DS:03A2
+37	37	amount	000000000000	mem DS:448C
+37	37	ransom_refused[1]	00	mem DS:04F0
+37	37	wife_lost[1]	00	mem DS:0502
+37	37	mafia_extorting[1]	00	mem DS:04F6
+37	37	mafia_share_percent[1]	00	mem DS:403C
+37	37	detective_hired[1]	00	mem DS:04FC
+87	87	str_05d0_18f8	Спокойно!	screens/87.txt:15
+87	87	str_05d0_1902	Ваша жена в надежном месте	screens/87.txt:17
+87	87	player_money[1]	900000005120	mem DS:44F8
+87	87	oil_price_bc[1]	840d9aef316e	mem DS:44DA
+87	87	player_oil[1]	88000000001e	mem DS:4534
+87	87	player_land[1]	87000000000e	mem DS:4516
+87	87	hospital_days_left[1]	00	mem DS:03BE
+87	87	date	06010f000100d007	mem DS:03A2
+87	87	amount	000000000000	mem DS:448C
+87	87	ransom_refused[1]	00	mem DS:04F0
+87	87	wife_lost[1]	00	mem DS:0502
+87	87	mafia_extorting[1]	00	mem DS:04F6
+87	87	mafia_share_percent[1]	00	mem DS:403C
+87	87	detective_hired[1]	00	mem DS:04FC
+88	88	str_05d0_191d	Выкуп!	screens/88.txt:15
+88	88	str_05d0_1924	Если хочешь увидеть ее живой, гони   1810 Гроблей	screens/88.txt:17
+88	88	player_money[1]	900000005120	mem DS:44F8
+88	88	oil_price_bc[1]	840d9aef316e	mem DS:44DA
+88	88	player_oil[1]	88000000001e	mem DS:4534
+88	88	player_land[1]	87000000000e	mem DS:4516
+88	88	hospital_days_left[1]	00	mem DS:03BE
+88	88	date	06010f000100d007	mem DS:03A2
+88	88	amount	8bf98b523e62	mem DS:448C
+88	88	ransom_refused[1]	00	mem DS:04F0
+88	88	wife_lost[1]	00	mem DS:0502
+88	88	mafia_extorting[1]	00	mem DS:04F6
+88	88	mafia_share_percent[1]	00	mem DS:403C
+88	88	detective_hired[1]	00	mem DS:04FC
+89	89	str_05d0_1948	Последнее предупреждение	screens/89.txt:15
+89	89	str_05d0_1961	Если согласен, нажми единицу, если нет - хорошенько подумай!	screens/89.txt:17
+89	89	player_money[1]	900000005120	mem DS:44F8
+89	89	oil_price_bc[1]	840d9aef316e	mem DS:44DA
+89	89	player_oil[1]	88000000001e	mem DS:4534
+89	89	player_land[1]	87000000000e	mem DS:4516
+89	89	hospital_days_left[1]	00	mem DS:03BE
+89	89	date	06010f000100d007	mem DS:03A2
+89	89	amount	8bf98b523e62	mem DS:448C
+89	89	ransom_refused[1]	00	mem DS:04F0
+89	89	wife_lost[1]	00	mem DS:0502
+89	89	mafia_extorting[1]	00	mem DS:04F6
+89	89	mafia_share_percent[1]	00	mem DS:403C
+89	89	detective_hired[1]	00	mem DS:04FC
+152	152	str_05d0_0c25	Мафия	screens/152.txt:15
+152	152	str_05d0_0c2b	Ты помнишь как ты не пожалел своей жены?	screens/152.txt:17
+152	152	player_money[1]	900000005120	mem DS:44F8
+152	152	oil_price_bc[1]	840d9aef316e	mem DS:44DA
+152	152	player_oil[1]	88000000001e	mem DS:4534
+152	152	player_land[1]	87000000000e	mem DS:4516
+152	152	hospital_days_left[1]	00	mem DS:03BE
+152	152	date	04011b000100d007	mem DS:03A2
+152	152	amount	8bf98b523e62	mem DS:448C
+152	152	ransom_refused[1]	01	mem DS:04F0
+152	152	wife_lost[1]	01	mem DS:0502
+152	152	mafia_extorting[1]	00	mem DS:04F6
+152	152	mafia_share_percent[1]	00	mem DS:403C
+152	152	detective_hired[1]	00	mem DS:04FC
+153	153	str_05d0_0c54	Теперь ежемесячно ты будешь платить нам  5% от дохода!	screens/153.txt:17
+153	153	player_money[1]	900000005120	mem DS:44F8
+153	153	oil_price_bc[1]	840d9aef316e	mem DS:44DA
+153	153	player_oil[1]	88000000001e	mem DS:4534
+153	153	player_land[1]	87000000000e	mem DS:4516
+153	153	hospital_days_left[1]	00	mem DS:03BE
+153	153	date	04011b000100d007	mem DS:03A2
+153	153	amount	8bf98b523e62	mem DS:448C
+153	153	ransom_refused[1]	01	mem DS:04F0
+153	153	wife_lost[1]	01	mem DS:0502
+153	153	mafia_extorting[1]	01	mem DS:04F6
+153	153	mafia_share_percent[1]	05	mem DS:403C
+153	153	detective_hired[1]	00	mem DS:04FC
+195	195	str_0db6_20ce	Ипподром	screens/195.txt:6
+195	195	str_0db6_2112	<empty>	screens/195.txt:12
+195	195	player_money[1]	900000005120	mem DS:44F8
+195	195	oil_price_bc[1]	84b61bbbf470	mem DS:44DA
+195	195	player_oil[1]	88b52a77da17	mem DS:4534
+195	195	player_land[1]	87000000000e	mem DS:4516
+195	195	hospital_days_left[1]	00	mem DS:03BE
+195	195	date	050104000200d007	mem DS:03A2
+195	195	amount	8bf98b523e62	mem DS:448C
+195	195	ransom_refused[1]	01	mem DS:04F0
+195	195	wife_lost[1]	01	mem DS:0502
+195	195	mafia_extorting[1]	01	mem DS:04F6
+195	195	mafia_share_percent[1]	05	mem DS:403C
+195	195	detective_hired[1]	00	mem DS:04FC
+352	352	ds_106c	Добрый день	screens/352.txt:15
+352	352	player_money[1]	900000005120	mem DS:44F8
+352	352	oil_price_bc[1]	841bb6121b6e	mem DS:44DA
+352	352	player_oil[1]	88ffbbf63d09	mem DS:4534
+352	352	player_land[1]	87000000000e	mem DS:4516
+352	352	hospital_days_left[1]	00	mem DS:03BE
+352	352	date	060104000300d007	mem DS:03A2
+352	352	amount	8bf98b523e62	mem DS:448C
+352	352	ransom_refused[1]	01	mem DS:04F0
+352	352	wife_lost[1]	01	mem DS:0502
+352	352	mafia_extorting[1]	01	mem DS:04F6
+352	352	mafia_share_percent[1]	05	mem DS:403C
+352	352	detective_hired[1]	00	mem DS:04FC
+353	353	ds_0620	Сталоне	screens/353.txt:15
+353	353	str_05d0_0ce1	Мои услуги будут стоить Вам в Месяц  43130 Гроблей [1 - Да]	screens/353.txt:17
+353	353	player_money[1]	900000005120	mem DS:44F8
+353	353	oil_price_bc[1]	841bb6121b6e	mem DS:44DA
+353	353	player_oil[1]	88ffbbf63d09	mem DS:4534
+353	353	player_land[1]	87000000000e	mem DS:4516
+353	353	hospital_days_left[1]	00	mem DS:03BE
+353	353	date	060104000300d007	mem DS:03A2
+353	353	amount	8bf98b523e62	mem DS:448C
+353	353	ransom_refused[1]	01	mem DS:04F0
+353	353	wife_lost[1]	01	mem DS:0502
+353	353	mafia_extorting[1]	01	mem DS:04F6
+353	353	mafia_share_percent[1]	05	mem DS:403C
+353	353	detective_hired[1]	00	mem DS:04FC
+354	354	str_05d0_0d95	Соседи	screens/354.txt:15
+354	354	str_05d0_0d9c	У Вас невеста? Поздравляем! Приглашай на свадьбу!	screens/354.txt:17
+354	354	player_money[1]	900000005120	mem DS:44F8
+354	354	oil_price_bc[1]	841bb6121b6e	mem DS:44DA
+354	354	player_oil[1]	88ffbbf63d09	mem DS:4534
+354	354	player_land[1]	87000000000e	mem DS:4516
+354	354	hospital_days_left[1]	00	mem DS:03BE
+354	354	date	060104000300d007	mem DS:03A2
+354	354	amount	8bf98b523e62	mem DS:448C
+354	354	ransom_refused[1]	01	mem DS:04F0
+354	354	wife_lost[1]	00	mem DS:0502
+354	354	mafia_extorting[1]	01	mem DS:04F6
+354	354	mafia_share_percent[1]	05	mem DS:403C
+354	354	detective_hired[1]	00	mem DS:04FC
+355	355	str_05d0_01a9	Друзья	screens/355.txt:15
+355	355	str_05d0_01b0	Прими скромную сумму в  14541 Гробль	screens/355.txt:17
+355	355	player_money[1]	90d5c3501e59	mem DS:44F8
+355	355	oil_price_bc[1]	841bb6121b6e	mem DS:44DA
+355	355	player_oil[1]	88ffbbf63d09	mem DS:4534
+355	355	player_land[1]	87000000000e	mem DS:4516
+355	355	hospital_days_left[1]	00	mem DS:03BE
+355	355	date	060104000300d007	mem DS:03A2
+355	355	amount	8e550f433563	mem DS:448C
+355	355	ransom_refused[1]	01	mem DS:04F0
+355	355	wife_lost[1]	00	mem DS:0502
+355	355	mafia_extorting[1]	01	mem DS:04F6
+355	355	mafia_share_percent[1]	05	mem DS:403C
+355	355	detective_hired[1]	00	mem DS:04FC
+356	356	str_05d0_01c8	Метрдотель	screens/356.txt:15
+356	356	str_05d0_01d3	Добро пожаловать в наш ресторан!	screens/356.txt:17
+356	356	player_money[1]	90d5c3501e59	mem DS:44F8
+356	356	oil_price_bc[1]	841bb6121b6e	mem DS:44DA
+356	356	player_oil[1]	88ffbbf63d09	mem DS:4534
+356	356	player_land[1]	87000000000e	mem DS:4516
+356	356	hospital_days_left[1]	00	mem DS:03BE
+356	356	date	060104000300d007	mem DS:03A2
+356	356	amount	8e550f433563	mem DS:448C
+356	356	ransom_refused[1]	01	mem DS:04F0
+356	356	wife_lost[1]	00	mem DS:0502
+356	356	mafia_extorting[1]	01	mem DS:04F6
+356	356	mafia_share_percent[1]	05	mem DS:403C
+356	356	detective_hired[1]	00	mem DS:04FC
+357	357	str_05d0_01f4	Color Music	screens/357.txt:13
+357	357	str_05d0_0200	Официант	screens/357.txt:15
+357	357	str_05d0_02ab	С Вас по счету -   4740 Гроблей	screens/357.txt:17
+357	357	player_money[1]	90fe6a219a46	mem DS:44F8
+357	357	oil_price_bc[1]	841bb6121b6e	mem DS:44DA
+357	357	player_oil[1]	88ffbbf63d09	mem DS:4534
+357	357	player_land[1]	87000000000e	mem DS:4516
+357	357	hospital_days_left[1]	00	mem DS:03BE
+357	357	date	060104000300d007	mem DS:03A2
+357	357	amount	8db5c67a2114	mem DS:448C
+357	357	ransom_refused[1]	01	mem DS:04F0
+357	357	wife_lost[1]	00	mem DS:0502
+357	357	mafia_extorting[1]	01	mem DS:04F6
+357	357	mafia_share_percent[1]	05	mem DS:403C
+357	357	detective_hired[1]	00	mem DS:04FC
+406	406	str_05d0_0bd1	Секретарь	screens/406.txt:15
+406	406	str_05d0_1607	Вам звонил мистер Надирадзе. Просил срочно позвонить ему!	screens/406.txt:17
+406	406	player_money[1]	90fe6a219a46	mem DS:44F8
+406	406	oil_price_bc[1]	843d3d95c071	mem DS:44DA
+406	406	player_oil[1]	88ffbbf63d09	mem DS:4534
+406	406	player_land[1]	87000000000e	mem DS:4516
+406	406	hospital_days_left[1]	00	mem DS:03BE
+406	406	date	02010e000300d007	mem DS:03A2
+406	406	amount	8db5c67a2114	mem DS:448C
+406	406	ransom_refused[1]	01	mem DS:04F0
+406	406	wife_lost[1]	00	mem DS:0502
+406	406	mafia_extorting[1]	01	mem DS:04F6
+406	406	mafia_share_percent[1]	05	mem DS:403C
+406	406	detective_hired[1]	00	mem DS:04FC
+407	407	str_05d0_163e	Телефон	screens/407.txt:14
+407	407	player_money[1]	90fe6a219a46	mem DS:44F8
+407	407	oil_price_bc[1]	843d3d95c071	mem DS:44DA
+407	407	player_oil[1]	88ffbbf63d09	mem DS:4534
+407	407	player_land[1]	87000000000e	mem DS:4516
+407	407	hospital_days_left[1]	00	mem DS:03BE
+407	407	date	02010e000300d007	mem DS:03A2
+407	407	amount	8db5c67a2114	mem DS:448C
+407	407	ransom_refused[1]	01	mem DS:04F0
+407	407	wife_lost[1]	00	mem DS:0502
+407	407	mafia_extorting[1]	01	mem DS:04F6
+407	407	mafia_share_percent[1]	05	mem DS:403C
+407	407	detective_hired[1]	00	mem DS:04FC
+414	414	str_05d0_0bd1	Секретарь	screens/414.txt:15
+414	414	str_05d0_16af	Никого нет дома	screens/414.txt:17
+414	414	player_money[1]	90fe6a219a46	mem DS:44F8
+414	414	oil_price_bc[1]	843d3d95c071	mem DS:44DA
+414	414	player_oil[1]	88ffbbf63d09	mem DS:4534
+414	414	player_land[1]	87000000000e	mem DS:4516
+414	414	hospital_days_left[1]	00	mem DS:03BE
+414	414	date	02010e000300d007	mem DS:03A2
+414	414	amount	8db5c67a2114	mem DS:448C
+414	414	ransom_refused[1]	01	mem DS:04F0
+414	414	wife_lost[1]	00	mem DS:0502
+414	414	mafia_extorting[1]	01	mem DS:04F6
+414	414	mafia_share_percent[1]	05	mem DS:403C
+414	414	detective_hired[1]	00	mem DS:04FC
+433	433	str_05d0_0d17	Радио Россия	screens/433.txt:15
+433	433	str_05d0_0d24	Разоблачена крупная мафиозная группировка!	screens/433.txt:17
+433	433	date	18-Mar-2000	screens/433.txt:5
+433	433	weekday	Суббота	screens/433.txt:6
+433	433	account	50842	screens/433.txt:5
+433	433	BC	15	screens/433.txt:14
+433	433	player_money[1]	90fe6a219a46	mem DS:44F8
+433	433	oil_price_bc[1]	843d3d95c071	mem DS:44DA
+433	433	player_oil[1]	88ffbbf63d09	mem DS:4534
+433	433	player_land[1]	87000000000e	mem DS:4516
+433	433	hospital_days_left[1]	00	mem DS:03BE
+433	433	date	060112000300d007	mem DS:03A2
+433	433	amount	8db5c67a2114	mem DS:448C
+433	433	ransom_refused[1]	01	mem DS:04F0
+433	433	wife_lost[1]	00	mem DS:0502
+433	433	mafia_extorting[1]	01	mem DS:04F6
+433	433	mafia_share_percent[1]	05	mem DS:403C
+433	433	detective_hired[1]	00	mem DS:04FC
+434	434	str_05d0_0d4f	Полиция	screens/434.txt:15
+434	434	str_05d0_0d57	Теперь Вы свободны от выплат!	screens/434.txt:17
+434	434	player_money[1]	90fe6a219a46	mem DS:44F8
+434	434	oil_price_bc[1]	843d3d95c071	mem DS:44DA
+434	434	player_oil[1]	88ffbbf63d09	mem DS:4534
+434	434	player_land[1]	87000000000e	mem DS:4516
+434	434	hospital_days_left[1]	00	mem DS:03BE
+434	434	date	060112000300d007	mem DS:03A2
+434	434	amount	8db5c67a2114	mem DS:448C
+434	434	ransom_refused[1]	01	mem DS:04F0
+434	434	wife_lost[1]	00	mem DS:0502
+434	434	mafia_extorting[1]	01	mem DS:04F6
+434	434	mafia_share_percent[1]	05	mem DS:403C
+434	434	detective_hired[1]	00	mem DS:04FC
+438	438	date	19-Mar-2000	screens/438.txt:5
+438	438	weekday	ВОСКРЕСЕНЬЕ	screens/438.txt:6
+438	438	account	50842	screens/438.txt:5
+438	438	BC	15	screens/438.txt:14
+438	438	player_money[1]	90fe6a219a46	mem DS:44F8
+438	438	oil_price_bc[1]	843d3d95c071	mem DS:44DA
+438	438	player_oil[1]	88ffbbf63d09	mem DS:4534
+438	438	player_land[1]	87000000000e	mem DS:4516
+438	438	hospital_days_left[1]	00	mem DS:03BE
+438	438	date	070113000300d007	mem DS:03A2
+438	438	amount	8db5c67a2114	mem DS:448C
+438	438	ransom_refused[1]	00	mem DS:04F0
+438	438	wife_lost[1]	00	mem DS:0502
+438	438	mafia_extorting[1]	00	mem DS:04F6
+438	438	mafia_share_percent[1]	00	mem DS:403C
+438	438	detective_hired[1]	00	mem DS:04FC

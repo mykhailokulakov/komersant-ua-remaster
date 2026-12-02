@@ -1,0 +1,49 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+DS:03A3	years_in_business?	Byte	read at 05D0:0332 (gift factor) and 05D0:1A3A (StrLong into 'Поздравляем с юбилем - N лет в Бизнесе', str_0bfe/str_0c16); no writer in range (Q4)
+DS:03A4	calendar_day?	Word	05D0:19FD compared with birthday_day?[p]; DR-1 F11: incremented once per clock tick at 0000:11EC (Q3)
+DS:03A6	calendar_month?	Word	05D0:19EA compared with birthday_month?[p]; no writer in range (Q3)
+DS:03AA	oil_offer_price	Real48 (03aa..03af)	written 05D0:0579..05D0:0580 = oil_base_price? / (Random(3)+2); printed after ' баррл. нефти по ' (str_0255, 05D0:07B2..05D0:07C1); multiplied by offered barrels at 05D0:0649 and 05D0:0908
+DS:03B2	helper_advice_count[p]	array[1..5] of Byte, a[1] at 03b2 (displaced base 03b1)	incremented 05D0:1F1B per advice given, cleared 05D0:1EAF and 05D0:206C, compared with 7 at 05D0:1FF3; DS:03B1 itself is a separate byte (unindexed in MAIN)
+DS:03B8	restaurant_visits[p]	array[1..5] of Byte, a[1] at 03b8 (displaced base 03b7)	inc byte [di+3b7] at 05D0:02FC, first statement of proc_02e6; glossary: restaurant
+DS:03C6	timer_3c4[p]?	array[1..5] of Word, a[1] at 03c6 (displaced base 03c4)	cleared 05D0:0483 when an oil offer is made, decremented while above 1 at 05D0:1B34; no reader in range (Q5)
+DS:03D0	stolen_oil_timer[p]	array[1..5] of Word, a[1] at 03d0 (displaced base 03ce)	set to Random(10)+1+6 at 05D0:0887 when stolen oil is bought, cleared 05D0:0474, decremented while above 1 at 05D0:1B17
+DS:03DA	oil_offer_barrels[p]	array[1..5] of Real48, a[1] at 03da (displaced base 03d4)	written 05D0:0604, 05D0:06F8, 05D0:0741; printed with Money(0,...) at 05D0:0789 after 'Я могу продать Вам '; added to player_oil_barrels at 05D0:08E1
+DS:04AC	helper_fee[p]	array[1..5] of Real48, a[1] at 04ac (displaced base 04a6)	zero for free helpers 05D0:1C90..05D0:1C9C; else rank*(1000..3000) 05D0:1D35; printed after 'будут стоить Вам в Месяц ' (05D0:1E20..05D0:1E2F); zero selects the 'бесплатны' text (05D0:1DCD)
+DS:04EA	stolen_oil_flag[p]	array[1..5] of Boolean, a[1] at 04ea (displaced base 04e9)	set 05D0:054C to (Random < 0.005*rank); tested 05D0:045F to skip a new offer; the arms that read it for police and court come after the split
+DS:04F0	mafia_contact[p]?	array[1..5] of Boolean, a[1] at 04f0 (displaced base 04ef)	read 05D0:1B3F (gate of the first mafia demand); cleared 05D0:2084; the writer is outside the range (Q6)
+DS:04F6	mafia_extorting[p]	array[1..5] of Boolean, a[1] at 04f6 (displaced base 04f5)	set 05D0:1BB1 after 'Ты помнишь как ты не пожалел своей жены?'; tested 05D0:1B50, 05D0:1C2E, 05D0:1FA1; cleared 05D0:2078
+DS:04FC	helper_hired[p]	array[1..5] of Boolean, a[1] at 04fc (displaced base 04fb)	set 05D0:1EA4 from the answer to 'Мои услуги ... [1 - Да]'; tested 05D0:1C3F, 05D0:1EBB; cleared 05D0:2060
+DS:0502	bride_pending[p]?	array[1..5] of Boolean, a[1] at 0502 (displaced base 0501)	tested 05D0:2090, cleared 05D0:20B3 before 'У Вас невеста?'; the writer is outside the range (Q6)
+DS:0508	house_fire_pending[p]	array[1..5] of Boolean, a[1] at 0508 (displaced base 0507)	set 05D0:1AFA to (house_rooms?[p] > 0) when the fire roll hits; tested and cleared 05D0:20DD..05D0:20EE
+DS:0598	helper_name_table[k]	table of string[16], 17 bytes each, k = 1..11, a[1] at 0598 (displaced base 0587)	07a4d: 0x587 + 0x11*k; nicknames (Белый Ниндзя, Бэтмэн, Штирлиц, ...); k = helper_pick
+DS:1054	helper_greeting[k]	table of string[11], 12 bytes each, k = 1..6, a[1] at 1054 (displaced base 1048)	07a7f: 0x1048 + 0xc*Rnd1(6); greetings (Привет, Здорово, Добрый день, Hello, Чао), the title of 'Я <name>. Я могу помочь Вам'
+DS:11AC	helper_advice[k]	table of string[61], 62 bytes each, k = 1..10, a[1] at 11ac (displaced base 116e)	07c8c: 0x116e + 0x3e*advice; message text from the helper
+DS:1C0C	stranger_address[k]	table of string[17], 18 bytes each, k = 1..4, a[1] at 1c0c (displaced base 1bfa)	0645e: 0x1bfa + 0x12*Rnd1(4); forms of address (Сорри, Сэр; Чувак!; ...), the title of the oil offer message
+DS:1D0F	last_key	Byte (Char)	result of every Msg call: 19 stores in range (first 05D0:03A8) and 2 reads (05D0:084E, 05D0:1E85)
+DS:403C	mafia_share_percent[p]	array[1..5] of Byte, a[1] at 403c (displaced base 403b)	set 05D0:1BCC to Rnd1(8)+2; printed before '% от дохода!' (str_0c7d); cleared 05D0:2028
+DS:448C	last_amount	Real48 (448c..4491)	scratch for the latest amount: Gain result 05D0:0064, bill 05D0:0A7A, gift shown 05D0:0392, bill shown 05D0:0B5A
+DS:4492	oil_deal_cost	Real48 (4492..4497)	written 05D0:0920 = oil_offer_barrels[p] * oil_offer_price, subtracted from cash 05D0:094B
+DS:44C8	house_value?	Real48 (44c8..44cd)	07e20: times house_insurance_percent? / 100 is paid out; cleared 05D0:2185; written outside the range (Q6)
+DS:44D4	oil_base_price?	Real48 (44d4..44d9)	read unindexed at 05D0:0566 and divided by Random(3)+2 to give oil_offer_price; it sits just below player_rank?[1] (44da), so it is a separate variable (Q2)
+DS:44DA	player_rank?[p]	array[1..5] of Real48, a[1] at 44da (displaced base 44d4)	scale factor in every formula: gift 500*years*rank, bill (rank/2)^2*(10*Random+1), oil barrels 1000..3000*rank, stolen chance 0.005*rank, mafia chance 0.0002*rank, helper fee 1000..3000*rank, police chance 0.005/rank (Q1)
+DS:44F8	player_cash[p]	array[1..5] of Real48, a[1] at 44f8 (displaced base 44f2)	gains and bills change it (Gain 05D0:00C5..05D0:00F6, bill 05D0:0B33, oil purchase 05D0:094B, insurance 05D0:215F); below zero calls Bankrupt, which prints 'Вы должны' with this value (0DB6:4796, 12320..0DB6:47CF)
+DS:4534	player_oil_barrels[p]	array[1..5] of Real48, a[1] at 4534 (displaced base 452e)	065b8: oil_offer_barrels[p] is added when the offer is accepted
+DS:4552	session_clock_offset?	LongInt (4552..4555)	05D0:09EB..05D0:09F6 adds (visit_total div 4)*34; 0DB6:1919 adds the waited seconds (0DB6:193A..0DB6:1949); DR-1 F11 (c): 0DB6:1A08 subtracts it from the current time, so these additions remove waits from the elapsed play time (reasoned, Q10)
+DS:4674	birthday_day?[p]	array[1..5] of Word, a[1] at 4674 (displaced base 4672)	05D0:19F9 compared with calendar_day?; DS:4672 itself is the tick divisor (DR-1 F11) and is not touched here (Q3)
+DS:467E	birthday_month?[p]	array[1..5] of Word, a[1] at 467e (displaced base 467c)	05D0:19E6 compared with calendar_month? (Q3)
+DS:468C	loop_counter	Byte	for-loop variable of the note and jingle loops (05D0:040E, 05D0:0413, 05D0:0426, ...)
+DS:468D	visit_roll	Byte	Rnd1(3) result at 05D0:03EA, 05D0:04A1, 05D0:07DB, 05D0:0979
+DS:468E	visit_total	Byte	sum of the visit_roll values 05D0:03F0..05D0:0988; also reused as the advice number at 05D0:1EE5 (one Byte, two uses)
+DS:4692	house_insurance_percent?	Byte	printed with StrLong 05D0:20F3..05D0:2108 before '% стоимости дома'; multiplied into the payout 05D0:2114; writer outside the range (Q11)
+DS:4695	current_player	Byte	index of every per-player array in the range (85 references, first 05D0:00B6)
+DS:4696	colour_cycle_counter	Byte	cleared 05D0:0305; in 0DB6:54D3 (0DB6:565B..0DB6:566B) it counts 0..15 while DS:469C is set and feeds the text background colour
+DS:4698	house_insured	Boolean	tested 05D0:210D, 05D0:21B5; cleared 05D0:21ED; the writer is outside the range
+DS:469C	restaurant_active	Boolean	set 1 at 05D0:0300, cleared 05D0:0BC6; read by 0DB6:54D3 (0DB6:5651)
+DS:469F	party_pending	Boolean	set 05D0:1A03 and 05D0:20CA before RestaurantVisit; tested 05D0:030A and 05D0:0A85; cleared 05D0:0BC1
+DS:46A0	anniversary_on?	Boolean	gates the anniversary roll 05D0:1A1E and enlarges the bill at 05D0:0A8C; the writer is outside the range (Q6)
+DS:46A1	comcase_open	Boolean	written only by 0DB6 13021 (1) and 13028 (0) after the FileExists test of 'Comcase.cmr' (spec/comcase-cmr.md); tested 05D0:03C5, 05D0:03F3, 05D0:04B5, 05D0:07EF, 05D0:0992, 06873: 1 selects the panel and PlayComcaseNote loops, 0 selects PlayJingle
+DS:46A2	text_scratch	string[80]	StrLong output with maxlen 80 at 05D0:1A47, 05D0:1BE5, 05D0:20FF; StrStore target at 05D0:1DEB, 05D0:1E39
+DS:487F	house_rooms?[p]	array[1..5] of Byte, a[1] at 487f (displaced base 487e)	07799: fire chance 0.009/(n*n+1); 05D0:219E set to 0 after a fire (Q8)
+DS:4884	helper_advice_seen[p]	array[1..5] of set of 0..15, 2 bytes each, a[1] at 4884 (displaced base 4882)	SetLoad 2 bytes at 05D0:1F05, SetStore 05D0:1F69; cleared 05D0:2054
+DS:488E	helper_pick	Byte	Rnd1(4) or Rnd1(7)+4 at 05D0:1C7E and 05D0:1CB2; index of the helper name table at 05D0:1D41
+DS:4890	helper_name[p]	array[1..5] of string[16], 17 bytes each, a[1] at 4890 (displaced base 487f)	StrStore from helper_name_table[helper_pick] at 05D0:1D69; used as message title 05D0:1E47 and 05D0:1F7A

@@ -1,0 +1,1072 @@
+# dump	keys	field	value	line
+9	9	str_0ab6_0c4b	Rada Ltd.                                                                1991	screens/09.txt:1
+9	9	str_0ab6_0c4b	Rada Ltd.	screens/09.txt:1
+9	9	str_0ab6_0c55	1991	screens/09.txt:1
+9	9	str_0000_1a55	Коммерсантъ	screens/09.txt:2
+9	9	player_money[1]	900000003219	mem DS:44F8
+9	9	oil_price_bc[1]	84fc72d73869	mem DS:44DA
+9	9	player_oil[1]	880000000033	mem DS:4534
+9	9	player_land[1]	87000000001a	mem DS:4516
+9	9	hospital_days_left[1]	00	mem DS:03BE
+9	9	date	05001f000c00cf07	mem DS:03A2
+9	9	player_car[1]	01	mem DS:4879
+9	9	house_rooms[1]	04	mem DS:487F
+9	9	car_value	900000000a33	mem DS:44C2
+9	9	house_value	90000000224f	mem DS:44C8
+9	9	land_price	880000000046	mem DS:44CE
+9	9	oil_price_bc[0]	850000000068	mem DS:44D4
+9	9	exchange_closed_this_month	00	mem DS:469B
+9	9	credit_due_day[2,1]	0000	mem DS:440C
+9	9	car_insured	00	mem DS:4697
+9	9	player_money[2]	90000000543d	mem DS:44FE
+9	9	oil_price_bc[2]	84e98aa0ee62	mem DS:44E0
+9	9	player_oil[2]	880000000037	mem DS:453A
+9	9	player_land[2]	860000000054	mem DS:451C
+9	9	hospital_days_left[2]	00	mem DS:03BF
+9	9	player_car[2]	05	mem DS:487A
+9	9	house_rooms[2]	07	mem DS:4880
+9	9	current_player	02	mem DS:4695
+9	9	player_out[1]	00	mem DS:04DE
+9	9	player_out[2]	00	mem DS:04DF
+9	9	year	cf07	mem DS:03A8
+9	9	year_number	00	mem DS:03A3
+9	9	round_wrapped	01	mem DS:03B1
+11	11	str_0ab6_12e1	Биржевые ведомости	screens/11.txt:4
+11	11	str_0ab6_12f4	Изменение цен на нефть в 1999 году.	screens/11.txt:5
+11	11	ds_0568	Jan  Feb  Mar  Apr  May  Jun  Jul  Aug  Sep  Oct  Nov  Dec	screens/11.txt:21
+11	11	player_money[1]	900000003219	mem DS:44F8
+11	11	oil_price_bc[1]	84fc72d73869	mem DS:44DA
+11	11	player_oil[1]	880000000033	mem DS:4534
+11	11	player_land[1]	87000000001a	mem DS:4516
+11	11	hospital_days_left[1]	00	mem DS:03BE
+11	11	date	060001000d00cf07	mem DS:03A2
+11	11	player_car[1]	01	mem DS:4879
+11	11	house_rooms[1]	04	mem DS:487F
+11	11	car_value	900000000a33	mem DS:44C2
+11	11	house_value	90000000224f	mem DS:44C8
+11	11	land_price	880000000046	mem DS:44CE
+11	11	oil_price_bc[0]	850000000068	mem DS:44D4
+11	11	exchange_closed_this_month	00	mem DS:469B
+11	11	credit_due_day[2,1]	0000	mem DS:440C
+11	11	car_insured	00	mem DS:4697
+11	11	player_money[2]	90000000543d	mem DS:44FE
+11	11	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+11	11	player_oil[2]	880000000037	mem DS:453A
+11	11	player_land[2]	860000000054	mem DS:451C
+11	11	hospital_days_left[2]	00	mem DS:03BF
+11	11	player_car[2]	05	mem DS:487A
+11	11	house_rooms[2]	07	mem DS:4880
+11	11	current_player	02	mem DS:4695
+11	11	player_out[1]	00	mem DS:04DE
+11	11	player_out[2]	00	mem DS:04DF
+11	11	year	cf07	mem DS:03A8
+11	11	year_number	00	mem DS:03A3
+11	11	round_wrapped	01	mem DS:03B1
+12	12	str_0ab6_12f4	Изменение цен на землю в 1999 году.	screens/12.txt:5
+12	12	player_money[1]	900000003219	mem DS:44F8
+12	12	oil_price_bc[1]	84fc72d73869	mem DS:44DA
+12	12	player_oil[1]	880000000033	mem DS:4534
+12	12	player_land[1]	87000000001a	mem DS:4516
+12	12	hospital_days_left[1]	00	mem DS:03BE
+12	12	date	060001000d00cf07	mem DS:03A2
+12	12	player_car[1]	01	mem DS:4879
+12	12	house_rooms[1]	04	mem DS:487F
+12	12	car_value	900000000a33	mem DS:44C2
+12	12	house_value	90000000224f	mem DS:44C8
+12	12	land_price	880000000046	mem DS:44CE
+12	12	oil_price_bc[0]	850000000068	mem DS:44D4
+12	12	exchange_closed_this_month	00	mem DS:469B
+12	12	credit_due_day[2,1]	0000	mem DS:440C
+12	12	car_insured	00	mem DS:4697
+12	12	player_money[2]	90000000543d	mem DS:44FE
+12	12	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+12	12	player_oil[2]	880000000037	mem DS:453A
+12	12	player_land[2]	860000000054	mem DS:451C
+12	12	hospital_days_left[2]	00	mem DS:03BF
+12	12	player_car[2]	05	mem DS:487A
+12	12	house_rooms[2]	07	mem DS:4880
+12	12	current_player	02	mem DS:4695
+12	12	player_out[1]	00	mem DS:04DE
+12	12	player_out[2]	00	mem DS:04DF
+12	12	year	cf07	mem DS:03A8
+12	12	year_number	00	mem DS:03A3
+12	12	round_wrapped	01	mem DS:03B1
+13	13	str_0ab6_18df	Вперед	screens/13.txt:15
+13	13	str_0ab6_18e6	К сияющим вершинам Бизнеса!	screens/13.txt:17
+13	13	player_money[1]	900000003219	mem DS:44F8
+13	13	oil_price_bc[1]	84fc72d73869	mem DS:44DA
+13	13	player_oil[1]	880000000033	mem DS:4534
+13	13	player_land[1]	87000000001a	mem DS:4516
+13	13	hospital_days_left[1]	00	mem DS:03BE
+13	13	date	060001000d00cf07	mem DS:03A2
+13	13	player_car[1]	01	mem DS:4879
+13	13	house_rooms[1]	04	mem DS:487F
+13	13	car_value	900000000a33	mem DS:44C2
+13	13	house_value	90000000224f	mem DS:44C8
+13	13	land_price	880000000046	mem DS:44CE
+13	13	oil_price_bc[0]	850000000068	mem DS:44D4
+13	13	exchange_closed_this_month	00	mem DS:469B
+13	13	credit_due_day[2,1]	0000	mem DS:440C
+13	13	car_insured	00	mem DS:4697
+13	13	player_money[2]	90000000543d	mem DS:44FE
+13	13	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+13	13	player_oil[2]	880000000037	mem DS:453A
+13	13	player_land[2]	860000000054	mem DS:451C
+13	13	hospital_days_left[2]	00	mem DS:03BF
+13	13	player_car[2]	05	mem DS:487A
+13	13	house_rooms[2]	07	mem DS:4880
+13	13	current_player	02	mem DS:4695
+13	13	player_out[1]	00	mem DS:04DE
+13	13	player_out[2]	00	mem DS:04DF
+13	13	year	cf07	mem DS:03A8
+13	13	year_number	00	mem DS:03A3
+13	13	round_wrapped	01	mem DS:03B1
+14	14	str_0db6_1475	a, теперь Ваша очередь	screens/14.txt:17
+14	14	player_money[1]	900000003219	mem DS:44F8
+14	14	oil_price_bc[1]	84fc72d73869	mem DS:44DA
+14	14	player_oil[1]	880000000033	mem DS:4534
+14	14	player_land[1]	87000000001a	mem DS:4516
+14	14	hospital_days_left[1]	00	mem DS:03BE
+14	14	date	060001000100cf07	mem DS:03A2
+14	14	player_car[1]	01	mem DS:4879
+14	14	house_rooms[1]	04	mem DS:487F
+14	14	car_value	900000000a33	mem DS:44C2
+14	14	house_value	90000000224f	mem DS:44C8
+14	14	land_price	880000000046	mem DS:44CE
+14	14	oil_price_bc[0]	850000000068	mem DS:44D4
+14	14	exchange_closed_this_month	00	mem DS:469B
+14	14	credit_due_day[2,1]	0000	mem DS:440C
+14	14	car_insured	00	mem DS:4697
+14	14	player_money[2]	90000000543d	mem DS:44FE
+14	14	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+14	14	player_oil[2]	880000000037	mem DS:453A
+14	14	player_land[2]	860000000054	mem DS:451C
+14	14	hospital_days_left[2]	00	mem DS:03BF
+14	14	player_car[2]	05	mem DS:487A
+14	14	house_rooms[2]	07	mem DS:4880
+14	14	current_player	01	mem DS:4695
+14	14	player_out[1]	00	mem DS:04DE
+14	14	player_out[2]	00	mem DS:04DF
+14	14	year	cf07	mem DS:03A8
+14	14	year_number	00	mem DS:03A3
+14	14	round_wrapped	01	mem DS:03B1
+15	15	date	1-Jan-2000	screens/15.txt:5
+15	15	weekday	Суббота	screens/15.txt:6
+15	15	account	39218	screens/15.txt:5
+15	15	BC	15	screens/15.txt:14
+15	15	str_0000_10e3	Сегодня : 1-Jan-2000	screens/15.txt:5
+15	15	str_0000_1106	У Вас на счету: 39218 Гроблей	screens/15.txt:5
+15	15	ds_0550	Суббота	screens/15.txt:6
+15	15	str_0000_1116	Вы должны     :     0 Гроблей	screens/15.txt:6
+15	15	str_0000_1126	Вам должны    :     0 Гроблей	screens/15.txt:7
+15	15	str_0000_1136	Итого прибыль :     0 Гроблей	screens/15.txt:8
+15	15	str_0000_1146	____________________________________	screens/15.txt:9
+15	15	str_0000_116b	Плата за дом :8.0%	screens/15.txt:10
+15	15	str_0000_118b	Процент под кредит:   6	screens/15.txt:11
+15	15	str_0000_117a	Плата за землю :4.0%	screens/15.txt:11
+15	15	str_0000_119f	Процент под долг  :   7	screens/15.txt:12
+15	15	str_0000_11b3	Подоходный налог: 3	screens/15.txt:13
+15	15	str_0000_11c5	BC:   15	screens/15.txt:14
+15	15	player_money[1]	900000003219	mem DS:44F8
+15	15	oil_price_bc[1]	84fc72d73869	mem DS:44DA
+15	15	player_oil[1]	880000000033	mem DS:4534
+15	15	player_land[1]	87000000001a	mem DS:4516
+15	15	hospital_days_left[1]	00	mem DS:03BE
+15	15	date	060101000100d007	mem DS:03A2
+15	15	player_car[1]	01	mem DS:4879
+15	15	house_rooms[1]	04	mem DS:487F
+15	15	car_value	8e0000000400	mem DS:44C2
+15	15	house_value	8f000000786e	mem DS:44C8
+15	15	land_price	890000000035	mem DS:44CE
+15	15	oil_price_bc[0]	860000000000	mem DS:44D4
+15	15	exchange_closed_this_month	00	mem DS:469B
+15	15	credit_due_day[2,1]	0000	mem DS:440C
+15	15	car_insured	00	mem DS:4697
+15	15	player_money[2]	90000000543d	mem DS:44FE
+15	15	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+15	15	player_oil[2]	880000000037	mem DS:453A
+15	15	player_land[2]	860000000054	mem DS:451C
+15	15	hospital_days_left[2]	00	mem DS:03BF
+15	15	player_car[2]	05	mem DS:487A
+15	15	house_rooms[2]	07	mem DS:4880
+15	15	current_player	01	mem DS:4695
+15	15	player_out[1]	00	mem DS:04DE
+15	15	player_out[2]	00	mem DS:04DF
+15	15	year	d007	mem DS:03A8
+15	15	year_number	01	mem DS:03A3
+15	15	round_wrapped	00	mem DS:03B1
+16	16	str_0000_284c	Рынок	screens/16.txt:11
+16	16	str_0000_2852	Автомобили                    D. Дома	screens/16.txt:12
+16	16	str_0000_11c5	BC:   15	screens/16.txt:14
+16	16	str_0000_28bc	товара - CR, Выход без покупки - ESC	screens/16.txt:22
+16	16	player_money[1]	900000003219	mem DS:44F8
+16	16	oil_price_bc[1]	84fc72d73869	mem DS:44DA
+16	16	player_oil[1]	880000000033	mem DS:4534
+16	16	player_land[1]	87000000001a	mem DS:4516
+16	16	hospital_days_left[1]	00	mem DS:03BE
+16	16	date	060101000100d007	mem DS:03A2
+16	16	player_car[1]	01	mem DS:4879
+16	16	house_rooms[1]	04	mem DS:487F
+16	16	car_value	8e0000000400	mem DS:44C2
+16	16	house_value	8f000000786e	mem DS:44C8
+16	16	land_price	890000000035	mem DS:44CE
+16	16	oil_price_bc[0]	860000000000	mem DS:44D4
+16	16	exchange_closed_this_month	00	mem DS:469B
+16	16	credit_due_day[2,1]	0000	mem DS:440C
+16	16	car_insured	00	mem DS:4697
+16	16	player_money[2]	90000000543d	mem DS:44FE
+16	16	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+16	16	player_oil[2]	880000000037	mem DS:453A
+16	16	player_land[2]	860000000054	mem DS:451C
+16	16	hospital_days_left[2]	00	mem DS:03BF
+16	16	player_car[2]	05	mem DS:487A
+16	16	house_rooms[2]	07	mem DS:4880
+16	16	current_player	01	mem DS:4695
+16	16	player_out[1]	00	mem DS:04DE
+16	16	player_out[2]	00	mem DS:04DF
+16	16	year	d007	mem DS:03A8
+16	16	year_number	01	mem DS:03A3
+16	16	round_wrapped	00	mem DS:03B1
+23	23	str_0000_2903	Страховое агенство	screens/23.txt:15
+23	23	str_0000_2916	Вы не хотели бы застраховать машину за   5032 Гробля  [1- да]	screens/23.txt:17
+23	23	player_money[1]	8f000000c045	mem DS:44F8
+23	23	oil_price_bc[1]	84fc72d73869	mem DS:44DA
+23	23	player_oil[1]	880000000033	mem DS:4534
+23	23	player_land[1]	87000000001a	mem DS:4516
+23	23	hospital_days_left[1]	00	mem DS:03BE
+23	23	date	060101000100d007	mem DS:03A2
+23	23	player_car[1]	03	mem DS:4879
+23	23	house_rooms[1]	04	mem DS:487F
+23	23	car_value	8f000000a62c	mem DS:44C2
+23	23	house_value	8f000000786e	mem DS:44C8
+23	23	land_price	890000000035	mem DS:44CE
+23	23	oil_price_bc[0]	860000000000	mem DS:44D4
+23	23	exchange_closed_this_month	00	mem DS:469B
+23	23	credit_due_day[2,1]	0000	mem DS:440C
+23	23	car_insured	00	mem DS:4697
+23	23	player_money[2]	90000000543d	mem DS:44FE
+23	23	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+23	23	player_oil[2]	880000000037	mem DS:453A
+23	23	player_land[2]	860000000054	mem DS:451C
+23	23	hospital_days_left[2]	00	mem DS:03BF
+23	23	player_car[2]	05	mem DS:487A
+23	23	house_rooms[2]	07	mem DS:4880
+23	23	current_player	01	mem DS:4695
+23	23	player_out[1]	00	mem DS:04DE
+23	23	player_out[2]	00	mem DS:04DF
+23	23	year	d007	mem DS:03A8
+23	23	year_number	01	mem DS:03A3
+23	23	round_wrapped	00	mem DS:03B1
+24	24	str_0000_10e3	Сегодня : 2-Jan-2000	screens/24.txt:5
+24	24	str_0000_1106	У Вас на счету: 20280 Гроблей	screens/24.txt:5
+24	24	ds_055c	ВОСКРЕСЕНЬЕ	screens/24.txt:6
+24	24	str_0000_1116	Вы должны     :     0 Гроблей	screens/24.txt:6
+24	24	str_0000_1136	Итого прибыль :- 18938 Гроблей	screens/24.txt:8
+24	24	str_0000_118b	Процент под кредит:   6	screens/24.txt:11
+24	24	str_0000_117a	Плата за землю :4.0%	screens/24.txt:11
+24	24	str_0000_119f	Процент под долг  :   7	screens/24.txt:12
+24	24	str_0000_11b3	Подоходный налог: 3	screens/24.txt:13
+24	24	str_0000_11c5	BC:   15	screens/24.txt:14
+24	24	player_money[1]	8fd8b68d6f1e	mem DS:44F8
+24	24	oil_price_bc[1]	844472073a6e	mem DS:44DA
+24	24	player_oil[1]	880000000033	mem DS:4534
+24	24	player_land[1]	87000000001a	mem DS:4516
+24	24	hospital_days_left[1]	00	mem DS:03BE
+24	24	date	070102000100d007	mem DS:03A2
+24	24	player_car[1]	03	mem DS:4879
+24	24	house_rooms[1]	04	mem DS:487F
+24	24	car_value	8f000000a62c	mem DS:44C2
+24	24	house_value	8f000000786e	mem DS:44C8
+24	24	land_price	890000000035	mem DS:44CE
+24	24	oil_price_bc[0]	860000000000	mem DS:44D4
+24	24	exchange_closed_this_month	00	mem DS:469B
+24	24	credit_due_day[2,1]	0000	mem DS:440C
+24	24	car_insured	01	mem DS:4697
+24	24	player_money[2]	90000000543d	mem DS:44FE
+24	24	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+24	24	player_oil[2]	880000000037	mem DS:453A
+24	24	player_land[2]	860000000054	mem DS:451C
+24	24	hospital_days_left[2]	00	mem DS:03BF
+24	24	player_car[2]	05	mem DS:487A
+24	24	house_rooms[2]	07	mem DS:4880
+24	24	current_player	01	mem DS:4695
+24	24	player_out[1]	00	mem DS:04DE
+24	24	player_out[2]	00	mem DS:04DF
+24	24	year	d007	mem DS:03A8
+24	24	year_number	01	mem DS:03A3
+24	24	round_wrapped	00	mem DS:03B1
+28	28	date	3-Jan-2000	screens/28.txt:5
+28	28	weekday	Понедельник	screens/28.txt:6
+28	28	account	20280	screens/28.txt:5
+28	28	BC	15	screens/28.txt:14
+28	28	str_0000_10e3	Сегодня : 3-Jan-2000	screens/28.txt:5
+28	28	str_0000_1106	У Вас на счету: 20280 Гроблей	screens/28.txt:5
+28	28	ds_0514	Понедельник	screens/28.txt:6
+28	28	str_0000_1116	Вы должны     :     0 Гроблей	screens/28.txt:6
+28	28	player_money[1]	8fd8b68d6f1e	mem DS:44F8
+28	28	oil_price_bc[1]	844472073a6e	mem DS:44DA
+28	28	player_oil[1]	880000000033	mem DS:4534
+28	28	player_land[1]	87000000001a	mem DS:4516
+28	28	hospital_days_left[1]	00	mem DS:03BE
+28	28	date	010103000100d007	mem DS:03A2
+28	28	player_car[1]	03	mem DS:4879
+28	28	house_rooms[1]	04	mem DS:487F
+28	28	car_value	8f000000a62c	mem DS:44C2
+28	28	house_value	8f000000786e	mem DS:44C8
+28	28	land_price	890000000035	mem DS:44CE
+28	28	oil_price_bc[0]	860000000000	mem DS:44D4
+28	28	exchange_closed_this_month	00	mem DS:469B
+28	28	credit_due_day[2,1]	0000	mem DS:440C
+28	28	car_insured	01	mem DS:4697
+28	28	player_money[2]	90000000543d	mem DS:44FE
+28	28	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+28	28	player_oil[2]	880000000037	mem DS:453A
+28	28	player_land[2]	860000000054	mem DS:451C
+28	28	hospital_days_left[2]	00	mem DS:03BF
+28	28	player_car[2]	05	mem DS:487A
+28	28	house_rooms[2]	07	mem DS:4880
+28	28	current_player	01	mem DS:4695
+28	28	player_out[1]	00	mem DS:04DE
+28	28	player_out[2]	00	mem DS:04DF
+28	28	year	d007	mem DS:03A8
+28	28	year_number	01	mem DS:03A3
+28	28	round_wrapped	00	mem DS:03B1
+29	29	str_0000_31da	Биржа	screens/29.txt:10
+29	29	str_0000_3218	Земля   -    362 за акр	screens/29.txt:15
+29	29	str_0000_322f	Нефть   -     32,  за баррель	screens/29.txt:16
+29	29	str_0000_3287	- выход без покупки; Z, N - покупка	screens/29.txt:18
+29	29	player_money[1]	8fd8b68d6f1e	mem DS:44F8
+29	29	oil_price_bc[1]	844472073a6e	mem DS:44DA
+29	29	player_oil[1]	880000000033	mem DS:4534
+29	29	player_land[1]	87000000001a	mem DS:4516
+29	29	hospital_days_left[1]	00	mem DS:03BE
+29	29	date	010103000100d007	mem DS:03A2
+29	29	player_car[1]	03	mem DS:4879
+29	29	house_rooms[1]	04	mem DS:487F
+29	29	car_value	8f000000a62c	mem DS:44C2
+29	29	house_value	8f000000786e	mem DS:44C8
+29	29	land_price	890000000035	mem DS:44CE
+29	29	oil_price_bc[0]	860000000000	mem DS:44D4
+29	29	exchange_closed_this_month	00	mem DS:469B
+29	29	credit_due_day[2,1]	0000	mem DS:440C
+29	29	car_insured	01	mem DS:4697
+29	29	player_money[2]	90000000543d	mem DS:44FE
+29	29	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+29	29	player_oil[2]	880000000037	mem DS:453A
+29	29	player_land[2]	860000000054	mem DS:451C
+29	29	hospital_days_left[2]	00	mem DS:03BF
+29	29	player_car[2]	05	mem DS:487A
+29	29	house_rooms[2]	07	mem DS:4880
+29	29	current_player	01	mem DS:4695
+29	29	player_out[1]	00	mem DS:04DE
+29	29	player_out[2]	00	mem DS:04DF
+29	29	year	d007	mem DS:03A8
+29	29	year_number	01	mem DS:03A3
+29	29	round_wrapped	00	mem DS:03B1
+30	30	str_0000_32cf	<empty>	screens/30.txt:19
+30	30	player_money[1]	8fd8b68d6f1e	mem DS:44F8
+30	30	oil_price_bc[1]	844472073a6e	mem DS:44DA
+30	30	player_oil[1]	880000000033	mem DS:4534
+30	30	player_land[1]	87000000001a	mem DS:4516
+30	30	hospital_days_left[1]	00	mem DS:03BE
+30	30	date	010103000100d007	mem DS:03A2
+30	30	player_car[1]	03	mem DS:4879
+30	30	house_rooms[1]	04	mem DS:487F
+30	30	car_value	8f000000a62c	mem DS:44C2
+30	30	house_value	8f000000786e	mem DS:44C8
+30	30	land_price	890000000035	mem DS:44CE
+30	30	oil_price_bc[0]	860000000000	mem DS:44D4
+30	30	exchange_closed_this_month	00	mem DS:469B
+30	30	credit_due_day[2,1]	0000	mem DS:440C
+30	30	car_insured	01	mem DS:4697
+30	30	player_money[2]	90000000543d	mem DS:44FE
+30	30	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+30	30	player_oil[2]	880000000037	mem DS:453A
+30	30	player_land[2]	860000000054	mem DS:451C
+30	30	hospital_days_left[2]	00	mem DS:03BF
+30	30	player_car[2]	05	mem DS:487A
+30	30	house_rooms[2]	07	mem DS:4880
+30	30	current_player	01	mem DS:4695
+30	30	player_out[1]	00	mem DS:04DE
+30	30	player_out[2]	00	mem DS:04DF
+30	30	year	d007	mem DS:03A8
+30	30	year_number	01	mem DS:03A3
+30	30	round_wrapped	00	mem DS:03B1
+31	31	str_0000_32cf	1	screens/31.txt:19
+31	31	player_money[1]	8fd8b68d6f1e	mem DS:44F8
+31	31	oil_price_bc[1]	844472073a6e	mem DS:44DA
+31	31	player_oil[1]	880000000033	mem DS:4534
+31	31	player_land[1]	87000000001a	mem DS:4516
+31	31	hospital_days_left[1]	00	mem DS:03BE
+31	31	date	010103000100d007	mem DS:03A2
+31	31	player_car[1]	03	mem DS:4879
+31	31	house_rooms[1]	04	mem DS:487F
+31	31	car_value	8f000000a62c	mem DS:44C2
+31	31	house_value	8f000000786e	mem DS:44C8
+31	31	land_price	890000000035	mem DS:44CE
+31	31	oil_price_bc[0]	860000000000	mem DS:44D4
+31	31	exchange_closed_this_month	00	mem DS:469B
+31	31	credit_due_day[2,1]	0000	mem DS:440C
+31	31	car_insured	01	mem DS:4697
+31	31	player_money[2]	90000000543d	mem DS:44FE
+31	31	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+31	31	player_oil[2]	880000000037	mem DS:453A
+31	31	player_land[2]	860000000054	mem DS:451C
+31	31	hospital_days_left[2]	00	mem DS:03BF
+31	31	player_car[2]	05	mem DS:487A
+31	31	house_rooms[2]	07	mem DS:4880
+31	31	current_player	01	mem DS:4695
+31	31	player_out[1]	00	mem DS:04DE
+31	31	player_out[2]	00	mem DS:04DF
+31	31	year	d007	mem DS:03A8
+31	31	year_number	01	mem DS:03A3
+31	31	round_wrapped	00	mem DS:03B1
+32	32	str_0000_32cf	10	screens/32.txt:19
+32	32	player_money[1]	8fd8b68d6f1e	mem DS:44F8
+32	32	oil_price_bc[1]	844472073a6e	mem DS:44DA
+32	32	player_oil[1]	880000000033	mem DS:4534
+32	32	player_land[1]	87000000001a	mem DS:4516
+32	32	hospital_days_left[1]	00	mem DS:03BE
+32	32	date	010103000100d007	mem DS:03A2
+32	32	player_car[1]	03	mem DS:4879
+32	32	house_rooms[1]	04	mem DS:487F
+32	32	car_value	8f000000a62c	mem DS:44C2
+32	32	house_value	8f000000786e	mem DS:44C8
+32	32	land_price	890000000035	mem DS:44CE
+32	32	oil_price_bc[0]	860000000000	mem DS:44D4
+32	32	exchange_closed_this_month	00	mem DS:469B
+32	32	credit_due_day[2,1]	0000	mem DS:440C
+32	32	car_insured	01	mem DS:4697
+32	32	player_money[2]	90000000543d	mem DS:44FE
+32	32	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+32	32	player_oil[2]	880000000037	mem DS:453A
+32	32	player_land[2]	860000000054	mem DS:451C
+32	32	hospital_days_left[2]	00	mem DS:03BF
+32	32	player_car[2]	05	mem DS:487A
+32	32	house_rooms[2]	07	mem DS:4880
+32	32	current_player	01	mem DS:4695
+32	32	player_out[1]	00	mem DS:04DE
+32	32	player_out[2]	00	mem DS:04DF
+32	32	year	d007	mem DS:03A8
+32	32	year_number	01	mem DS:03A3
+32	32	round_wrapped	00	mem DS:03B1
+33	33	date	4-Jan-2000	screens/33.txt:5
+33	33	weekday	Вторник	screens/33.txt:6
+33	33	account	16660	screens/33.txt:5
+33	33	BC	15	screens/33.txt:14
+33	33	str_0000_10e3	Сегодня : 4-Jan-2000	screens/33.txt:5
+33	33	str_0000_1106	У Вас на счету: 16660 Гроблей	screens/33.txt:5
+33	33	ds_0520	Вторник	screens/33.txt:6
+33	33	str_0000_1116	Вы должны     :     0 Гроблей	screens/33.txt:6
+33	33	str_0000_1136	Итого прибыль :- 22558 Гроблей	screens/33.txt:8
+33	33	str_0000_116b	Плата за дом :8.0%	screens/33.txt:10
+33	33	str_0000_118b	Процент под кредит:   6	screens/33.txt:11
+33	33	str_0000_117a	Плата за землю :4.0%	screens/33.txt:11
+33	33	str_0000_119f	Процент под долг  :   7	screens/33.txt:12
+33	33	str_0000_11b3	Подоходный налог: 3	screens/33.txt:13
+33	33	str_0000_11c5	BC:   15	screens/33.txt:14
+33	33	player_money[1]	8fd8b68d2702	mem DS:44F8
+33	33	oil_price_bc[1]	844472073a6e	mem DS:44DA
+33	33	player_oil[1]	880000000033	mem DS:4534
+33	33	player_land[1]	87000000002e	mem DS:4516
+33	33	hospital_days_left[1]	00	mem DS:03BE
+33	33	date	020104000100d007	mem DS:03A2
+33	33	player_car[1]	03	mem DS:4879
+33	33	house_rooms[1]	04	mem DS:487F
+33	33	car_value	8f000000a62c	mem DS:44C2
+33	33	house_value	8f000000786e	mem DS:44C8
+33	33	land_price	890000000035	mem DS:44CE
+33	33	oil_price_bc[0]	860000000000	mem DS:44D4
+33	33	exchange_closed_this_month	00	mem DS:469B
+33	33	credit_due_day[2,1]	0000	mem DS:440C
+33	33	car_insured	01	mem DS:4697
+33	33	player_money[2]	90000000543d	mem DS:44FE
+33	33	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+33	33	player_oil[2]	880000000037	mem DS:453A
+33	33	player_land[2]	860000000054	mem DS:451C
+33	33	hospital_days_left[2]	00	mem DS:03BF
+33	33	player_car[2]	05	mem DS:487A
+33	33	house_rooms[2]	07	mem DS:4880
+33	33	current_player	01	mem DS:4695
+33	33	player_out[1]	00	mem DS:04DE
+33	33	player_out[2]	00	mem DS:04DF
+33	33	year	d007	mem DS:03A8
+33	33	year_number	01	mem DS:03A3
+33	33	round_wrapped	00	mem DS:03B1
+34	34	str_0000_50dd	Секретарь	screens/34.txt:10
+34	34	str_0000_50e7	отопление дома и энергетическую установку в этом месяце	screens/34.txt:11
+34	34	str_0000_5144	7 баррл. нефти	screens/34.txt:12
+34	34	str_0000_51c7	день рождения 14-12	screens/34.txt:13
+34	34	str_0000_524f	Куплено       Продано        Результат	screens/34.txt:15
+34	34	str_0000_5284	0             0      0 Гроблей	screens/34.txt:16
+34	34	str_0000_528c	10             0-  3620 Гроблей	screens/34.txt:17
+34	34	player_money[1]	8fd8b68d2702	mem DS:44F8
+34	34	oil_price_bc[1]	844472073a6e	mem DS:44DA
+34	34	player_oil[1]	880000000033	mem DS:4534
+34	34	player_land[1]	87000000002e	mem DS:4516
+34	34	hospital_days_left[1]	00	mem DS:03BE
+34	34	date	020104000100d007	mem DS:03A2
+34	34	player_car[1]	03	mem DS:4879
+34	34	house_rooms[1]	04	mem DS:487F
+34	34	car_value	8f000000a62c	mem DS:44C2
+34	34	house_value	8f000000786e	mem DS:44C8
+34	34	land_price	890000000035	mem DS:44CE
+34	34	oil_price_bc[0]	860000000000	mem DS:44D4
+34	34	exchange_closed_this_month	00	mem DS:469B
+34	34	credit_due_day[2,1]	0000	mem DS:440C
+34	34	car_insured	01	mem DS:4697
+34	34	player_money[2]	90000000543d	mem DS:44FE
+34	34	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+34	34	player_oil[2]	880000000037	mem DS:453A
+34	34	player_land[2]	860000000054	mem DS:451C
+34	34	hospital_days_left[2]	00	mem DS:03BF
+34	34	player_car[2]	05	mem DS:487A
+34	34	house_rooms[2]	07	mem DS:4880
+34	34	current_player	01	mem DS:4695
+34	34	player_out[1]	00	mem DS:04DE
+34	34	player_out[2]	00	mem DS:04DF
+34	34	year	d007	mem DS:03A8
+34	34	year_number	01	mem DS:03A3
+34	34	round_wrapped	00	mem DS:03B1
+35	35	date	4-Jan-2000	screens/35.txt:5
+35	35	weekday	Вторник	screens/35.txt:6
+35	35	account	16660	screens/35.txt:5
+35	35	BC	15	screens/35.txt:14
+35	35	str_0000_116b	Плата за дом :8.0%	screens/35.txt:10
+35	35	str_0000_118b	Процент под кредит:   6	screens/35.txt:11
+35	35	str_0000_117a	Плата за землю :4.0%	screens/35.txt:11
+35	35	str_0000_119f	Процент под долг  :   7	screens/35.txt:12
+35	35	str_0000_11b3	Подоходный налог: 3	screens/35.txt:13
+35	35	str_0000_11c5	BC:   15	screens/35.txt:14
+35	35	player_money[1]	8fd8b68d2702	mem DS:44F8
+35	35	oil_price_bc[1]	844472073a6e	mem DS:44DA
+35	35	player_oil[1]	880000000033	mem DS:4534
+35	35	player_land[1]	87000000002e	mem DS:4516
+35	35	hospital_days_left[1]	00	mem DS:03BE
+35	35	date	020104000100d007	mem DS:03A2
+35	35	player_car[1]	03	mem DS:4879
+35	35	house_rooms[1]	04	mem DS:487F
+35	35	car_value	8f000000a62c	mem DS:44C2
+35	35	house_value	8f000000786e	mem DS:44C8
+35	35	land_price	890000000035	mem DS:44CE
+35	35	oil_price_bc[0]	860000000000	mem DS:44D4
+35	35	exchange_closed_this_month	00	mem DS:469B
+35	35	credit_due_day[2,1]	0000	mem DS:440C
+35	35	car_insured	01	mem DS:4697
+35	35	player_money[2]	90000000543d	mem DS:44FE
+35	35	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+35	35	player_oil[2]	880000000037	mem DS:453A
+35	35	player_land[2]	860000000054	mem DS:451C
+35	35	hospital_days_left[2]	00	mem DS:03BF
+35	35	player_car[2]	05	mem DS:487A
+35	35	house_rooms[2]	07	mem DS:4880
+35	35	current_player	01	mem DS:4695
+35	35	player_out[1]	00	mem DS:04DE
+35	35	player_out[2]	00	mem DS:04DF
+35	35	year	d007	mem DS:03A8
+35	35	year_number	01	mem DS:03A3
+35	35	round_wrapped	00	mem DS:03B1
+36	36	str_0000_5a66	a, Вы действительно хотите выйти [1 - Да]?	screens/36.txt:17
+36	36	player_money[1]	8fd8b68d2702	mem DS:44F8
+36	36	oil_price_bc[1]	844472073a6e	mem DS:44DA
+36	36	player_oil[1]	880000000033	mem DS:4534
+36	36	player_land[1]	87000000002e	mem DS:4516
+36	36	hospital_days_left[1]	00	mem DS:03BE
+36	36	date	020104000100d007	mem DS:03A2
+36	36	player_car[1]	03	mem DS:4879
+36	36	house_rooms[1]	04	mem DS:487F
+36	36	car_value	8f000000a62c	mem DS:44C2
+36	36	house_value	8f000000786e	mem DS:44C8
+36	36	land_price	890000000035	mem DS:44CE
+36	36	oil_price_bc[0]	860000000000	mem DS:44D4
+36	36	exchange_closed_this_month	00	mem DS:469B
+36	36	credit_due_day[2,1]	0000	mem DS:440C
+36	36	car_insured	01	mem DS:4697
+36	36	player_money[2]	90000000543d	mem DS:44FE
+36	36	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+36	36	player_oil[2]	880000000037	mem DS:453A
+36	36	player_land[2]	860000000054	mem DS:451C
+36	36	hospital_days_left[2]	00	mem DS:03BF
+36	36	player_car[2]	05	mem DS:487A
+36	36	house_rooms[2]	07	mem DS:4880
+36	36	current_player	01	mem DS:4695
+36	36	player_out[1]	00	mem DS:04DE
+36	36	player_out[2]	00	mem DS:04DF
+36	36	year	d007	mem DS:03A8
+36	36	year_number	01	mem DS:03A3
+36	36	round_wrapped	00	mem DS:03B1
+37	37	str_0db6_1475	b, теперь Ваша очередь	screens/37.txt:17
+37	37	player_money[1]	8fd8b68d2702	mem DS:44F8
+37	37	oil_price_bc[1]	844472073a6e	mem DS:44DA
+37	37	player_oil[1]	880000000033	mem DS:4534
+37	37	player_land[1]	87000000002e	mem DS:4516
+37	37	hospital_days_left[1]	00	mem DS:03BE
+37	37	date	020101000100d007	mem DS:03A2
+37	37	player_car[1]	03	mem DS:4879
+37	37	house_rooms[1]	04	mem DS:487F
+37	37	car_value	8f000000a62c	mem DS:44C2
+37	37	house_value	8f000000786e	mem DS:44C8
+37	37	land_price	890000000035	mem DS:44CE
+37	37	oil_price_bc[0]	860000000000	mem DS:44D4
+37	37	exchange_closed_this_month	00	mem DS:469B
+37	37	credit_due_day[2,1]	0000	mem DS:440C
+37	37	car_insured	01	mem DS:4697
+37	37	player_money[2]	90000000543d	mem DS:44FE
+37	37	oil_price_bc[2]	85e2278b0c00	mem DS:44E0
+37	37	player_oil[2]	880000000037	mem DS:453A
+37	37	player_land[2]	860000000054	mem DS:451C
+37	37	hospital_days_left[2]	00	mem DS:03BF
+37	37	player_car[2]	05	mem DS:487A
+37	37	house_rooms[2]	07	mem DS:4880
+37	37	current_player	02	mem DS:4695
+37	37	player_out[1]	01	mem DS:04DE
+37	37	player_out[2]	00	mem DS:04DF
+37	37	year	d007	mem DS:03A8
+37	37	year_number	01	mem DS:03A3
+37	37	round_wrapped	00	mem DS:03B1
+38	38	date	2-Jan-2000	screens/38.txt:5
+38	38	weekday	Среда	screens/38.txt:6
+38	38	account	48468	screens/38.txt:5
+38	38	BC	15	screens/38.txt:14
+38	38	str_0000_10e3	Сегодня : 2-Jan-2000	screens/38.txt:5
+38	38	str_0000_1106	У Вас на счету: 48468 Гроблей	screens/38.txt:5
+38	38	ds_052c	Среда	screens/38.txt:6
+38	38	str_0000_1116	Вы должны     :     0 Гроблей	screens/38.txt:6
+38	38	str_0000_1136	Итого прибыль :     0 Гроблейй	screens/38.txt:8
+38	38	player_money[1]	8fd8b68d2702	mem DS:44F8
+38	38	oil_price_bc[1]	844472073a6e	mem DS:44DA
+38	38	player_oil[1]	880000000033	mem DS:4534
+38	38	player_land[1]	87000000002e	mem DS:4516
+38	38	hospital_days_left[1]	00	mem DS:03BE
+38	38	date	030102000100d007	mem DS:03A2
+38	38	player_car[1]	03	mem DS:4879
+38	38	house_rooms[1]	04	mem DS:487F
+38	38	car_value	8f000000a62c	mem DS:44C2
+38	38	house_value	8f000000786e	mem DS:44C8
+38	38	land_price	890000000035	mem DS:44CE
+38	38	oil_price_bc[0]	860000000000	mem DS:44D4
+38	38	exchange_closed_this_month	00	mem DS:469B
+38	38	credit_due_day[2,1]	0000	mem DS:440C
+38	38	car_insured	01	mem DS:4697
+38	38	player_money[2]	90000000543d	mem DS:44FE
+38	38	oil_price_bc[2]	8489924c3d75	mem DS:44E0
+38	38	player_oil[2]	880000000037	mem DS:453A
+38	38	player_land[2]	860000000054	mem DS:451C
+38	38	hospital_days_left[2]	00	mem DS:03BF
+38	38	player_car[2]	05	mem DS:487A
+38	38	house_rooms[2]	07	mem DS:4880
+38	38	current_player	02	mem DS:4695
+38	38	player_out[1]	01	mem DS:04DE
+38	38	player_out[2]	00	mem DS:04DF
+38	38	year	d007	mem DS:03A8
+38	38	year_number	01	mem DS:03A3
+38	38	round_wrapped	00	mem DS:03B1
+39	39	str_0000_284c	Рынок	screens/39.txt:11
+39	39	str_0000_2852	Автомобили                    D. Дома	screens/39.txt:12
+39	39	str_0000_11c5	BC:   15	screens/39.txt:14
+39	39	str_0000_28bc	товара - CR, Выход без покупки - ESC	screens/39.txt:22
+39	39	player_money[1]	8fd8b68d2702	mem DS:44F8
+39	39	oil_price_bc[1]	844472073a6e	mem DS:44DA
+39	39	player_oil[1]	880000000033	mem DS:4534
+39	39	player_land[1]	87000000002e	mem DS:4516
+39	39	hospital_days_left[1]	00	mem DS:03BE
+39	39	date	030102000100d007	mem DS:03A2
+39	39	player_car[1]	03	mem DS:4879
+39	39	house_rooms[1]	04	mem DS:487F
+39	39	car_value	8f000000a62c	mem DS:44C2
+39	39	house_value	8f000000786e	mem DS:44C8
+39	39	land_price	890000000035	mem DS:44CE
+39	39	oil_price_bc[0]	860000000000	mem DS:44D4
+39	39	exchange_closed_this_month	00	mem DS:469B
+39	39	credit_due_day[2,1]	0000	mem DS:440C
+39	39	car_insured	01	mem DS:4697
+39	39	player_money[2]	90000000543d	mem DS:44FE
+39	39	oil_price_bc[2]	8489924c3d75	mem DS:44E0
+39	39	player_oil[2]	880000000037	mem DS:453A
+39	39	player_land[2]	860000000054	mem DS:451C
+39	39	hospital_days_left[2]	00	mem DS:03BF
+39	39	player_car[2]	05	mem DS:487A
+39	39	house_rooms[2]	07	mem DS:4880
+39	39	current_player	02	mem DS:4695
+39	39	player_out[1]	01	mem DS:04DE
+39	39	player_out[2]	00	mem DS:04DF
+39	39	year	d007	mem DS:03A8
+39	39	year_number	01	mem DS:03A3
+39	39	round_wrapped	00	mem DS:03B1
+40	40	str_0000_2903	Страховое агенство	screens/40.txt:15
+40	40	str_0000_2916	Вы не хотели бы застраховать машину за   1606 Гроблей [1- да]	screens/40.txt:17
+40	40	player_money[1]	8fd8b68d2702	mem DS:44F8
+40	40	oil_price_bc[1]	844472073a6e	mem DS:44DA
+40	40	player_oil[1]	880000000033	mem DS:4534
+40	40	player_land[1]	87000000002e	mem DS:4516
+40	40	hospital_days_left[1]	00	mem DS:03BE
+40	40	date	030102000100d007	mem DS:03A2
+40	40	player_car[1]	03	mem DS:4879
+40	40	house_rooms[1]	04	mem DS:487F
+40	40	car_value	8e0000000400	mem DS:44C2
+40	40	house_value	8f000000786e	mem DS:44C8
+40	40	land_price	890000000035	mem DS:44CE
+40	40	oil_price_bc[0]	860000000000	mem DS:44D4
+40	40	exchange_closed_this_month	00	mem DS:469B
+40	40	credit_due_day[2,1]	0000	mem DS:440C
+40	40	car_insured	01	mem DS:4697
+40	40	player_money[2]	90000000a673	mem DS:44FE
+40	40	oil_price_bc[2]	8489924c3d75	mem DS:44E0
+40	40	player_oil[2]	880000000037	mem DS:453A
+40	40	player_land[2]	860000000054	mem DS:451C
+40	40	hospital_days_left[2]	00	mem DS:03BF
+40	40	player_car[2]	01	mem DS:487A
+40	40	house_rooms[2]	07	mem DS:4880
+40	40	current_player	02	mem DS:4695
+40	40	player_out[1]	01	mem DS:04DE
+40	40	player_out[2]	00	mem DS:04DF
+40	40	year	d007	mem DS:03A8
+40	40	year_number	01	mem DS:03A3
+40	40	round_wrapped	00	mem DS:03B1
+41	41	date	2-Jan-2000	screens/41.txt:5
+41	41	weekday	Среда	screens/41.txt:6
+41	41	account	48468	screens/41.txt:5
+41	41	BC	15	screens/41.txt:14
+41	41	str_0000_118b	Процент под кредит:   6	screens/41.txt:11
+41	41	str_0000_117a	Плата за землю :4.0%	screens/41.txt:11
+41	41	str_0000_119f	Процент под долг  :   7	screens/41.txt:12
+41	41	str_0000_11b3	Подоходный налог: 3	screens/41.txt:13
+41	41	str_0000_11c5	BC:   15	screens/41.txt:14
+41	41	player_money[1]	8fd8b68d2702	mem DS:44F8
+41	41	oil_price_bc[1]	844472073a6e	mem DS:44DA
+41	41	player_oil[1]	880000000033	mem DS:4534
+41	41	player_land[1]	87000000002e	mem DS:4516
+41	41	hospital_days_left[1]	00	mem DS:03BE
+41	41	date	030102000100d007	mem DS:03A2
+41	41	player_car[1]	03	mem DS:4879
+41	41	house_rooms[1]	04	mem DS:487F
+41	41	car_value	8e0000000400	mem DS:44C2
+41	41	house_value	8f000000786e	mem DS:44C8
+41	41	land_price	890000000035	mem DS:44CE
+41	41	oil_price_bc[0]	860000000000	mem DS:44D4
+41	41	exchange_closed_this_month	00	mem DS:469B
+41	41	credit_due_day[2,1]	0000	mem DS:440C
+41	41	car_insured	00	mem DS:4697
+41	41	player_money[2]	90000000a673	mem DS:44FE
+41	41	oil_price_bc[2]	8489924c3d75	mem DS:44E0
+41	41	player_oil[2]	880000000037	mem DS:453A
+41	41	player_land[2]	860000000054	mem DS:451C
+41	41	hospital_days_left[2]	00	mem DS:03BF
+41	41	player_car[2]	01	mem DS:487A
+41	41	house_rooms[2]	07	mem DS:4880
+41	41	current_player	02	mem DS:4695
+41	41	player_out[1]	01	mem DS:04DE
+41	41	player_out[2]	00	mem DS:04DF
+41	41	year	d007	mem DS:03A8
+41	41	year_number	01	mem DS:03A3
+41	41	round_wrapped	00	mem DS:03B1
+42	42	str_0000_412d	Ваша Собственность	screens/42.txt:9
+42	42	str_0000_4140	Наименование            Цена	screens/42.txt:10
+42	42	str_0000_4183	Дом 7-комнатный         30524 Гробля	screens/42.txt:12
+42	42	str_0000_419e	Автомобиль ЛуАЗ-969      8193 Гробля	screens/42.txt:13
+42	42	str_0000_11c5	BC:	screens/42.txt:14
+42	42	str_0000_41ad	Земли       -           53 акров	screens/42.txt:14
+42	42	str_0000_41cc	Нефть       -          183 баррелей	screens/42.txt:15
+42	42	str_0000_41ee	- выход без продажи; D, A, Z, N - продажа	screens/42.txt:17
+42	42	player_money[1]	8fd8b68d2702	mem DS:44F8
+42	42	oil_price_bc[1]	844472073a6e	mem DS:44DA
+42	42	player_oil[1]	880000000033	mem DS:4534
+42	42	player_land[1]	87000000002e	mem DS:4516
+42	42	hospital_days_left[1]	00	mem DS:03BE
+42	42	date	030102000100d007	mem DS:03A2
+42	42	player_car[1]	03	mem DS:4879
+42	42	house_rooms[1]	04	mem DS:487F
+42	42	car_value	8e0000000400	mem DS:44C2
+42	42	house_value	8f000000786e	mem DS:44C8
+42	42	land_price	890000000035	mem DS:44CE
+42	42	oil_price_bc[0]	860000000000	mem DS:44D4
+42	42	exchange_closed_this_month	00	mem DS:469B
+42	42	credit_due_day[2,1]	0000	mem DS:440C
+42	42	car_insured	00	mem DS:4697
+42	42	player_money[2]	90000000a673	mem DS:44FE
+42	42	oil_price_bc[2]	8489924c3d75	mem DS:44E0
+42	42	player_oil[2]	880000000037	mem DS:453A
+42	42	player_land[2]	860000000054	mem DS:451C
+42	42	hospital_days_left[2]	00	mem DS:03BF
+42	42	player_car[2]	01	mem DS:487A
+42	42	house_rooms[2]	07	mem DS:4880
+42	42	current_player	02	mem DS:4695
+42	42	player_out[1]	01	mem DS:04DE
+42	42	player_out[2]	00	mem DS:04DF
+42	42	year	d007	mem DS:03A8
+42	42	year_number	01	mem DS:03A3
+42	42	round_wrapped	00	mem DS:03B1
+43	43	str_0000_4295	<empty>	screens/43.txt:18
+43	43	player_money[1]	8fd8b68d2702	mem DS:44F8
+43	43	oil_price_bc[1]	844472073a6e	mem DS:44DA
+43	43	player_oil[1]	880000000033	mem DS:4534
+43	43	player_land[1]	87000000002e	mem DS:4516
+43	43	hospital_days_left[1]	00	mem DS:03BE
+43	43	date	030102000100d007	mem DS:03A2
+43	43	player_car[1]	03	mem DS:4879
+43	43	house_rooms[1]	04	mem DS:487F
+43	43	car_value	8e0000000400	mem DS:44C2
+43	43	house_value	8f000000786e	mem DS:44C8
+43	43	land_price	890000000035	mem DS:44CE
+43	43	oil_price_bc[0]	860000000000	mem DS:44D4
+43	43	exchange_closed_this_month	00	mem DS:469B
+43	43	credit_due_day[2,1]	0000	mem DS:440C
+43	43	car_insured	00	mem DS:4697
+43	43	player_money[2]	90000000a673	mem DS:44FE
+43	43	oil_price_bc[2]	8489924c3d75	mem DS:44E0
+43	43	player_oil[2]	880000000037	mem DS:453A
+43	43	player_land[2]	860000000054	mem DS:451C
+43	43	hospital_days_left[2]	00	mem DS:03BF
+43	43	player_car[2]	01	mem DS:487A
+43	43	house_rooms[2]	07	mem DS:4880
+43	43	current_player	02	mem DS:4695
+43	43	player_out[1]	01	mem DS:04DE
+43	43	player_out[2]	00	mem DS:04DF
+43	43	year	d007	mem DS:03A8
+43	43	year_number	01	mem DS:03A3
+43	43	round_wrapped	00	mem DS:03B1
+44	44	str_0000_4295	5	screens/44.txt:18
+44	44	player_money[1]	8fd8b68d2702	mem DS:44F8
+44	44	oil_price_bc[1]	844472073a6e	mem DS:44DA
+44	44	player_oil[1]	880000000033	mem DS:4534
+44	44	player_land[1]	87000000002e	mem DS:4516
+44	44	hospital_days_left[1]	00	mem DS:03BE
+44	44	date	030102000100d007	mem DS:03A2
+44	44	player_car[1]	03	mem DS:4879
+44	44	house_rooms[1]	04	mem DS:487F
+44	44	car_value	8e0000000400	mem DS:44C2
+44	44	house_value	8f000000786e	mem DS:44C8
+44	44	land_price	890000000035	mem DS:44CE
+44	44	oil_price_bc[0]	860000000000	mem DS:44D4
+44	44	exchange_closed_this_month	00	mem DS:469B
+44	44	credit_due_day[2,1]	0000	mem DS:440C
+44	44	car_insured	00	mem DS:4697
+44	44	player_money[2]	90000000a673	mem DS:44FE
+44	44	oil_price_bc[2]	8489924c3d75	mem DS:44E0
+44	44	player_oil[2]	880000000037	mem DS:453A
+44	44	player_land[2]	860000000054	mem DS:451C
+44	44	hospital_days_left[2]	00	mem DS:03BF
+44	44	player_car[2]	01	mem DS:487A
+44	44	house_rooms[2]	07	mem DS:4880
+44	44	current_player	02	mem DS:4695
+44	44	player_out[1]	01	mem DS:04DE
+44	44	player_out[2]	00	mem DS:04DF
+44	44	year	d007	mem DS:03A8
+44	44	year_number	01	mem DS:03A3
+44	44	round_wrapped	00	mem DS:03B1
+45	45	date	3-Jan-2000	screens/45.txt:5
+45	45	weekday	Четверг	screens/45.txt:6
+45	45	account	64184	screens/45.txt:5
+45	45	BC	15	screens/45.txt:14
+45	45	str_0000_10e3	Сегодня : 3-Jan-2000	screens/45.txt:5
+45	45	str_0000_1106	У Вас на счету: 64184 Гробля	screens/45.txt:5
+45	45	ds_0538	Четверг	screens/45.txt:6
+45	45	str_0000_1116	Вы должны     :     0 Гроблей	screens/45.txt:6
+45	45	str_0000_1136	Итого прибыль : 15716 Гроблейй	screens/45.txt:8
+45	45	str_0000_1146	____________________________________	screens/45.txt:9
+45	45	str_0000_116b	Плата за дом :8.0%	screens/45.txt:10
+45	45	str_0000_118b	Процент под кредит:   6	screens/45.txt:11
+45	45	str_0000_117a	Плата за землю :4.0%	screens/45.txt:11
+45	45	str_0000_119f	Процент под долг  :   7	screens/45.txt:12
+45	45	str_0000_11b3	Подоходный налог: 3	screens/45.txt:13
+45	45	str_0000_11c5	BC:   15	screens/45.txt:14
+45	45	player_money[1]	8fd8b68d2702	mem DS:44F8
+45	45	oil_price_bc[1]	844472073a6e	mem DS:44DA
+45	45	player_oil[1]	880000000033	mem DS:4534
+45	45	player_land[1]	87000000002e	mem DS:4516
+45	45	hospital_days_left[1]	00	mem DS:03BE
+45	45	date	040103000100d007	mem DS:03A2
+45	45	player_car[1]	03	mem DS:4879
+45	45	house_rooms[1]	04	mem DS:487F
+45	45	car_value	8e0000000400	mem DS:44C2
+45	45	house_value	8f000000786e	mem DS:44C8
+45	45	land_price	890000000035	mem DS:44CE
+45	45	oil_price_bc[0]	860000000000	mem DS:44D4
+45	45	exchange_closed_this_month	00	mem DS:469B
+45	45	credit_due_day[2,1]	0000	mem DS:440C
+45	45	car_insured	00	mem DS:4697
+45	45	player_money[2]	90000000b87a	mem DS:44FE
+45	45	oil_price_bc[2]	8489924c3d75	mem DS:44E0
+45	45	player_oil[2]	880000000037	mem DS:453A
+45	45	player_land[2]	860000000040	mem DS:451C
+45	45	hospital_days_left[2]	00	mem DS:03BF
+45	45	player_car[2]	01	mem DS:487A
+45	45	house_rooms[2]	07	mem DS:4880
+45	45	current_player	02	mem DS:4695
+45	45	player_out[1]	01	mem DS:04DE
+45	45	player_out[2]	00	mem DS:04DF
+45	45	year	d007	mem DS:03A8
+45	45	year_number	01	mem DS:03A3
+45	45	round_wrapped	00	mem DS:03B1
+46	46	str_0000_5a66	b, Вы действительно хотите выйти [1 - Да]?	screens/46.txt:17
+46	46	player_money[1]	8fd8b68d2702	mem DS:44F8
+46	46	oil_price_bc[1]	844472073a6e	mem DS:44DA
+46	46	player_oil[1]	880000000033	mem DS:4534
+46	46	player_land[1]	87000000002e	mem DS:4516
+46	46	hospital_days_left[1]	00	mem DS:03BE
+46	46	date	040103000100d007	mem DS:03A2
+46	46	player_car[1]	03	mem DS:4879
+46	46	house_rooms[1]	04	mem DS:487F
+46	46	car_value	8e0000000400	mem DS:44C2
+46	46	house_value	8f000000786e	mem DS:44C8
+46	46	land_price	890000000035	mem DS:44CE
+46	46	oil_price_bc[0]	860000000000	mem DS:44D4
+46	46	exchange_closed_this_month	00	mem DS:469B
+46	46	credit_due_day[2,1]	0000	mem DS:440C
+46	46	car_insured	00	mem DS:4697
+46	46	player_money[2]	90000000b87a	mem DS:44FE
+46	46	oil_price_bc[2]	8489924c3d75	mem DS:44E0
+46	46	player_oil[2]	880000000037	mem DS:453A
+46	46	player_land[2]	860000000040	mem DS:451C
+46	46	hospital_days_left[2]	00	mem DS:03BF
+46	46	player_car[2]	01	mem DS:487A
+46	46	house_rooms[2]	07	mem DS:4880
+46	46	current_player	02	mem DS:4695
+46	46	player_out[1]	01	mem DS:04DE
+46	46	player_out[2]	00	mem DS:04DF
+46	46	year	d007	mem DS:03A8
+46	46	year_number	01	mem DS:03A3
+46	46	round_wrapped	00	mem DS:03B1
+47	47	str_0db6_3fb2	Лучшие коммерсанты 2000 года	screens/47.txt:3
+47	47	str_0db6_3fcc	ИМЯ          ГРОБЛИ       ЗЕМЛЯ         НЕФТЬ   ВРЕМЯ   ДАТА   ИТОГО	screens/47.txt:4
+47	47	player_money[1]	8fd8b68d2702	mem DS:44F8
+47	47	oil_price_bc[1]	844472073a6e	mem DS:44DA
+47	47	player_oil[1]	880000000033	mem DS:4534
+47	47	player_land[1]	87000000002e	mem DS:4516
+47	47	hospital_days_left[1]	00	mem DS:03BE
+47	47	date	040101000100d007	mem DS:03A2
+47	47	player_car[1]	03	mem DS:4879
+47	47	house_rooms[1]	04	mem DS:487F
+47	47	car_value	8e0000000400	mem DS:44C2
+47	47	house_value	8f000000786e	mem DS:44C8
+47	47	land_price	890000000035	mem DS:44CE
+47	47	oil_price_bc[0]	860000000000	mem DS:44D4
+47	47	exchange_closed_this_month	00	mem DS:469B
+47	47	credit_due_day[2,1]	0000	mem DS:440C
+47	47	car_insured	00	mem DS:4697
+47	47	player_money[2]	90000000b87a	mem DS:44FE
+47	47	oil_price_bc[2]	8489924c3d75	mem DS:44E0
+47	47	player_oil[2]	880000000037	mem DS:453A
+47	47	player_land[2]	860000000040	mem DS:451C
+47	47	hospital_days_left[2]	00	mem DS:03BF
+47	47	player_car[2]	01	mem DS:487A
+47	47	house_rooms[2]	07	mem DS:4880
+47	47	current_player	02	mem DS:4695
+47	47	player_out[1]	01	mem DS:04DE
+47	47	player_out[2]	01	mem DS:04DF
+47	47	year	d007	mem DS:03A8
+47	47	year_number	01	mem DS:03A3
+47	47	round_wrapped	00	mem DS:03B1
+48	48	str_0db6_405f	Правило подсчета очков в конце игры	screens/48.txt:15
+48	48	str_0db6_4083	Учитывается стоимость всего имущества, отношения с кредиторами и время.	screens/48.txt:17
+48	48	player_money[1]	8fd8b68d2702	mem DS:44F8
+48	48	oil_price_bc[1]	844472073a6e	mem DS:44DA
+48	48	player_oil[1]	880000000033	mem DS:4534
+48	48	player_land[1]	87000000002e	mem DS:4516
+48	48	hospital_days_left[1]	00	mem DS:03BE
+48	48	date	040101000100d007	mem DS:03A2
+48	48	player_car[1]	03	mem DS:4879
+48	48	house_rooms[1]	04	mem DS:487F
+48	48	car_value	8e0000000400	mem DS:44C2
+48	48	house_value	8f000000786e	mem DS:44C8
+48	48	land_price	890000000035	mem DS:44CE
+48	48	oil_price_bc[0]	860000000000	mem DS:44D4
+48	48	exchange_closed_this_month	00	mem DS:469B
+48	48	credit_due_day[2,1]	0000	mem DS:440C
+48	48	car_insured	00	mem DS:4697
+48	48	player_money[2]	90000000b87a	mem DS:44FE
+48	48	oil_price_bc[2]	8489924c3d75	mem DS:44E0
+48	48	player_oil[2]	880000000037	mem DS:453A
+48	48	player_land[2]	860000000040	mem DS:451C
+48	48	hospital_days_left[2]	00	mem DS:03BF
+48	48	player_car[2]	01	mem DS:487A
+48	48	house_rooms[2]	07	mem DS:4880
+48	48	current_player	02	mem DS:4695
+48	48	player_out[1]	01	mem DS:04DE
+48	48	player_out[2]	01	mem DS:04DF
+48	48	year	d007	mem DS:03A8
+48	48	year_number	01	mem DS:03A3
+48	48	round_wrapped	00	mem DS:03B1
+49	49	str_0db6_5c91	Rada Ltd. Предлагает...	screens/49.txt:3
+49	49	str_0db6_5ca9	SoftMaker Tools! - Это мощная инструментальная среда разработчика	screens/49.txt:4
+49	49	str_0db6_5ceb	в среде Turbo Pascal	screens/49.txt:5
+49	49	str_0db6_5d00	Используя процедуры и функции SoftMaker Tools!, Вы -	screens/49.txt:6
+49	49	str_0db6_5d36	- Ускорите разработку программ в десятки раз	screens/49.txt:7
+49	49	str_0db6_5d63	- Придадите программам професиональный внешний вид,	screens/49.txt:8
+49	49	str_0db6_5d97	а  это  для  коммерческих  программ крайне важно;	screens/49.txt:9
+49	49	str_0db6_5dc9	- Получите доступ к аппаратным возможностям компьютера,	screens/49.txt:10
+49	49	str_0db6_5e01	это может Вам предложит   ТОЛЬКО     SoftMaker Tools!	screens/49.txt:11
+49	49	str_0db6_5e37	Работа с окнами и псевдоокнами.  Поддержка "Мышки".  Система меню.	screens/49.txt:12
+49	49	str_0db6_5e7a	Работа с экраном - скроллинг, преобразование, перенос, запоминание	screens/49.txt:13
+49	49	str_0db6_5ebd	как всего экрана так и отдельных блоков.	screens/49.txt:14
+49	49	str_0db6_5ee6	Новые типы переменных Screen и Bit.	screens/49.txt:15
+49	49	str_0db6_5f0a	Поддержка расширенной математики,  в том числе и с комплексными	screens/49.txt:16
+49	49	str_0db6_5f4a	числами. Системные рессурсы компьютера  -  определение его типа	screens/49.txt:17
+49	49	str_0db6_5f8a	и различных характеристик изнутри программмы - такие возможности	screens/49.txt:18
+49	49	str_0db6_5fcb	изо всех существующих систем может предложить	screens/49.txt:19
+49	49	str_0db6_5ff9	ТОЛЬКО    SoftMaker Tools!	screens/49.txt:21
+49	49	str_0db6_6014	Rada Ltd., Kiev  (044) 443-01-54	screens/49.txt:22
+49	49	player_money[1]	8fd8b68d2702	mem DS:44F8
+49	49	oil_price_bc[1]	844472073a6e	mem DS:44DA
+49	49	player_oil[1]	880000000033	mem DS:4534
+49	49	player_land[1]	87000000002e	mem DS:4516
+49	49	hospital_days_left[1]	00	mem DS:03BE
+49	49	date	040101000100d007	mem DS:03A2
+49	49	player_car[1]	03	mem DS:4879
+49	49	house_rooms[1]	04	mem DS:487F
+49	49	car_value	8e0000000400	mem DS:44C2
+49	49	house_value	8f000000786e	mem DS:44C8
+49	49	land_price	890000000035	mem DS:44CE
+49	49	oil_price_bc[0]	860000000000	mem DS:44D4
+49	49	exchange_closed_this_month	00	mem DS:469B
+49	49	credit_due_day[2,1]	0000	mem DS:440C
+49	49	car_insured	00	mem DS:4697
+49	49	player_money[2]	90000000b87a	mem DS:44FE
+49	49	oil_price_bc[2]	8489924c3d75	mem DS:44E0
+49	49	player_oil[2]	880000000037	mem DS:453A
+49	49	player_land[2]	860000000040	mem DS:451C
+49	49	hospital_days_left[2]	00	mem DS:03BF
+49	49	player_car[2]	01	mem DS:487A
+49	49	house_rooms[2]	07	mem DS:4880
+49	49	current_player	02	mem DS:4695
+49	49	player_out[1]	01	mem DS:04DE
+49	49	player_out[2]	01	mem DS:04DF
+49	49	year	d007	mem DS:03A8
+49	49	year_number	01	mem DS:03A3
+49	49	round_wrapped	00	mem DS:03B1
+50	50	str_0db6_6045	КРОМЕ ТОГО	screens/50.txt:4
+50	50	str_0db6_605b	RadaUtil : мощный пакет утилит для работы с экранами (слайдами)	screens/50.txt:5
+50	50	str_0db6_609b	ScreenMaker : псевдографический редактор для разработки внешнего	screens/50.txt:6
+50	50	str_0db6_60dc	вида Ваших программ, экранов-заставок и Help-экранов	screens/50.txt:7
+50	50	str_0db6_6111	создания слайдофильмов ( рекламных, обучающих и др.	screens/50.txt:8
+50	50	str_0db6_6145	в символьном режиме - Не Имеет Аналогов	screens/50.txt:9
+50	50	str_0db6_616d	Dr. GoodBye : программа завершения работы с компьютером	screens/50.txt:10
+50	50	str_0db6_61a5	Boy, Help и многие другие программы...	screens/50.txt:11
+50	50	player_money[1]	8fd8b68d2702	mem DS:44F8
+50	50	oil_price_bc[1]	844472073a6e	mem DS:44DA
+50	50	player_oil[1]	880000000033	mem DS:4534
+50	50	player_land[1]	87000000002e	mem DS:4516
+50	50	hospital_days_left[1]	00	mem DS:03BE
+50	50	date	040101000100d007	mem DS:03A2
+50	50	player_car[1]	03	mem DS:4879
+50	50	house_rooms[1]	04	mem DS:487F
+50	50	car_value	8e0000000400	mem DS:44C2
+50	50	house_value	8f000000786e	mem DS:44C8
+50	50	land_price	890000000035	mem DS:44CE
+50	50	oil_price_bc[0]	860000000000	mem DS:44D4
+50	50	exchange_closed_this_month	00	mem DS:469B
+50	50	credit_due_day[2,1]	0000	mem DS:440C
+50	50	car_insured	00	mem DS:4697
+50	50	player_money[2]	90000000b87a	mem DS:44FE
+50	50	oil_price_bc[2]	8489924c3d75	mem DS:44E0
+50	50	player_oil[2]	880000000037	mem DS:453A
+50	50	player_land[2]	860000000040	mem DS:451C
+50	50	hospital_days_left[2]	00	mem DS:03BF
+50	50	player_car[2]	01	mem DS:487A
+50	50	house_rooms[2]	07	mem DS:4880
+50	50	current_player	02	mem DS:4695
+50	50	player_out[1]	01	mem DS:04DE
+50	50	player_out[2]	01	mem DS:04DF
+50	50	year	d007	mem DS:03A8
+50	50	year_number	01	mem DS:03A3
+50	50	round_wrapped	00	mem DS:03B1

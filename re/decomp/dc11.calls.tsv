@@ -1,0 +1,16 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+target	proposed_name	signature	evidence
+0DB6:00E9	ReadInt	ReadInt(min, max: Word): Byte	called 0DB6:3CAD with 0,0x23; compares [bp+8],[bp+6]; 'retf 4'; result in al stored to [bp-4]
+0DB6:01E4	ReadKey	ReadKey: Char	0DB6:01F2-0233: Crt.ReadKey; if 0 then second ReadKey and result = scan+0x80 (F1=0xBB, F2=0xBC, F3=0xBD) else the char
+0DB6:02D8	ReadReal	ReadReal(min, max: Real): Real	'retf 0xc'; compares input with [bp+0xc] (min) and [bp+6] (max); callers 0DB6:2529 (1.0, 1.7e37), 0DB6:2E11 (0.0, 1.7e37); result dx:bx:ax
+0DB6:0458	PutAt	PutAt(x, y: Byte; s: string)	0DB6:0458-04A8: GotoXY([bp+0xc],[bp+0xa]) then Write(s) on Output; 'retf 8'
+0DB6:0662	DrawWindow	DrawWindow(x1, y1, x2, y2: Byte; title: string)	0DB6:0662: Window(x1..y2), frame and title; callers 0DB6:229D, 34ed, 3558, 3a22
+0DB6:0909	MessageBox	MessageBox(title, text: string): Char	0DB6:0909: boxed message with title, waits for a key through 01e4, returns it; callers 0DB6:2571, 2a1f, 2dc3, 2fca, 3f95
+0DB6:0B1E	FormatMoney	FormatMoney(r: Real; flag: Byte): string	0DB6:0B1E: StrReal of |r| plus sign handling; arg order from 0DB6:2A06-2A16 (result ptr, real, byte 1); the meaning of flag is DC10's
+0DB6:167B	Pad2	Pad2(n: Word): string	0DB6:167B: Str(n); if length = 1 then '0' + s; callers 0DB6:1EBF, 1edc
+0DB6:1919	GamePause	GamePause(seconds: Byte)	0DB6:1919: Delay(seconds*1000) and clock_offset += seconds; callers 0DB6:2634, 3dee
+0DB6:19C0	RandomFrom1	RandomFrom1(n: Byte): Byte	0DB6:19C0: Random(n) + 1; callers 0DB6:2328, 28da, 3507, 355f
+0DB6:19E6	GameClock	GameClock: Longint	0DB6:19E6: seconds of day from U13F2.GetTime minus DS:4552, +86400 if negative
+0DB6:1A80	FormatHMS	FormatHMS(t: Longint): string	0DB6:1A80: Pad2(t div 3600?) + ':' + Pad2(t div 60 mod 60) + ':' + Pad2(t mod 60), result pointer at [bp+0xa]; caller 0DB6:1F26
+0DB6:1B34	ComputeScore	ComputeScore: Word	0DB6:1B34: from current_player's Real fields (DS:44CE..44d8 etc.) with Ln and Sqr; caller 0DB6:1F38; body is DC10's
+0DB6:5AAB	FillWindow	FillWindow(ch: Char)	0DB6:5AAB: stores ch into every cell of the current window through B800:0000; caller 0DB6:3535 with 0xB2

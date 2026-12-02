@@ -1,0 +1,14 @@
+# KOM-185 ST8: casino, roulette, colour black, parity odd, number 17, bet 10 each; LongInt 123456eb; casino 9-Jan at dump 49; the script ends at the next day's first panel (71 keys)
+seed eb563412
+clock vclock
+feed
+memdump DS:44F8 6 cash
+memdump DS:44DA 6 bc
+memdump DS:4534 6 oil
+memdump DS:4516 6 land
+memdump DS:03BE 1 hosp
+memdump DS:03A2 8 date
+memdump DS:448C 6 amount
+memdump DS:4552 4 ptime
+final final.txt
+keys enter 2 enter 1 enter a enter space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space f2 f1 1 1 0 enter f2 1 1 0 enter f3 1 7 enter 1 0 enter esc 1 space space

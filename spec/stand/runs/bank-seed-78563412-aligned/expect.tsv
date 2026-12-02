@@ -1,0 +1,21 @@
+# dump	keys	field	value	line
+2	5	name	<empty>	screens/02.txt:13
+3	6	name	a	screens/03.txt:13
+3	6	oil_price_bc[1]	000000000000	mem DS:44DA
+4	7	oil_price_bc[1]	842e60a58b72	mem DS:44DA
+6	9	str_0ab6_18df	Вперед	screens/06.txt:15
+7	10	date	1-Jan-2000	screens/07.txt:5
+7	10	weekday	Суббота	screens/07.txt:6
+7	10	account	43375	screens/07.txt:5
+7	10	you owe	0	screens/07.txt:6
+7	10	owed to you	0	screens/07.txt:7
+7	10	profit	0	screens/07.txt:8
+7	10	house_fee_rate	8.0%	screens/07.txt:10
+7	10	land_fee_rate	4.0%	screens/07.txt:11
+7	10	credit_rate_percent	9	screens/07.txt:11
+7	10	lent_rate_percent	7	screens/07.txt:12
+7	10	income_tax_rate	3	screens/07.txt:13
+7	10	BC	15	screens/07.txt:14
+7	10	oil_price_bc[1]	842e60a58b72	mem DS:44DA
+8	11	account	43375	screens/08.txt:5
+8	11	bank	Банк Ivanov & Co.	screens/08.txt:11

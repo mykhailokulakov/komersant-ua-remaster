@@ -1,0 +1,22 @@
+dosbox-x: DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.
+COMERSNT.EXE sha256: f1fdc7285db37f852f38ec0a3e7658596405b189eff8628dfb31dde0d38d1b3a
+VCLOCK.COM sha256: bd085ad51d8d549ec2fd3a08feefafc27c430c42fefe1cc4da50c1489b36f45a
+clock: VCLOCK, starts 12:00:00.00, date 1991-09-27, +37 hundredths per INT 16h AH=00h key read
+seed: b25a3412 (4 bytes written in this order to DS:1D08 at every Randomize return)
+keys: fed by VCLOCK (no typing)
+peer check 0.07 s
+BPINT 21 2C sent 0.11 s after the peer check
+intro Randomize stop seen 1.44 s after the peer check
+code segment 1cf2
+DS 1eb9
+randomize hit 1 at 2.4 s: seed read before 000c0000, set b25a3412, stop 0.3 s
+randomize hit 2 at 6.8 s: seed read before 000c4a00, set b25a3412, stop 0.2 s
+feed: 33 keys from VCLOCK.COM, a stop at every key read (BPINT 16 00), dump k after k keys; longest stop 0.7 s
+host: Mac16,8, macOS 27.0.1; start 2026-12-01 03:13:16 load { 7.25 16.09 24.00 }; end 03:14:04 load { 10.05 15.57 23.40 } (load averages 1/5/15 min)
+run time: run 1 48 s (03:13:16 to 03:14:04), run 2 48 s, 33 keys, the bomb's ticks, siren and sweep included; run 2 reported "final screen matches"
+target: E31 parcel, bomb branch, str_05d0_1560 «В посылке БОМБА с часовым механизмом!!!», predicted 5-Jan-2000 at dump 29; fired on 5-Jan-2000 at dump 29 (fee «Почтальон» 28, «Саперы» 30, «Страховое агенство» 31, no «Доктор»)
+play_time_origin (DS:4552, events.md OQ1): dumps 28 to 33 read c3a80000, c3a80000, c4a80000, c5a80000, c8a80000, c8a80000 (LongInt 43203, 43203, 43204, 43205, 43208, 43208): +1 after the siren (30), +1 after the sweep (31), +3 at dump 32
+corrective runs: none
+records: the full records of both runs are in ~/work/agent-tmp/kom184-runs/events-parcel-b25a3412/run1/record and ~/work/agent-tmp/kom184-runs/events-parcel-b25a3412/run2/record; this directory keeps only the dumps and screens expect.tsv cites and the last (33) (ST6's rule, KOM-179 Q2)
+host load: the 1-minute load was 7 to 21 during the window (meta.txt and meta-run2.txt host lines); no other agent of this project ran (coordinator's stand window), `pgrep -lf dosbox-x` found nothing before the runs, and `ps -Ao pid,pcpu,etime,args -r` showed the top processes to be macOS's fseventsd, a Python sync tool and an agent of another repository, none a stand; the dumps of both runs are identical (`diff -r`)
+expect.tsv: written by a scratch script (KOM-184, R11 item 4) from run 1's screens and dumps: the panel (date, weekday, account, BC) at the first main screen, the target and the last dump; every box line from the first main screen on under the catalogue id it starts with, cited at the first dump it shows; a typed prompt's row is what follows its colon; the memdumps at every cited dump; lines that are not a whole field (support/run.rs has_whole_field) are left out and named in PR-184

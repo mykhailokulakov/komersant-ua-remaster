@@ -1,0 +1,10 @@
+# ST3: the M1 run's keys with dumps aligned to keys: key k is typed at 5 + 10(k-1) s, a dump at 10k s follows k keys.
+# Dumps 0..8 follow keys 3..11 (keys 1-2 are the intro animation). BC = oil_price_bc[1] (spec/bank.md row 34), 6 Real48 bytes.
+seed 78563412
+clock vclock
+wait 5
+pace 10
+keys enter 2 enter 1 enter a enter f1 f1 f1 f1
+dump start 30 every 10 count 9
+memdump DS:44DA 6 bc
+final screens/08.txt

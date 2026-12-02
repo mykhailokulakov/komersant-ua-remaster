@@ -1,0 +1,16 @@
+dosbox-x: DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.
+COMERSNT.EXE sha256: f1fdc7285db37f852f38ec0a3e7658596405b189eff8628dfb31dde0d38d1b3a
+VCLOCK.COM sha256: 0318dd347e5b4b53f5a216410cd42c5127f3f98b7b68c9e3ee26e4c7ab4f2c26
+clock: VCLOCK, starts 12:00:00.00, date 1991-09-27, +37 hundredths per INT 16h AH=00h key read
+seed: 2c573412 (4 bytes written in this order to DS:1D08 at every Randomize return)
+keys: fed by VCLOCK (no typing)
+peer check 0.07 s
+BPINT 21 2C sent 0.11 s after the peer check
+intro Randomize stop seen 1.50 s after the peer check
+code segment 1cf5
+DS 1ebc
+randomize hit 1 at 2.5 s: seed read before 000c0000, set 2c573412, stop 0.3 s
+randomize hit 2 at 6.2 s: seed read before 000c4a00, set 2c573412, stop 0.2 s
+feed: 52 keys from VCLOCK.COM, a stop at every key read (BPINT 16 00), dump k after k keys; longest stop 0.5 s
+host: Mac16,8, macOS 27.0.1; start 2026-11-30 03:33:23 load { 3.30 4.00 7.38 }; end 03:34:27 load { 4.06 4.05 7.15 } (load averages 1/5/15 min)
+run time: 64 s from the host start to the end above (03:33:23 to 03:34:27), 67.6 s of wall time for the whole `stand run`; 52 keys, 180 notes of restaurant music; run 2 (meta-run2.txt): 64 s, 67.1 s wall, longest stop 0.6 s, dumps and screens identical to this run

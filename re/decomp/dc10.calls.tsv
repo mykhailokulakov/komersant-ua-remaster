@@ -1,0 +1,38 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+# target	proposed_name	signature	evidence (DC10; addresses SSSS:OOOO; proposals only, re/symbols.tsv is not edited)
+0DB6:0000	SetCursorShape	far, retf 4 (startLine, endLine: Byte)	INT 10h AH=1 via U13F2.Intr, 0DB6:0026; 0DB6:000E-0026
+0DB6:0031	HideCursor	far ()	calls 0000 with ($20, 0), 0DB6:003B-0042; far-call target
+0DB6:0049	ShowCursor	far ()	calls 0000 with (6, 7), 0DB6:0053-005A; far-call target
+0DB6:0061	ReadInt	far (): Integer	ReadLn + ValLong loop, 0DB6:0096-00DF
+0DB6:00E9	ReadIntInRange	far (min, max: Integer): Integer	loop on 0061, 0DB6:0107-013F; far-call target
+0DB6:0153	FileExists	far, retf 4 (name: string): Boolean	Assign/Reset/Close/IOResult, 0DB6:0182-01AE
+0DB6:01BC	Beep	far ()	Write(#7), 0DB6:01CB-01D6
+0DB6:01E4	ReadKeyExt	far (): Char	ReadKey with extended key as $80 + scan, 0DB6:01F2-0224; far-call target
+0DB6:0234	ReadReal	far (): Real	ReadLn + ValReal loop, 0DB6:0269-02B4
+0DB6:02D8	ReadRealInRange	far (min, max: Real): Real	loop on 0234 with RealCmp, 0DB6:0315-0376; far-call target
+0DB6:03A1	IsColorAdapter	far (): Boolean	INT 11h equipment word, (AL and $1F) < $10, 0DB6:03B7-03D2; far-call target
+0DB6:03DC	CellIndex	far (col, row: Word): Word	(row-1)*80+col, 0DB6:03EA-03F6; far-call target
+0DB6:0402	ShadeCell	far, retf 4 (col, row: Byte)	attribute byte of a cell, 0DB6:042D, 0DB6:044D
+0DB6:0458	WriteAt	far (x, y: Byte; s: string)	GotoXY + Write, 0DB6:0483-04A0; far-call target
+0DB6:04AB	DrawFrame	far, retf 8 (x1, y1, x2, y2: Byte)	box outline from DS:0178 table, 0DB6:04C8-065D
+0DB6:0662	DrawWindowBox	far, retf 0Ch (x1, y1, x2, y2: Byte; title: string)	frame, shadow, title, window, 0DB6:0691-0842; far-call target
+0DB6:084D	SaveWindowState	far, retf 0Ch (var max, min, attr: Word)	copies DS:48F4, DS:48F2, DS:48F0, 0DB6:0857-0871
+0DB6:087A	RestoreWindowState	far, retf 6 (max, min, attr: Word)	Window(...) and TextAttr, 0DB6:0884-08A8
+0DB6:08B1	CenterMessageBox	near, nested in 0909, ret 2	geometry of the message box, 0DB6:08BF-08FE
+0DB6:0909	MessageBox	far (title, text: string): Char	modal box with key wait, 0DB6:0940-0AC4; far-call target
+0DB6:0B1E	FormatGrobl	far, retf 8 (amount: Real; withUnit: Boolean): string	grobl text with million/milliard/trillion words, 0DB6:0B3C-0F5E; far-call target
+0DB6:0F69	WriteAmountAt	far (row: Byte; label: string; amount: Real)	label + amount at column 37, 0DB6:0F8F-0FC8; far-call target
+0DB6:0FD1	GenerateQuotes?	far ()	fills DS:45E4 and DS:4626 for the current player, 0DB6:0FDF-12E9; far-call target; name not settled (see notes, Open questions 1-2)
+0DB6:12F1	UpdateMarketTrends?	far ()	random walk of DS:44CE and DS:44D4, 0DB6:12FB-1435; far-call target; name not settled
+0DB6:148B	NextPlayerTurn	far ()	next player or game over, 0DB6:149E-159F; far-call target
+0DB6:15E3	BrokerRefusesService	far ()	random insult and refusal on 'Биржа', 0DB6:15F2-166F; far-call target
+0DB6:167B	ZeroPad2	far (n: Word): string	two-digit string, 0DB6:169E-16CF; far-call target
+0DB6:16F0	ZeroPad2Nested	near, nested in 1783, ret 4 (n: Word): string	same as 167b, 0DB6:1713-1744
+0DB6:1783	LoadScoreTable	far (tableNo: Byte)	reads Comers<NN>.rec into DS:3D34 or fills defaults, 0DB6:1798-190E; far-call target
+0DB6:1919	WaitSeconds	far (sec: Byte)	Delay(sec*1000) and DS:4552 += sec, 0DB6:1923-1945; far-call target
+0DB6:194F	PlayNote	far (a, b, len: Byte)	Sound from DS:1C4E[a]*DS:1C84[b], 0DB6:1968-19BA; far-call target
+0DB6:19C0	RandomRange	far (n: Byte): Byte	Random(n)+1, 0DB6:19D4-19D9; far-call target
+0DB6:19E6	ElapsedPlaySeconds	far (): Longint	GetTime minus DS:4552, 0DB6:1A08-1A67; far-call target
+0DB6:1A80	FormatHMS	far, retf 4 (secs: Longint): string	HH:MM:SS, 0DB6:1A99-1B29
+0DB6:1B34	UpdatePlayerScore?	far (): Integer	Score of the current player (spec/formats.md), 0DB6:1B42-1E1D; far-call target; name not settled
+0DB6:4454	ScreenWipeEffect?	far ()	outside DC10's range (DC12); called by 148b at 0DB6:14FA before Halt(1); loops proc_43ed over the screen with Delay and Sound (0DB6:4454-4598); name proposed from that, not settled

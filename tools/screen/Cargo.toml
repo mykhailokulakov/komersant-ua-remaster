@@ -1,0 +1,8 @@
+[package]
+name = "screen"
+version = "0.1.0"
+edition = "2021"
+description = "Decodes a B800 text-mode dump (80x25, char + attribute) into UTF-8 text and attributes, for the reference stand and the remake's opening picture (KOM-232)"
+
+[dependencies]
+encoding_rs = "0.8"

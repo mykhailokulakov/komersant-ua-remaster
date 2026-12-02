@@ -1,0 +1,294 @@
+# dump	keys	field	value	line
+10	10	date	1-Jan-2000	screens/10.txt:5
+10	10	weekday	Суббота	screens/10.txt:6
+10	10	account	50210	screens/10.txt:5
+10	10	BC	16	screens/10.txt:14
+10	10	player_money[1]	900000002244	mem DS:44F8
+10	10	oil_price_bc[1]	847895d04b78	mem DS:44DA
+10	10	player_oil[1]	88000000003a	mem DS:4534
+10	10	player_land[1]	870000000044	mem DS:4516
+10	10	hospital_days_left[1]	00	mem DS:03BE
+10	10	date	060101000100d007	mem DS:03A2
+10	10	oil_offer_price	000000000000	mem DS:03AA
+10	10	oil_offer_barrels[1]	000000000000	mem DS:03DA
+10	10	oil_deal_cost	000000000000	mem DS:4492
+10	10	stolen_oil_flag[1]	00	mem DS:04EA
+10	10	stolen_oil_timer[1]	0000	mem DS:03D0
+10	10	court_timer[1]	0000	mem DS:03C6
+10	10	court_case_pending[1]	00	mem DS:04E4
+65	65	str_05d0_0e5b	Инюрколлегия	screens/65.txt:15
+65	65	str_05d0_0e68	С прискорбием сообщаем, что у Вас умер дедушка	screens/65.txt:17
+65	65	player_money[1]	900000002244	mem DS:44F8
+65	65	oil_price_bc[1]	849fa3c36b7a	mem DS:44DA
+65	65	player_oil[1]	88000000003a	mem DS:4534
+65	65	player_land[1]	870000000044	mem DS:4516
+65	65	hospital_days_left[1]	00	mem DS:03BE
+65	65	date	03010c000100d007	mem DS:03A2
+65	65	oil_offer_price	000000000000	mem DS:03AA
+65	65	oil_offer_barrels[1]	000000000000	mem DS:03DA
+65	65	oil_deal_cost	000000000000	mem DS:4492
+65	65	stolen_oil_flag[1]	00	mem DS:04EA
+65	65	stolen_oil_timer[1]	0000	mem DS:03D0
+65	65	court_timer[1]	0000	mem DS:03C6
+65	65	court_case_pending[1]	00	mem DS:04E4
+66	66	str_05d0_0e8f	Завещание	screens/66.txt:15
+66	66	str_05d0_0e99	Вы получили наследство  65931 Гробль	screens/66.txt:17
+66	66	player_money[1]	91374a64d662	mem DS:44F8
+66	66	oil_price_bc[1]	849fa3c36b7a	mem DS:44DA
+66	66	player_oil[1]	88000000003a	mem DS:4534
+66	66	player_land[1]	870000000044	mem DS:4516
+66	66	hospital_days_left[1]	00	mem DS:03BE
+66	66	date	03010c000100d007	mem DS:03A2
+66	66	oil_offer_price	000000000000	mem DS:03AA
+66	66	oil_offer_barrels[1]	000000000000	mem DS:03DA
+66	66	oil_deal_cost	000000000000	mem DS:4492
+66	66	stolen_oil_flag[1]	00	mem DS:04EA
+66	66	stolen_oil_timer[1]	0000	mem DS:03D0
+66	66	court_timer[1]	0000	mem DS:03C6
+66	66	court_case_pending[1]	00	mem DS:04E4
+125	125	str_05d0_0bd1	Секретарь	screens/125.txt:15
+125	125	str_05d0_12b8	Не хотите ли расслабиться, сходить в ресторан [1 - да]	screens/125.txt:17
+125	125	player_money[1]	91374a64d662	mem DS:44F8
+125	125	oil_price_bc[1]	85c122475a05	mem DS:44DA
+125	125	player_oil[1]	88000000003a	mem DS:4534
+125	125	player_land[1]	870000000044	mem DS:4516
+125	125	hospital_days_left[1]	00	mem DS:03BE
+125	125	date	070117000100d007	mem DS:03A2
+125	125	oil_offer_price	000000000000	mem DS:03AA
+125	125	oil_offer_barrels[1]	000000000000	mem DS:03DA
+125	125	oil_deal_cost	000000000000	mem DS:4492
+125	125	stolen_oil_flag[1]	00	mem DS:04EA
+125	125	stolen_oil_timer[1]	0000	mem DS:03D0
+125	125	court_timer[1]	0000	mem DS:03C6
+125	125	court_case_pending[1]	00	mem DS:04E4
+126	126	str_05d0_01f4	Color Music	screens/126.txt:13
+126	126	str_05d0_0200	Официант	screens/126.txt:15
+126	126	str_05d0_0209	Извините, с Вами хочет поговорить какой-то странный тип	screens/126.txt:17
+126	126	player_money[1]	91374a64d662	mem DS:44F8
+126	126	oil_price_bc[1]	85c122475a05	mem DS:44DA
+126	126	player_oil[1]	88000000003a	mem DS:4534
+126	126	player_land[1]	870000000044	mem DS:4516
+126	126	hospital_days_left[1]	00	mem DS:03BE
+126	126	date	070117000100d007	mem DS:03A2
+126	126	oil_offer_price	000000000000	mem DS:03AA
+126	126	oil_offer_barrels[1]	000000000000	mem DS:03DA
+126	126	oil_deal_cost	000000000000	mem DS:4492
+126	126	stolen_oil_flag[1]	00	mem DS:04EA
+126	126	stolen_oil_timer[1]	0000	mem DS:03D0
+126	126	court_timer[1]	0000	mem DS:03C6
+126	126	court_case_pending[1]	00	mem DS:04E4
+127	127	ds_1c42	Чувак!	screens/127.txt:15
+127	127	str_05d0_0241	Я могу продать Вам    879 баррл. нефти по     11 Гробль	screens/127.txt:17
+127	127	player_money[1]	91374a64d662	mem DS:44F8
+127	127	oil_price_bc[1]	85c122475a05	mem DS:44DA
+127	127	player_oil[1]	88000000003a	mem DS:4534
+127	127	player_land[1]	870000000044	mem DS:4516
+127	127	hospital_days_left[1]	00	mem DS:03BE
+127	127	date	070117000100d007	mem DS:03A2
+127	127	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+127	127	oil_offer_barrels[1]	8a393383c25b	mem DS:03DA
+127	127	oil_deal_cost	000000000000	mem DS:4492
+127	127	stolen_oil_flag[1]	01	mem DS:04EA
+127	127	stolen_oil_timer[1]	0000	mem DS:03D0
+127	127	court_timer[1]	0000	mem DS:03C6
+127	127	court_case_pending[1]	00	mem DS:04E4
+128	128	str_05d0_0267	Думай скорее	screens/128.txt:15
+128	128	str_05d0_0274	Если согласен, нажми 1	screens/128.txt:17
+128	128	player_money[1]	91374a64d662	mem DS:44F8
+128	128	oil_price_bc[1]	85c122475a05	mem DS:44DA
+128	128	player_oil[1]	88000000003a	mem DS:4534
+128	128	player_land[1]	870000000044	mem DS:4516
+128	128	hospital_days_left[1]	00	mem DS:03BE
+128	128	date	070117000100d007	mem DS:03A2
+128	128	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+128	128	oil_offer_barrels[1]	8a393383c25b	mem DS:03DA
+128	128	oil_deal_cost	000000000000	mem DS:4492
+128	128	stolen_oil_flag[1]	01	mem DS:04EA
+128	128	stolen_oil_timer[1]	0000	mem DS:03D0
+128	128	court_timer[1]	0000	mem DS:03C6
+128	128	court_case_pending[1]	00	mem DS:04E4
+129	129	str_05d0_0200	Официант	screens/129.txt:15
+129	129	str_05d0_02ab	С Вас по счету -    126 Гроблей	screens/129.txt:17
+129	129	player_money[1]	916e66434750	mem DS:44F8
+129	129	oil_price_bc[1]	85c122475a05	mem DS:44DA
+129	129	player_oil[1]	8b9d99412105	mem DS:4534
+129	129	player_land[1]	870000000044	mem DS:4516
+129	129	hospital_days_left[1]	00	mem DS:03BE
+129	129	date	070117000100d007	mem DS:03A2
+129	129	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+129	129	oil_offer_barrels[1]	8a393383c25b	mem DS:03DA
+129	129	oil_deal_cost	8ed1ccac8112	mem DS:4492
+129	129	stolen_oil_flag[1]	01	mem DS:04EA
+129	129	stolen_oil_timer[1]	0700	mem DS:03D0
+129	129	court_timer[1]	0000	mem DS:03C6
+129	129	court_case_pending[1]	00	mem DS:04E4
+131	131	str_05d0_1084	Программа "Время"	screens/131.txt:15
+131	131	ds_1aea	Забастовка рабочих нефтеперерабатывающей промышленности	screens/131.txt:17
+131	131	player_money[1]	916e66434750	mem DS:44F8
+131	131	oil_price_bc[1]	85dcdfa53807	mem DS:44DA
+131	131	player_oil[1]	8b9d99412105	mem DS:4534
+131	131	player_land[1]	870000000044	mem DS:4516
+131	131	hospital_days_left[1]	00	mem DS:03BE
+131	131	date	010118000100d007	mem DS:03A2
+131	131	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+131	131	oil_offer_barrels[1]	8a393383c25b	mem DS:03DA
+131	131	oil_deal_cost	8ed1ccac8112	mem DS:4492
+131	131	stolen_oil_flag[1]	01	mem DS:04EA
+131	131	stolen_oil_timer[1]	0600	mem DS:03D0
+131	131	court_timer[1]	0000	mem DS:03C6
+131	131	court_case_pending[1]	00	mem DS:04E4
+132	132	str_05d0_1096	Super Channel	screens/132.txt:15
+132	132	str_05d0_10a4	В результате чего нефть упала в цене в 4.12 раза!	screens/132.txt:17
+132	132	player_money[1]	916e66434750	mem DS:44F8
+132	132	oil_price_bc[1]	85dcdfa53807	mem DS:44DA
+132	132	player_oil[1]	8b9d99412105	mem DS:4534
+132	132	player_land[1]	870000000044	mem DS:4516
+132	132	hospital_days_left[1]	00	mem DS:03BE
+132	132	date	010118000100d007	mem DS:03A2
+132	132	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+132	132	oil_offer_barrels[1]	8a393383c25b	mem DS:03DA
+132	132	oil_deal_cost	8ed1ccac8112	mem DS:4492
+132	132	stolen_oil_flag[1]	01	mem DS:04EA
+132	132	stolen_oil_timer[1]	0600	mem DS:03D0
+132	132	court_timer[1]	0000	mem DS:03C6
+132	132	court_case_pending[1]	00	mem DS:04E4
+157	157	str_05d0_12ef	Полиция: Вам продали ворованную нефть!	screens/157.txt:15
+157	157	str_05d0_1316	Мы вынуждены ее изъять. Не хотите ли обратиться в суд [1-Да]	screens/157.txt:17
+157	157	player_money[1]	916e66434750	mem DS:44F8
+157	157	oil_price_bc[1]	851c2a209e04	mem DS:44DA
+157	157	player_oil[1]	88040000003a	mem DS:4534
+157	157	player_land[1]	870000000044	mem DS:4516
+157	157	hospital_days_left[1]	00	mem DS:03BE
+157	157	date	06011d000100d007	mem DS:03A2
+157	157	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+157	157	oil_offer_barrels[1]	000000000000	mem DS:03DA
+157	157	oil_deal_cost	8ed1ccac8112	mem DS:4492
+157	157	stolen_oil_flag[1]	01	mem DS:04EA
+157	157	stolen_oil_timer[1]	0100	mem DS:03D0
+157	157	court_timer[1]	0000	mem DS:03C6
+157	157	court_case_pending[1]	00	mem DS:04E4
+173	173	str_0000_01a3	Налоговая инспекция	screens/173.txt:15
+173	173	str_0000_01b7	С вашего счета снимаем   1693 Гробля	screens/173.txt:17
+173	173	player_money[1]	916e66434750	mem DS:44F8
+173	173	oil_price_bc[1]	85835323d903	mem DS:44DA
+173	173	player_oil[1]	88040000003a	mem DS:4534
+173	173	player_land[1]	870000000044	mem DS:4516
+173	173	hospital_days_left[1]	00	mem DS:03BE
+173	173	date	020120000100d007	mem DS:03A2
+173	173	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+173	173	oil_offer_barrels[1]	000000000000	mem DS:03DA
+173	173	oil_deal_cost	8ed1ccac8112	mem DS:4492
+173	173	stolen_oil_flag[1]	00	mem DS:04EA
+173	173	stolen_oil_timer[1]	0600	mem DS:03D0
+173	173	court_timer[1]	0000	mem DS:03C6
+173	173	court_case_pending[1]	01	mem DS:04E4
+195	195	str_05d0_0e5b	Инюрколлегия	screens/195.txt:15
+195	195	str_05d0_0e68	С прискорбием сообщаем, что у Вас умерла тетя	screens/195.txt:17
+195	195	player_money[1]	91addbd5f84c	mem DS:44F8
+195	195	oil_price_bc[1]	85cdd648e403	mem DS:44DA
+195	195	player_oil[1]	888b413fda33	mem DS:4534
+195	195	player_land[1]	870000000044	mem DS:4516
+195	195	hospital_days_left[1]	00	mem DS:03BE
+195	195	date	060105000200d007	mem DS:03A2
+195	195	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+195	195	oil_offer_barrels[1]	000000000000	mem DS:03DA
+195	195	oil_deal_cost	8ed1ccac8112	mem DS:4492
+195	195	stolen_oil_flag[1]	00	mem DS:04EA
+195	195	stolen_oil_timer[1]	0200	mem DS:03D0
+195	195	court_timer[1]	0000	mem DS:03C6
+195	195	court_case_pending[1]	01	mem DS:04E4
+196	196	str_05d0_0e8f	Завещание	screens/196.txt:15
+196	196	str_05d0_0eb1	Вы, как наследник, должны кредиторам     367 Гроблей	screens/196.txt:17
+196	196	player_money[1]	910e2443414c	mem DS:44F8
+196	196	oil_price_bc[1]	85cdd648e403	mem DS:44DA
+196	196	player_oil[1]	888b413fda33	mem DS:4534
+196	196	player_land[1]	870000000044	mem DS:4516
+196	196	hospital_days_left[1]	00	mem DS:03BE
+196	196	date	060105000200d007	mem DS:03A2
+196	196	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+196	196	oil_offer_barrels[1]	000000000000	mem DS:03DA
+196	196	oil_deal_cost	8ed1ccac8112	mem DS:4492
+196	196	stolen_oil_flag[1]	00	mem DS:04EA
+196	196	stolen_oil_timer[1]	0200	mem DS:03D0
+196	196	court_timer[1]	0000	mem DS:03C6
+196	196	court_case_pending[1]	01	mem DS:04E4
+200	200	str_05d0_1382	Суд	screens/200.txt:15
+200	200	str_05d0_1386	Мы приняли дело на рассмотрение	screens/200.txt:17
+200	200	player_money[1]	910e2443414c	mem DS:44F8
+200	200	oil_price_bc[1]	850b47d7d903	mem DS:44DA
+200	200	player_oil[1]	888b413fda33	mem DS:4534
+200	200	player_land[1]	870000000044	mem DS:4516
+200	200	hospital_days_left[1]	00	mem DS:03BE
+200	200	date	070106000200d007	mem DS:03A2
+200	200	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+200	200	oil_offer_barrels[1]	000000000000	mem DS:03DA
+200	200	oil_deal_cost	8ed1ccac8112	mem DS:4492
+200	200	stolen_oil_flag[1]	00	mem DS:04EA
+200	200	stolen_oil_timer[1]	0100	mem DS:03D0
+200	200	court_timer[1]	0000	mem DS:03C6
+200	200	court_case_pending[1]	01	mem DS:04E4
+352	352	ds_1bc9	Постановление Кабинета Министров	screens/352.txt:15
+352	352	str_05d0_0ed8	Установить подоходный налог в размере  2%	screens/352.txt:17
+352	352	player_money[1]	910e2443414c	mem DS:44F8
+352	352	oil_price_bc[1]	85e377791e06	mem DS:44DA
+352	352	player_oil[1]	88bb60d9852b	mem DS:4534
+352	352	player_land[1]	870000000044	mem DS:4516
+352	352	hospital_days_left[1]	00	mem DS:03BE
+352	352	date	070105000300d007	mem DS:03A2
+352	352	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+352	352	oil_offer_barrels[1]	000000000000	mem DS:03DA
+352	352	oil_deal_cost	8ed1ccac8112	mem DS:4492
+352	352	stolen_oil_flag[1]	00	mem DS:04EA
+352	352	stolen_oil_timer[1]	0000	mem DS:03D0
+352	352	court_timer[1]	0100	mem DS:03C6
+352	352	court_case_pending[1]	01	mem DS:04E4
+357	357	str_05d0_1382	Суд	screens/357.txt:15
+357	357	str_05d0_13ca	Поздравляем, дело выграно, Вам вернут деньги!	screens/357.txt:17
+357	357	date	6-Mar-2000	screens/357.txt:5
+357	357	weekday	Понедельник	screens/357.txt:6
+357	357	account	104579	screens/357.txt:5
+357	357	BC	17	screens/357.txt:14
+357	357	player_money[1]	910e2443414c	mem DS:44F8
+357	357	oil_price_bc[1]	85e377791e06	mem DS:44DA
+357	357	player_oil[1]	88bb60d9852b	mem DS:4534
+357	357	player_land[1]	870000000044	mem DS:4516
+357	357	hospital_days_left[1]	00	mem DS:03BE
+357	357	date	010106000300d007	mem DS:03A2
+357	357	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+357	357	oil_offer_barrels[1]	000000000000	mem DS:03DA
+357	357	oil_deal_cost	8ed1ccac8112	mem DS:4492
+357	357	stolen_oil_flag[1]	00	mem DS:04EA
+357	357	stolen_oil_timer[1]	0000	mem DS:03D0
+357	357	court_timer[1]	0000	mem DS:03C6
+357	357	court_case_pending[1]	00	mem DS:04E4
+358	358	str_05d0_13f8	Судебные издержки составили     10 Гроблей	screens/358.txt:17
+358	358	player_money[1]	91a8bd78915e	mem DS:44F8
+358	358	oil_price_bc[1]	85e377791e06	mem DS:44DA
+358	358	player_oil[1]	88bb60d9852b	mem DS:4534
+358	358	player_land[1]	870000000044	mem DS:4516
+358	358	hospital_days_left[1]	00	mem DS:03BE
+358	358	date	010106000300d007	mem DS:03A2
+358	358	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+358	358	oil_offer_barrels[1]	000000000000	mem DS:03DA
+358	358	oil_deal_cost	000000000000	mem DS:4492
+358	358	stolen_oil_flag[1]	00	mem DS:04EA
+358	358	stolen_oil_timer[1]	0000	mem DS:03D0
+358	358	court_timer[1]	0000	mem DS:03C6
+358	358	court_case_pending[1]	00	mem DS:04E4
+363	363	date	7-Mar-2000	screens/363.txt:5
+363	363	weekday	Вторник	screens/363.txt:6
+363	363	account	113945	screens/363.txt:5
+363	363	BC	17	screens/363.txt:14
+363	363	player_money[1]	91a8bd788c5e	mem DS:44F8
+363	363	oil_price_bc[1]	853d00160c07	mem DS:44DA
+363	363	player_oil[1]	88bb60d9852b	mem DS:4534
+363	363	player_land[1]	870000000044	mem DS:4516
+363	363	hospital_days_left[1]	00	mem DS:03BE
+363	363	date	020107000300d007	mem DS:03A2
+363	363	oil_offer_price	84abaaaaaa2a	mem DS:03AA
+363	363	oil_offer_barrels[1]	000000000000	mem DS:03DA
+363	363	oil_deal_cost	000000000000	mem DS:4492
+363	363	stolen_oil_flag[1]	00	mem DS:04EA
+363	363	stolen_oil_timer[1]	0000	mem DS:03D0
+363	363	court_timer[1]	0000	mem DS:03C6
+363	363	court_case_pending[1]	00	mem DS:04E4

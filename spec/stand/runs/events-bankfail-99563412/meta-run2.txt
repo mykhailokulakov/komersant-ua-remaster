@@ -1,0 +1,15 @@
+dosbox-x: DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.
+COMERSNT.EXE sha256: f1fdc7285db37f852f38ec0a3e7658596405b189eff8628dfb31dde0d38d1b3a
+VCLOCK.COM sha256: da04d7bd16653d590608f1bdab065435a58245fa4bca8db9583deb852064418e
+clock: VCLOCK, starts 12:00:00.00, date 1991-09-27, +37 hundredths per INT 16h AH=00h key read
+seed: 99563412 (4 bytes written in this order to DS:1D08 at every Randomize return)
+keys: fed by VCLOCK (no typing)
+peer check 0.07 s
+BPINT 21 2C sent 0.16 s after the peer check
+intro Randomize stop seen 1.24 s after the peer check
+code segment 1cfe
+DS 1ec5
+randomize hit 1 at 2.2 s: seed read before 000c0000, set 99563412, stop 0.3 s
+randomize hit 2 at 6.4 s: seed read before 000c4a00, set 99563412, stop 0.2 s
+feed: 125 keys from VCLOCK.COM, a stop at every key read (BPINT 16 00), dump k after k keys; longest stop 0.6 s
+host: Mac16,8, macOS 27.0.1; start 2026-12-01 03:24:45 load { 8.57 11.81 17.44 }; end 03:27:04 load { 8.71 10.50 16.04 } (load averages 1/5/15 min)

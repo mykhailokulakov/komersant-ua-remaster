@@ -1,0 +1,61 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+# DS:OFFS	proposed_name	type	evidence (addresses SSSS:OOOO (R13), 0000:xxxx; per-player arrays: OFFS is the base the code adds stride*p to, p = DS:4695, see Open question 1)
+DS:00E4	pause_fill_chars	array[0..?] of Byte (typed constant)	0000:5840 reads byte [di+0e4], di = Random(2); image bytes B0 B1 DB 00 (shade characters), the pause screen draws 0xB0 or 0xB1
+DS:03A0	quit_flag	Byte	0000:5C1C set to 1 on ESC; 0000:5C75 set from the 1/Y answer; 0000:5CC7 loop ends when nonzero
+DS:03A2	weekday	Byte (1..7?)	0000:4689 compare with 7, then "Сегодня воскресенье" (Sunday); 11c9 steps it 1-7 per DR-1 F11 a
+DS:03A3	year_minus_1999?	Byte	0000:0B01-0B07 only store: ax := DS:03A8; ax -= 0x7CF; DS:03A3 := al; 0000:5756 loop bound in proc_5748 (0..03a3-1); 0000:5BA3 F8 passes 03a3-1 to 0DB6:40CB; 0DB6:1783 builds "Comers<n>.rec" from its argument
+DS:03A4	day_counter?	Word	0000:5C91 set to 1 on a confirmed quit; DR-1 F11 a: the tick increments it
+DS:03A6	month	Word (1..12?)	0000:52E2 tested against set {1,2,3,10,11,12} (heating months, str_50eb set); 0000:4A90, 0000:4EA4 index of the 6-byte price history arrays; 0000:5374 index 10*month in the loan arrays; 0000:5C8B set to 1 on a confirmed quit
+DS:03A8	year?	Word	0000:0AD1 compared with 0x7D0; 0000:0AF8 incremented; 0000:0B01 read to make DS:03A3; 0000:5CAB incremented after proc_148b wrapped cur_player (cur_player < old value)
+DS:03BD	player_sick_days	array[?] of Byte, listing base DS:03BD, stride 1	0000:54C9 >0 shows "Доктор говорит, что Вам нужно полежать еще N денек/денька/деньков"; 0000:4650 >0 blocks land/oil sale (proc_1d0d)
+DS:03F2	land_bought	array[?] of Real, base DS:03F2, stride 6	0000:56B1-56B5 first column of the "Земли" row, header "Куплено"
+DS:0410	oil_bought	array[?] of Real, base DS:0410, stride 6	0000:55FF-5607 first column of the "Нефти" row
+DS:042E	land_sold	array[?] of Real, base DS:042E, stride 6	0000:4C24-4C5E adds the acres sold; 0000:56E3-56EB second column of "Земли"
+DS:044C	oil_sold	array[?] of Real, base DS:044C, stride 6	0000:5038-506E adds the barrels sold; 0000:5631-5639 second column of "Нефти"
+DS:046A	land_result	array[?] of Real, base DS:046A, stride 6	0000:4C90-4CB9 adds acres*land_price; 0000:5715-571D third column of "Земли" (money format)
+DS:0488	oil_result	array[?] of Real, base DS:0488, stride 6	0000:50A4-50D5 adds barrels*oil_price; 0000:5663-566B third column of "Нефти" (money format)
+DS:04DD	player_quit	array[?] of Byte, base DS:04DD, stride 1	0000:5C86 set to 1 for cur_player on a confirmed quit
+DS:04E3	player_in_court	array[?] of Byte, base DS:04E3, stride 1	0000:5446 nonzero shows "Ваше дело находится на рассмотрении в суде"
+DS:1705	car_names	array[1..11] of string[12], base DS:16F8, stride 13 (typed constant)	0000:44E2 di = 13*car_type + 16f8; image bytes at DS:16F8+13*k give ЛуАЗ-969 ... Роллс-Ройс for k = 1..11
+DS:1D0E	byte_1d0e?	Byte	0000:5ADA set to 0 at start; used outside the range (0000:095A-0965); meaning not established here
+DS:1D0F	last_key	Byte (Char)	0000:4614 etc. (30 uses): result of GetKey (0DB6:01E4) and of Msg (0DB6:0909)
+DS:1D10	clock_hour	Word	0000:584D GetTime first var argument; DR-1 F11 (DS:1D10 hour)
+DS:1D12	clock_minute	Word	0000:584E second var argument of GetTime
+DS:1D14	last_second_seen	Word	0000:580F zeroed; 0000:5865 compared with clock_second; 0000:586E updated (pause screen second counter)
+DS:1D16	clock_second	Word	0000:5853 third var argument of GetTime; 0000:5862 read
+DS:1D18	clock_sec100	Word	0000:5858 fourth var argument of GetTime; not read in range
+DS:1D1A	start_screen_save	array[0..3999] of Byte	0000:5AF2 destination of the first 4000-byte copy from video memory (B800:0 or B000:0); 0000:5B0C the same for the monochrome branch
+DS:2CBA	main_screen_save	array[0..3999] of Byte	0000:5B5E source/destination of the per-iteration screen save (B800:0 <-> DS:2CBA) at 0000:5B54 and 0000:5CAF
+DS:3FF3	car_trip_flag?	array[?] of Byte (indexed by car type, base DS:3FF3, stride 1)	0000:4718 cmp byte [di+3ff3], 0 with di = car_type[p]; nonzero forces proc_1b21 before a land/oil sale
+DS:437E	loan_owed_to_you_day	array[month][player] of Word, base DS:437E, address = 437e+10*month+2*p	0000:5380 >0 prints "Вам должны вернуть деньги N-числа."
+DS:43F6	loan_you_owe_day	array[month][player] of Word, base DS:43F6, address = 43f6+10*month+2*p	0000:53EA >0 prints "Вы должны вернуть деньги N-числа."
+DS:448C	amount_entered	Real	0000:48F6 result of 0DB6:02D8 (acres, then barrels); read 16 times in the sale arithmetic
+DS:44B6	oil_needed_this_month	Real	0000:5340-5344 printed with WriteReal(width 3, decimals 0) after "понадобится "; written outside the range
+DS:44C2	car_price	Real	0000:44A1 compared with 0.0, shown after "A. Автомобиль"; 0000:4861 added to cash on a car sale; 0000:4893 zeroed
+DS:44C8	house_price	Real	0000:440C compared with 0.0, shown after "D. Дом"; 0000:47EB added to cash; 0000:481D zeroed
+DS:44CE	land_price	Real	0000:4A61 divided by the panic factor; 0000:4B70 times acres sold; 459c[month] copy
+DS:44D4	oil_price_bc	array[0..5] of Real48; [0] = oil price, [1..5] = player BC	[0]: 0000:4E75 divided by the panic factor; 0000:4F84 times barrels sold; 4554[month] copy; [p]: 0000:4734 and 0000:478A read [44d4+6*cur_player] (dress-code test, BC of the player; H2-3)
+DS:44F2	cash	array[?] of Real, base DS:44F2, stride 6	0000:47DF, 0000:4855, 0000:4FA7 add the sale proceeds; 0000:4B93 adds amount*land_price
+DS:4510	land_acres	array[?] of Real, base DS:4510, stride 6	0000:4910 compared with the acres asked; 0000:4BD7-4C11 reduced by the sale; 0000:4533-456E shown after "Z. Земли"
+DS:452E	oil_barrels	array[?] of Real, base DS:452E, stride 6	0000:4D24 compared with the barrels asked; 0000:4FEB-5025 reduced; shown after "N. Нефть"
+DS:4552	play_start_time_base	LongInt (low word 4552, high word 4554)	0000:0A83-0ABD sets it to hour*3600 + minute*60 + second at every player's year end, inside the month = 13 branch of month end (hunt 4 F4; not once at game start); 0DB6:1A3D subtracts it from the current time; 0000:59B4-59BF adds the pause seconds with add/adc, which moves the base so a pause does not count as play time
+DS:455A	oil_price_history	array[1..12?] of Real, base DS:4554, address = 4554+6*month	0000:4EB0-4EB8 and 0000:4F6A-4F76 store oil_price after a panic; overlaps the high word of play_start_time_base if month 0 is allowed (see Open question 1)
+DS:45A2	land_price_history	array[1..12?] of Real, base DS:459C, address = 459c+6*month	0000:4A9C-4AA4 and 0000:4B56-4B5E store land_price after a panic
+DS:4672	birthday_day	array[?] of Word, base DS:4672, stride 2 (also read as a scalar)	0000:5484 printed before the '-' in "Ваш день рождения d-m"; 0000:5BD4 the same address toggled 1/2 as the game-speed divisor (DR-1 F11 a divides the second by DS:4672): Open question 1
+DS:4672	game_speed_divisor	Word (scalar)	0000:5BD4 compared with 2, set to 1 or 2 by key 0xC7 (Home); DR-1 F11 a: the tick divides the second by it; same address as birthday_day[0] (Open question 1)
+DS:467C	birthday_month	array[?] of Word, base DS:467C, stride 2	0000:54A8 printed after the '-'
+DS:468E	loop_player_index	Byte	0000:5766 loop variable of proc_5748; 0000:5C9A receives cur_player before proc_148b and is compared after
+DS:4694	player_count	Byte	0DB6:14A1 loop bound 1..DS:4694 over player_quit[]; 0DB6:1513 wrap test of cur_player; 0AB6:1E3D-1E45 stores the digit key typed (DS:1D0F minus 0x30); not read in the DC4 range
+DS:4695	cur_player	Byte	0000:43FB and 61 more uses: index of every per-player array in the range; 0000:5C36 names the player in the quit question
+DS:469B	exchange_closed_flag?	Byte	0000:4658 nonzero shows "Биржа / Приходите в другой раз!" and blocks land/oil sale; written outside the range
+DS:469E	flag_469e	Byte (Boolean)	0000:5B1A set to 0 at start; 0000:5BBE toggled by key 0xD3 (Del); no reader in this range (Open question 11)
+DS:46A2	scratch_string	string[80] (maxlen 0x50 given to StrStore/StrReal)	0000:552D and 0000:5552 (days suffix), 0000:4A5C (panic factor text) store into it
+DS:47EA	msg_text	string	0000:4674 appended after "Приходите в другой раз! " in the message box; contents not established
+DS:4831	player_name	array[?] of string[10], base DS:4831, stride 11	0000:5C40 (mul 0xb) copies the name of cur_player for the quit question
+DS:4878	car_type	array[?] of Byte, base DS:4878, stride 1	0000:4497 nonzero shows the car row; 0000:44D5 index into the car name table; 0000:48AC cleared on a car sale
+DS:487E	house_rooms	array[?] of Byte, base DS:487E, stride 1	0000:4402 nonzero shows "D. Дом"; 0000:443D printed as "N-комнатный"; 0000:4836 cleared on a house sale
+DS:48E5	ui_attr_48e5?	Byte	0000:5AC6 and 0000:5B36 set to 2; meaning not established
+DS:48E6	ui_attr_48e6?	Byte	0000:5ACB and 0000:5B3B set to 1
+DS:48E7	ui_attr_48e7?	Byte	0000:5AD0 set to 15 (0xF)
+DS:48E8	ui_attr_48e8?	Byte	0000:5AD5 set to 1
+DS:49FE	Output	Text (file record)	0000:43C3 etc. (25 uses): the file variable pushed before every System.Write*; Crt.Init assigns it (re/symbols.tsv)

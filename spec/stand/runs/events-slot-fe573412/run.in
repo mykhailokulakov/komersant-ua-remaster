@@ -1,0 +1,14 @@
+# KOM-185 ST8: casino, slot machine, bet 10, a win; LongInt 123457fe; casino 22-Jan at dump 125, win at dump 129; the script ends at the next day's first panel (136 keys)
+seed fe573412
+clock vclock
+feed
+memdump DS:44F8 6 cash
+memdump DS:44DA 6 bc
+memdump DS:4534 6 oil
+memdump DS:4516 6 land
+memdump DS:03BE 1 hosp
+memdump DS:03A2 8 date
+memdump DS:448C 6 amount
+memdump DS:4552 4 ptime
+final final.txt
+keys enter 2 enter enter 1 enter a enter space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space f1 1 0 enter space 0 enter 1 space space space

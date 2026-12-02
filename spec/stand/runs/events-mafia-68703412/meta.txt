@@ -1,0 +1,23 @@
+dosbox-x: DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.
+COMERSNT.EXE sha256: f1fdc7285db37f852f38ec0a3e7658596405b189eff8628dfb31dde0d38d1b3a
+VCLOCK.COM sha256: 2d29fc56a812b2f5cd528390f02872a7cc2f05527deb4c516913a851ddd915c1
+clock: VCLOCK, starts 12:00:00.00, date 1991-09-27, +37 hundredths per INT 16h AH=00h key read
+seed: 68703412 (4 bytes written in this order to DS:1D08 at every Randomize return)
+keys: fed by VCLOCK (no typing)
+peer check 0.07 s
+BPINT 21 2C sent 0.11 s after the peer check
+intro Randomize stop seen 1.44 s after the peer check
+code segment 1d25
+DS 1eec
+randomize hit 1 at 2.4 s: seed read before 000c0000, set 68703412, stop 0.3 s
+randomize hit 2 at 6.6 s: seed read before 000c4a00, set 68703412, stop 0.2 s
+feed: 438 keys from VCLOCK.COM, a stop at every key read (BPINT 16 00), dump k after k keys; longest stop 0.9 s
+host: Mac16,8, macOS 27.0.1; start 2026-12-01 04:14:24 load { 7.04 7.27 8.89 }; end 04:24:15 load { 6.57 6.55 7.80 } (load averages 1/5/15 min)
+run time: run 1 9 min 51 s (04:14:24 to 04:24:15), run 2 9 min 51 s, 438 keys, the bride's restaurant music included
+answers (coordinator Q3): the ransom is refused, `space` at key 90 (dump 89 shows «Последнее предупреждение», 1810 asked at dump 88); the detective Сталоне (paid, 43130 a month, dump 353) is refused, `space` at key 354; the racetrack of 4-Feb (dump 195) is left with `0` at key 196
+target: freedom, str_05d0_0d24 «Разоблачена крупная мафиозная группировка!», predicted 18-Mar-2000 at dump 433; fired on 18-Mar-2000 at dump 433, «Теперь Вы свободны от выплат!» at 434. On the way: ransom 15-Jan (dumps 87-89), mafia demand 27-Jan (152, 5% at 153), detective offer 4-Mar (352-353), bride and restaurant visit 4-Mar (354-357). No mafia share box shows: the share is charged only on a month's profit (taxes.md 6) and this play has none
+final check: run 2's `final` file was the wrong screen (the runner took the last file in text order, 99.txt), so run 2 reported a mismatch; final.txt is now screen 438 of run 1, and run 2's screen 438 is byte-identical to it (`cmp`), as `diff -r` of all screens also shows
+corrective runs: none
+records: the full records of both runs are in ~/work/agent-tmp/kom185-runs/events-mafia-68703412/run1/record and run2/record; this directory keeps only the dumps and screens expect.tsv cites and the last (438) (ST6's rule, KOM-179 Q2)
+host load: the 1-minute load was 5 to 20 during the window (the host lines of meta.txt and meta-run2.txt of the five runs); no other agent of this project ran (coordinator's stand window), `pgrep -lf dosbox-x` found nothing before each run; the dumps and screens of both runs are identical (`diff -r`)
+expect.tsv: written by a scratch script (KOM-185, R11 item 4; a copy of KOM-184's) from run 1's screens and dumps: the panel (date, weekday, account, BC) at the first main screen, the target and the last dump; every box line from the first main screen on under the catalogue id it starts with, cited at the first dump it shows; a typed prompt's row is what follows its colon; the memdumps at every cited dump; lines that are not a whole field are left out and named in PR-185

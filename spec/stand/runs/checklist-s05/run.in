@@ -1,0 +1,8 @@
+# CL2 checklist s05 (spec/checklist.md)
+seed 78563412
+clock vclock
+wait 5
+pace 10
+keys enter 2 enter 6 0 7 8 9 0 1 enter a enter f1 f1 f1 f2 enter 1
+dump start 180 every 10 count 2
+final screens/01.txt

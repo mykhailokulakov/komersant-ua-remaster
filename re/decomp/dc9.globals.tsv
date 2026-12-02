@@ -1,0 +1,16 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+DS:03A8	year	word	compared with 0x7CF at 197F; printed at 13B8 ("в <year> году."); year+1 at 1965; initial value 0x07CF (1999) in the image; MAIN reads it at 0000:0AD1 and increments it at 0000:0AF8
+DS:0568	month_names	array[0..12] of string[3]	4-byte entries, read as DS:0564+4*i at 1703; image.bin holds 85 8D 9C 85 (index 0) then 03 'Jan' 03 'Feb' .. 03 'Dec'
+DS:1C66	note_freq_4	Real48	read at 175A; image.bin bytes 89 16 86 12 D0 02 = 261.6255653006956; element 4 of the table at DS:1C4E (6-byte elements; U0DB6.proc_194F reads it at 0DB6:1986)
+DS:1D0F	last_key	byte	written from U0DB6.proc_01E4 / proc_0909 results at 18CA, 19F3, 1A39, 1DF6, 1E08, 1E2A; read at 1E0B, 1E2D, 1E3D
+DS:4552	play_start_time	longint	seconds since midnight at the start of the current player's year (reset every year end, hunt 4 F4): 0000:0A83-0ABD stores hours*0xE10+minutes*0x3C+seconds; 0DB6:1A08 (0DB6:1A3D) computes now minus DS:4552 as elapsed play time (DR-1 F11 c); 0AB6:19F6-1A05 adds 2, which moves the start later and shortens the elapsed time by 2 s
+DS:455A	oil_prices	array[1..12] of Real48	far-pointer arg of price_chart with the title "нефть" at 1944-194F; 72 bytes (0x48) = 0x45A2-0x455A
+DS:45A2	land_prices	array[1..12] of Real48	arg of price_chart with the title "землю" at 1957-1962
+DS:468C	loop_index	byte	shared loop counter written and read by every loop in this range (1407 .. 1FF5)
+DS:4694	player_count	byte	1E45 := last_key - 0x30, set after set test of '1'..'5' (1E31-1E3B)
+DS:4695	current_player	byte	loop variable 1..player_count (1E58-2052); index of the name at 1E92-1F51
+DS:469E	sound_on	boolean	tested before every Sound call; set at 1E18 to (last_key <> 0xD3); MAIN toggles it at 0000:5BCB on key 0xD3
+DS:46A2	year_text	string[80]	StrLong(year+1, width 4) at 1971-197A (max length 0x50); used in "С Новым <year_text> Годом!"
+DS:4831	player_names	array[0..5] of string[10]	11-byte entries (mul by 0xB at 1F4A), entry p at DS:4831+11*p, ReadString max 10 at 1F57
+DS:48FE	input_file	TextRec (Input)	pushed as the file of ReadString/ReadLn at 1F40-1F60; Output is 0x100 above (DS:49FE)
+DS:49FE	output_file	TextRec (Output)	pushed as the file of every WriteString/WriteLong/WriteReal/WriteLn in this range (e.g. 137B, 1D6F)

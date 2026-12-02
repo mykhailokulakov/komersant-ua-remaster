@@ -1,0 +1,22 @@
+dosbox-x: DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.
+COMERSNT.EXE sha256: f1fdc7285db37f852f38ec0a3e7658596405b189eff8628dfb31dde0d38d1b3a
+VCLOCK.COM sha256: da04d7bd16653d590608f1bdab065435a58245fa4bca8db9583deb852064418e
+clock: VCLOCK, starts 12:00:00.00, date 1991-09-27, +37 hundredths per INT 16h AH=00h key read
+seed: 99563412 (4 bytes written in this order to DS:1D08 at every Randomize return)
+keys: fed by VCLOCK (no typing)
+peer check 0.13 s
+BPINT 21 2C sent 0.11 s after the peer check
+intro Randomize stop seen 1.22 s after the peer check
+code segment 1cfe
+DS 1ec5
+randomize hit 1 at 2.2 s: seed read before 000c0000, set 99563412, stop 0.3 s
+randomize hit 2 at 6.3 s: seed read before 000c4a00, set 99563412, stop 0.2 s
+feed: 125 keys from VCLOCK.COM, a stop at every key read (BPINT 16 00), dump k after k keys; longest stop 0.6 s
+host: Mac16,8, macOS 27.0.1; start 2026-12-01 03:14:19 load { 11.06 15.50 23.24 }; end 03:16:38 load { 11.63 14.41 21.64 } (load averages 1/5/15 min)
+run time: run 1 2 min 19 s (03:14:19 to 03:16:38), run 2 2 min 19 s, 125 keys; run 2 reported "final screen matches"
+setup: keys 18 to 29 on the main screen of 3-Jan-2000 lend 10000 for 11 months (`f1 space 0 1 0 0 0 0 enter 1 1 enter`, bank.md 1, 4, 11, 12); the seed came from a scratch copy of the finder that types these keys at 3-Jan's first main-screen read (coordinator Q1, KOM-184; command and output in PR-184)
+target: E13 bank failure, str_05d0_0f12 «Обанкротился банк Ivanov & Co.», predicted 20-Jan-2000 at dump 119; fired on 20-Jan-2000 at dump 119; «Мы сможем вернуть лишь 5439» at 120; also E32 on 6-Jan (dumps 38 to 47), offer refused with `space`
+corrective runs: none
+records: the full records of both runs are in ~/work/agent-tmp/kom184-runs/events-bankfail-99563412/run1/record and ~/work/agent-tmp/kom184-runs/events-bankfail-99563412/run2/record; this directory keeps only the dumps and screens expect.tsv cites and the last (125) (ST6's rule, KOM-179 Q2)
+host load: the 1-minute load was 7 to 21 during the window (meta.txt and meta-run2.txt host lines); no other agent of this project ran (coordinator's stand window), `pgrep -lf dosbox-x` found nothing before the runs, and `ps -Ao pid,pcpu,etime,args -r` showed the top processes to be macOS's fseventsd, a Python sync tool and an agent of another repository, none a stand; the dumps of both runs are identical (`diff -r`)
+expect.tsv: written by a scratch script (KOM-184, R11 item 4) from run 1's screens and dumps: the panel (date, weekday, account, BC) at the first main screen, the target and the last dump; every box line from the first main screen on under the catalogue id it starts with, cited at the first dump it shows; a typed prompt's row is what follows its colon; the memdumps at every cited dump; lines that are not a whole field (support/run.rs has_whole_field) are left out and named in PR-184

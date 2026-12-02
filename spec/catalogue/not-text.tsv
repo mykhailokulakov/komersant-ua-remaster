@@ -1,0 +1,26 @@
+# fragment<TAB>reason. A quoted Russian fragment of re/decomp/dc*.notes.md or dc*.pas that is not one catalogue string. `catalogue complete` squashes spaces and case before comparing.
+Долг без процентов	dc1 note: two catalogue strings in sequence (0DB6:46F6 «5. Долг без » then the amount), not one string
+Гробль/Гробля/Гроблей	dc10.pas comment naming the three plural forms of the money unit; the game builds them in code, no such string
+Гробль	same comment, one form
+Гробля	same comment, one form
+$$$ - 1:1000 / $$ - 1:50 / $ - 1:2 / Три одинаковых - 1:50 / Две одинаковых + $ - 1:10 / - 1:10	dc11 note listing the payout table lines (0DB6:3286 and following), each a catalogue string; the note joins them
+Будем продавать Ваше имущество по ценам в N раз ниже существующих	dc12 note with the number as N; the catalogue holds the two halves
+Долг без N процентов	dc12 note with the number as N; the catalogue holds the halves
+Сегодня : D-Mon-YYYY	dc2 note describing the date format after 0000:10E3 «Сегодня :»
+Мы выплатим N% стоимости машины!	dc6 note with the percentage as N; the catalogue holds the halves
+Установить подоходный налог в размере N%	dc6 note with the percentage as N; the catalogue holds the halves
+у вас сломалась	paraphrase in a note, not the game text; the strings are catalogue rows (dc2 note on «У Вас слома» + «лась»)
+сломана машина	paraphrase in a note, not the game text; the strings are catalogue rows (same)
+цена на землю|нефть упала в f раза до price	paraphrase in a note, not the game text; the strings are catalogue rows (dc4: two strings with placeholders)
+понадобится N баррл. нефти	paraphrase in a note, not the game text; the strings are catalogue rows (dc4)
+вам должны вернуть деньги d-числа	paraphrase in a note, not the game text; the strings are catalogue rows (dc4)
+вы должны вернуть деньги d-числа	paraphrase in a note, not the game text; the strings are catalogue rows (dc4)
+ваш день рождения d-m	paraphrase in a note, not the game text; the strings are catalogue rows (dc4)
+что вам нужно полежать еще N	paraphrase in a note, not the game text; the strings are catalogue rows (dc4)
+теперь ежемесячно ты будешь платить нам N% от дохода	paraphrase in a note, not the game text; the strings are catalogue rows (dc5: number as N)
+N лет в бизнесе	paraphrase in a note, not the game text; the strings are catalogue rows (dc5: number as N)
+умерла	dc6.pas comment naming the feminine result of «умер» + «ла»; not a string
+вы неправильно набрали номер	paraphrase in a note, not the game text; the strings are catalogue rows (dc7)
+Коммерсантъ - является не коммерческой программой	paraphrase in a note, not the game text; the strings are catalogue rows (dc9: the string is split in the catalogue)
+свободной для тиражирования. Будем благодарны Вам за Ваши предложения и замечания	paraphrase in a note, not the game text; the strings are catalogue rows (dc9: split)
+сгорело n баррл. нефти	paraphrase in a note, not the game text; the strings are catalogue rows ("Сгорело", the number, " баррл. нефти"; dc6 line 64, first read by the KOM-73 quote fix)

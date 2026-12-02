@@ -1,0 +1,13 @@
+# KOM-184 ST7: E17 oil shock; the oil comes from E25 (1 at key 126) and the restaurant stranger (1 at key 129), coordinator Q2; LongInt 123456ea; str_05d0_1084 on 24-1-2000 after 131 keys; the script ends at the next day's first panel (136 keys)
+seed ea563412
+clock vclock
+feed
+final final.txt
+memdump DS:44F8 6 cash
+memdump DS:44DA 6 bc
+memdump DS:4534 6 oil
+memdump DS:4516 6 land
+memdump DS:03BE 1 hosp
+memdump DS:03A2 8 date
+memdump DS:44D4 6 oilprice
+keys enter 2 enter 1 enter a enter space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space 1 space space 1 space space space space space space space

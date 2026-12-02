@@ -1,0 +1,6 @@
+# KOM-164 window check: the key feed from the intro to the main screen, 10 neutral keys, the bank and back, 5 more
+seed 78563412
+clock vclock
+feed
+keys enter 2 enter 1 enter a enter space space space space space space space space space space f1 esc space space space space space
+memdump DS:44DA 6 bc

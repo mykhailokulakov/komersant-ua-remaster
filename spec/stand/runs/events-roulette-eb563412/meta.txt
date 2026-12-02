@@ -1,0 +1,23 @@
+dosbox-x: DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.
+COMERSNT.EXE sha256: f1fdc7285db37f852f38ec0a3e7658596405b189eff8628dfb31dde0d38d1b3a
+VCLOCK.COM sha256: e01e89025abcd0f188970ad2e4cad0eff127cb264e0dae02413d659901e9cb50
+clock: VCLOCK, starts 12:00:00.00, date 1991-09-27, +37 hundredths per INT 16h AH=00h key read
+seed: eb563412 (4 bytes written in this order to DS:1D08 at every Randomize return)
+keys: fed by VCLOCK (no typing)
+peer check 0.12 s
+BPINT 21 2C sent 0.11 s after the peer check
+intro Randomize stop seen 1.21 s after the peer check
+code segment 1cf7
+DS 1ebe
+randomize hit 1 at 2.2 s: seed read before 000c0000, set eb563412, stop 0.3 s
+randomize hit 2 at 6.4 s: seed read before 000c4a00, set eb563412, stop 0.2 s
+feed: 71 keys from VCLOCK.COM, a stop at every key read (BPINT 16 00), dump k after k keys; longest stop 0.7 s
+host: Mac16,8, macOS 27.0.1; start 2026-12-01 03:48:20 load { 16.15 15.02 15.86 }; end 03:49:59 load { 16.12 15.38 15.91 } (load averages 1/5/15 min)
+run time: run 1 1 min 39 s (03:48:20 to 03:49:59), run 2 1 min 39 s, 71 keys, three spins included
+answers (coordinator Q4): the casino of Sunday 9-Jan (dump 49): `f2` at key 50; round 1 colour black `f1 1` at 51-52, bet `1 0 enter` at 53-55; round 2 parity odd `f2 1` at 56-57, bet at 58-60; round 3 number 17 `f3 1 7 enter` at 61-64, bet at 65-67; `esc` at 68 and `1` at 69 («Крупье»)
+target: the roulette, predicted with the casino on 9-Jan-2000 at dump 49; the casino showed on 9-Jan-2000 at dump 49 and the three rounds ran as scripted
+rounds (coordinator Q4, from the balance «У Вас на счету»): round 1, black, bet 10: lost (62411 at dump 50, 62401 at 55); round 2, odd, bet 10: lost (62401 to 62391 at 60); round 3, number 17, bet 10: lost (62391 to 62381 at 67). The ball's cell is not read from the screens
+corrective runs: none
+records: the full records of both runs are in ~/work/agent-tmp/kom185-runs/events-roulette-eb563412/run1/record and run2/record; this directory keeps only the dumps and screens expect.tsv cites and the last (71) (ST6's rule, KOM-179 Q2)
+host load: the 1-minute load was 5 to 20 during the window (the host lines of meta.txt and meta-run2.txt of the five runs); no other agent of this project ran (coordinator's stand window), `pgrep -lf dosbox-x` found nothing before each run; the dumps and screens of both runs are identical (`diff -r`)
+expect.tsv: written by a scratch script (KOM-185, R11 item 4; a copy of KOM-184's) from run 1's screens and dumps: the panel (date, weekday, account, BC) at the first main screen, the target and the last dump; every box line from the first main screen on under the catalogue id it starts with, cited at the first dump it shows; a typed prompt's row is what follows its colon; the memdumps at every cited dump; lines that are not a whole field are left out and named in PR-185

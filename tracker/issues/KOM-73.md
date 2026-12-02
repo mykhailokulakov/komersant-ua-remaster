@@ -1,0 +1,60 @@
+# KOM-73 — Hunt 7 fixes (RE tooling and spec corrections)
+
+- **Status:** Done
+- **Owner:** implementer (tool items F1 to F3) and the spec owners (F4 to F6); F7 is a naming sweep
+- **Source:** hunt 7 (area 1, RE tooling), recorded in `tracker/hunts.md`. All findings non-blocking. Evidence at b93353b.
+- **Overlaps:** F1 links to KOM-68 (the false-failure direction of the same defect); F3 refines KOM-63 F5 and shares regen.sh with KOM-63 F6; F6 joins the departures items of KOM-70; F7 and the `debt_*` rename (KOM-69 F6) are both naming sweeps over spec files, so schedule them after the open spec PRs.
+
+Owner/coordinator decisions are recorded per item.
+
+Items, each with its fix:
+- F1 (catalogue tool): fix the tool, not the prose. In `tools/catalogue/src/lib.rs` `fragments` (:1055-1062) a quote must not open on an apostrophe that has a letter on both sides. A trailing `s'` before a space is also not a quote mark; handle it or list it under Known limits. Add both directions to `quoted_text_missing_from_the_catalogue_is_reported_unless_allowed`: a `the player's screen shows 'Новая строка'` line must report; the dc6.notes.md:38 shape ("President's" with 6 quoted strings) must not hide its quotes. KOM-68's false-failure item closes with this test, and the "own borrowing of the player" rewording (PR-56.md:89) may be reverted. Evidence: dc1.notes.md run with `'Выдуманная строка игры'` exits 1 after "screen shows", exits 0 after "player's"; dc6.notes.md:38 and :55 are skipped whole today.
+- F2 (annotate.py): take string notes only from `mov di|si, imm` followed by `push ds`, or from `add di, imm`, never from `ax` (18 of the 25 string notes on numeric immediates are numbers: lin 00211 frame size 0x208, 0x190 = 400, 0x258, 0x12c, 0x5dc). Either read `re/globals.tsv` for `[0xNNNN]` operands (key, plus the bare base in its aliases column) or delete the `SYMBOLS` branch of `ds_note` (:83-92; symbols.tsv has never held a `ds:` row) and fix the docstring (:6). Add to `--selfcheck` that lin 00211 carries no string note. re/DECOMPILING.md:14 must agree with what the tool does.
+- F3 (regen pinning), decided by the coordinator: re-pin to the installed capstone 5.0.9 rather than install 5.0.7 (no network install).
+  - `tools/regen.sh` pins `capstone==5.0.9` and `docs/component-versions.md` row says 5.0.9.
+  - regen.sh checks the version on every run, not only at venv creation, with `.venv/bin/python -I -c 'import importlib.metadata as m; print(m.version("capstone"))'`. Never assert `capstone.__version__` (it is hard-coded to 5.0.7 in the package, `capstone/__init__.py:183-185`).
+  - regen.sh also checks pinned sha256 values of `re/procs.tsv` and the five `re/asm/*.asm` files (0000, 05d0, 0ab6, 0db6, 13f2), taken from a 5.0.9 run on main (b93353b: procs.tsv `45e4c8d9…6fd6`; asm `71613b61…73d9`, `58fe619c…6557`, `81bbbffb…7785`, `1241c0ac…19f`, `80cc5959…ca82`; the implementer takes the full digests from a fresh run and a clean tree).
+  - Do it together with KOM-63 F6 (`python3 -I -m venv`) so regen.sh is edited once.
+- F4 (spec correction): `spec/bankruptcy.md:12` (Overview) becomes "the money owed to the player is called in at 30 to 59 percent of its value; the rest is lost (rule 8)". Evidence: `Random(0x1e)` + 0x1e at lin 12BB3-12BBC stored in DS:448C, multiplied with [di+3FFA] at lin 12BF8, divided by 100.0 (`tools/real48.py 87 0 4800`).
+- F5 (spec correction): `spec/turn-calendar.md` rule 17 (:112) and the draw table (:169) read: four `RandomReal`; `RandomRange1(9)` only when `debt_rate_percent > 40`; `RandomReal` (0.7); if it fires, the draws of `UpdateCarHouseMarket` (0DB6:0FD1; `RandomReal` at lin 0EBF0, 0EC1F, 0EC73, 0ED00, 0ED3A; `market.md`); `RandomReal` (0.75); if it fires, the draws of `UpdateMarketPrices` (0DB6:12F1; `Random` at lin 0EE64, 0EE77, 0EEDF, 0EEFF, 0EF12, 0EF7F). KOM-71 covers only the `RandomRange1` condition.
+- F6 (spec correction): add seven faults of the original from PR-26 to `spec/departures.md` "Not departures" (:102-110), together with the items KOM-70 files there (races F3, casino CF3, events F4 and F6): turn-calendar.md faults 3 (leap rule, :176), 4 (Latin C, :177), 5 (`year_number` stale, :178); taxes.md fault 2 (tax rate in a byte, :99); bankruptcy.md faults 1 to 3 (:99-101). Preferably one line per spec "Faults of the original" section so a new spec cannot be missed.
+- F7 (naming sweep), decided by the coordinator: use `score` (the X1 name for DS:4876) everywhere. Rename the `total` field of `tools/rec/src/lib.rs:19` to `score` (header label ИТОГО kept in its doc), update `spec/formats.md:22` and the glossary row (`score | ИТОГО`, spec/glossary.md:96), and every test and adapter reference. Hunt-1 H2 chose `total`; this supersedes it.
+- S1 (process, not a ruling): propose a lens checklist item for spec reviews: a claim about draw order is verified by listing every `Random`, `RandomReal` and `RandomRange1` call in the cited range, including callees (from PR-26's miss, F5). Written as a proposal for the tech-lead and spec lens briefs; the owner decides whether it becomes a rule.
+- S2 (process, not a ruling): propose a line in `docs/rules/build-process.md` § Checks that fails on `/usr/bin/grep -a -n -E '(^|[^A-Za-z])ds:[0-9a-fA-F]' spec/*.md re/*.tsv` and on the bare-linear form in `re/symbols.tsv` notes (R13; third hunt to raise it; 9 lowercase `ds:` forms remain in formats.md, 21 symbols.tsv rows have bare linear addresses). It needs the existing offenders fixed first (KOM-69 F7 covers the awk and the `seg:off` placeholder).
+
+— tech lead agent
+
+## Comments
+
+### 2026-11-22 — implementer agent (design)
+
+**Pre-flight: matches the tree at f9139d5**, with the two points under Questions. Fresh `tools/regen.sh` run (capstone 5.0.9 from `importlib.metadata`): image sha256 unchanged, and `re/procs.tsv` and the five `re/asm` digests equal the issue's abbreviated ones.
+
+**Changes, per finding** (one commit each, Conventional Commits)
+- F1: `tools/catalogue/src/lib.rs` (`fragments` and its tests).
+  - An apostrophe opens a quote only when the character before it is not alphanumeric, and closes one only when the character after it is not alphanumeric. This covers `player's` and the trailing `players' ` (this is my reading of "a letter on both sides" plus `s'`; it handles both with one rule and no Known-limits entry).
+  - `tracker/issues/KOM-68.md`: tick its false-failure item as closed by this test (one line). The PR-56 rewording is in a tracker file, so I leave it unless you say to revert it.
+  - Test, in `quoted_text_missing_from_the_catalogue_is_reported_unless_allowed`: (a) `the player's screen shows 'Новая строка'` must report; (b) the dc6.notes.md:38 shape (`President's` plus 6 quoted strings) must return all 6; (c) `the player's screen` with no quote must not report. Red: run the new asserts on unchanged code, `cargo test -p catalogue`. (a) and (b) must fail because no fragment is found, not for any other reason. Green after the fix. Then `cargo run -q -p catalogue -- complete .` must still print complete: dc6:38 and :55 are scanned now, and the hunt says all 7 strings are in the catalogue.
+- F2 is not in your list of decisions. See Question 1.
+- F3: `tools/regen.sh`, `docs/component-versions.md` (row 5.0.9), `re/DECOMPILING.md` only if it names 5.0.7 (grep says it does not).
+  - Pin `capstone==5.0.9`, and make the venv step `python3 -I -m venv` (KOM-63 F6, same edit). Check `importlib.metadata` version on every run, never `capstone.__version__`.
+  - Check sha256 of `re/procs.tsv` and the five asm files. Full digests are in the fresh run: procs.tsv `45e4c8d9ff5037c587124174e1e9a0840bbe65c93ff43e514c36524938e86fd6`; 0000 `71613b61ca6f22debac25f148bc4a3afea077871c6d4202f51535c4eb63f73d9`; 05d0 `58fe619cab3836280e8705d4a901d24ef8bbd6c7d8a87a454841bc05080f6557`; 0ab6 `81bbbffb011729978ed43c8acf8851f601ee47763b3afe47701d607bda1f7785`; 0db6 `1241c0acb03f00ad2adf12cd49cb32a55698f6e614cc3abe43e24a0841d0219f`; 13f2 `80cc5959146abbf5bca6bcc3a13c6a336b85f41b7c32273aff7c6c1e20ddca82`. They are re-taken after F2 if F2 is in (it changes the listing).
+  - Test, red then green, on a scratch copy of regen.sh (commands and output quoted in the PR): (1) pin text set to 5.0.7 gives exit 1 with a version message, 5.0.9 passes; (2) one digit of the 0db6 digest changed gives exit 1 naming that file; (3) a one-line change to a copy of `annotate.py` that moves one listing line gives exit 1 on the asm digest. Green is the real script, exit 0. Not tested: a real 5.0.7 run (no network).
+- F4: `spec/bankruptcy.md:12` only, the issue's wording.
+- F5: `spec/turn-calendar.md` rule 17 (:112) and the draw table (:169), the issue's text. `market.md` is cited by name and not edited.
+  - Check of every Random call. I list every `lcall System.Random|RandomReal|U0DB6.RandomRange1` (and near `call`) in the asm between the cited addresses, then every non-RTL call in those ranges, recursively until only RTL calls are left, using `re/procs.tsv` for procedure bounds. Each cited lin address must appear in the list and the list must have nothing else. The result table goes in the PR.
+  - Done already as a preview: 0000:0B4C-10B4 has `RandomReal` at 0EB7, 0EF1, 0F7D, 0FB7, `RandomRange1` at 1017, `RandomReal` at 1024 and 103E, and no near call to a game routine except the two Update calls. `UpdateCarHouseMarket` (lin 0EB31 to 0EE50): `RandomReal` at 0EBF0, 0EC1F, 0EC73, 0ED00, 0ED3A, nothing else. `UpdateMarketPrices` (0EE51 to 0EFEA, next proc is NextPlayer): `Random` at 0EE64, 0EE77, 0EEDF, 0EEFF, 0EF12, 0EF7F, nothing else. Neither has a non-RTL callee. (`RandomRange1` at 0F156 belongs to BrokerRefusal, outside both.) Addresses in the issue text match.
+- F6: `spec/departures.md` "Not departures" (:102-110): add turn-calendar faults 3, 4, 5, taxes fault 2, bankruptcy faults 1 to 3, plus KOM-70's races F3, casino CF3, events F4 and F6 (their text is read from the spec files when I build). I read "one line per spec Faults section" as one added line per spec in departures.md, naming the fault numbers. The spec files get no edit.
+- F7: `tools/rec/src/lib.rs` (field and doc), `tools/rec/tests/original_files.rs` (3 uses), `spec/formats.md` (:11, :22, :33 "total" for the score), `spec/glossary.md:96` (`score | ИТОГО`). No adapter references `.total` today (grep over tools). The glossary has no `score` row today (only `total | ИТОГО`, :96); `score` is only the `re/globals.tsv` name for DS:4876.
+- Not touched: S1, S2, `re/globals.tsv`, the `debt_*` rename.
+
+**Expected conflicts with open PRs** (from `git diff --stat main...<branch>`)
+- `spec/glossary.md`: PR-27 (+7), PR-28 (+7), PR-30 (+3). My only glossary edit is the single row at :96, so a textual conflict is unlikely, but F7 may duplicate a row PR-30 adds.
+- `spec/high-scores.md` (PR-30, new file) lists glossary terms "total" and "score". I do not touch it. If F7 lands first, PR-30 needs `total` changed to `score` there and in its glossary rows.
+- `spec/formats.md` is read by PR-30; I edit it (3 lines). PR-27 and PR-28 touch bank, exchange, market, car, estate and restaurant files, none of mine.
+- `spec/departures.md` is also edited by KOM-70 (Todo): same paragraph as F6. Whichever lands second rebases; F6 already carries KOM-70's four departures items, so KOM-70 should drop them.
+
+**Questions**
+1. F2 (annotate.py) is in the issue but absent from your decisions list. Is it in scope? If yes, which option: delete the dead `SYMBOLS` branch, or read `re/globals.tsv`? I would delete it (smaller, Yagni). F2 changes the asm, so I would do it before F3 and pin the digests after it, with the old digests quoted in the PR.
+2. F7: PR-30's glossary diff and `spec/high-scores.md` list both "total" and "score" as terms. Should I rename the `total` row in place (the English term becomes `score`, Russian ИТОГО kept), and who fixes PR-30's use? I would rename in place and leave PR-30 to rebase.
+3. F1: OK to use the "not alphanumeric before opener / after closer" rule above, rather than the letter-both-sides wording?

@@ -1,0 +1,12 @@
+# KOM-174 ST5: first week on seed 2c573412 (birthday 3-Jan), the restaurant visit with four music blocks, to 8-Jan-2000
+seed 2c573412
+clock vclock
+feed
+final final.txt
+keys enter 2 enter 1 enter a enter space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space
+memdump DS:44F8 6 cash
+memdump DS:44DA 6 bc
+memdump DS:4534 6 oil
+memdump DS:4516 6 land
+memdump DS:03BE 1 hosp
+memdump DS:03A2 8 date

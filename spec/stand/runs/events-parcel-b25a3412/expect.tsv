@@ -1,0 +1,75 @@
+# dump	keys	field	value	line
+10	10	date	1-Jan-2000	screens/10.txt:5
+10	10	weekday	Суббота	screens/10.txt:6
+10	10	account	56249	screens/10.txt:5
+10	10	BC	16	screens/10.txt:14
+10	10	player_money[1]	90000000b95b	mem DS:44F8
+10	10	oil_price_bc[1]	852752448700	mem DS:44DA
+10	10	player_oil[1]	880000000047	mem DS:4534
+10	10	player_land[1]	870000000032	mem DS:4516
+10	10	hospital_days_left[1]	00	mem DS:03BE
+10	10	date	060101000100d007	mem DS:03A2
+10	10	play_time_origin	c3a80000	mem DS:4552
+10	10	player_car[1]	06	mem DS:4879
+10	10	house_rooms[1]	04	mem DS:487F
+28	28	str_05d0_14f8	Почтальон	screens/28.txt:15
+28	28	str_05d0_1502	Вам посылочка, за доставку -   314 Гробля	screens/28.txt:17
+28	28	player_money[1]	907ad3887e5a	mem DS:44F8
+28	28	oil_price_bc[1]	85682e54c003	mem DS:44DA
+28	28	player_oil[1]	880000000047	mem DS:4534
+28	28	player_land[1]	870000000032	mem DS:4516
+28	28	hospital_days_left[1]	00	mem DS:03BE
+28	28	date	030105000100d007	mem DS:03A2
+28	28	play_time_origin	c3a80000	mem DS:4552
+28	28	player_car[1]	06	mem DS:4879
+28	28	house_rooms[1]	04	mem DS:487F
+29	29	str_05d0_1555	Берегитесь	screens/29.txt:15
+29	29	str_05d0_1560	В посылке БОМБА с часовым механизмом!!!	screens/29.txt:17
+29	29	date	5-Jan-2000	screens/29.txt:5
+29	29	weekday	Среда	screens/29.txt:6
+29	29	account	56249	screens/29.txt:5
+29	29	BC	16	screens/29.txt:14
+29	29	player_money[1]	907ad3887e5a	mem DS:44F8
+29	29	oil_price_bc[1]	85682e54c003	mem DS:44DA
+29	29	player_oil[1]	880000000047	mem DS:4534
+29	29	player_land[1]	870000000032	mem DS:4516
+29	29	hospital_days_left[1]	00	mem DS:03BE
+29	29	date	030105000100d007	mem DS:03A2
+29	29	play_time_origin	c3a80000	mem DS:4552
+29	29	player_car[1]	06	mem DS:4879
+29	29	house_rooms[1]	04	mem DS:487F
+30	30	str_05d0_1588	Саперы	screens/30.txt:15
+30	30	str_05d0_158f	Взрывом разнесло вдребезги дом и машину!	screens/30.txt:17
+30	30	player_money[1]	907ad3887e5a	mem DS:44F8
+30	30	oil_price_bc[1]	85682e54c003	mem DS:44DA
+30	30	player_oil[1]	880000000047	mem DS:4534
+30	30	player_land[1]	870000000032	mem DS:4516
+30	30	hospital_days_left[1]	00	mem DS:03BE
+30	30	date	030105000100d007	mem DS:03A2
+30	30	play_time_origin	c4a80000	mem DS:4552
+30	30	player_car[1]	00	mem DS:4879
+30	30	house_rooms[1]	00	mem DS:487F
+31	31	str_05d0_0dfa	Страховое агенство	screens/31.txt:15
+31	31	str_05d0_15b8	Ущербы от взрывов не по нашей части!	screens/31.txt:17
+31	31	player_money[1]	907ad3887e5a	mem DS:44F8
+31	31	oil_price_bc[1]	85682e54c003	mem DS:44DA
+31	31	player_oil[1]	880000000047	mem DS:4534
+31	31	player_land[1]	870000000032	mem DS:4516
+31	31	hospital_days_left[1]	00	mem DS:03BE
+31	31	date	030105000100d007	mem DS:03A2
+31	31	play_time_origin	c5a80000	mem DS:4552
+31	31	player_car[1]	00	mem DS:4879
+31	31	house_rooms[1]	00	mem DS:487F
+33	33	date	6-Jan-2000	screens/33.txt:5
+33	33	weekday	Четверг	screens/33.txt:6
+33	33	account	55935	screens/33.txt:5
+33	33	BC	15	screens/33.txt:14
+33	33	player_money[1]	907ad3887e5a	mem DS:44F8
+33	33	oil_price_bc[1]	844e55ed4d6d	mem DS:44DA
+33	33	player_oil[1]	880000000047	mem DS:4534
+33	33	player_land[1]	870000000032	mem DS:4516
+33	33	hospital_days_left[1]	00	mem DS:03BE
+33	33	date	040106000100d007	mem DS:03A2
+33	33	play_time_origin	c8a80000	mem DS:4552
+33	33	player_car[1]	00	mem DS:4879
+33	33	house_rooms[1]	00	mem DS:487F

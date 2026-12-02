@@ -1,0 +1,14 @@
+# KOM-185 ST8: racetrack, lane 1, bet 100, a win; LongInt 12345719; str_0db6_222f on 7-1-2000 after 43 keys; the script ends at the next day's first panel (45 keys)
+seed 19573412
+clock vclock
+feed
+memdump DS:44F8 6 cash
+memdump DS:44DA 6 bc
+memdump DS:4534 6 oil
+memdump DS:4516 6 land
+memdump DS:03BE 1 hosp
+memdump DS:03A2 8 date
+memdump DS:448C 6 amount
+memdump DS:4552 4 ptime
+final final.txt
+keys enter 2 enter 1 enter a enter space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space 1 1 0 0 enter space space

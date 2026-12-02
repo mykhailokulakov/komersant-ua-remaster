@@ -1,0 +1,451 @@
+# dump	keys	field	value	line
+10	10	date	1-Jan-2000	screens/10.txt:5
+10	10	weekday	Суббота	screens/10.txt:6
+10	10	account	43375	screens/10.txt:5
+10	10	BC	15	screens/10.txt:14
+11	11	date	2-Jan-2000	screens/11.txt:5
+11	11	weekday	ВОСКРЕСЕНЬЕ	screens/11.txt:6
+11	11	account	43375	screens/11.txt:5
+11	11	BC	15	screens/11.txt:14
+109	109	str_05d0_0e5b	Инюрколлегия	screens/109.txt:15
+109	109	str_05d0_0e68	С прискорбием сообщаем, что у Вас умер дедушка	screens/109.txt:17
+110	110	str_05d0_0e8f	Завещание	screens/110.txt:15
+110	110	str_05d0_0eb1	Вы, как наследник, должны кредиторам     200 Гроблей	screens/110.txt:17
+173	173	date	1-Feb-2000	screens/173.txt:5
+173	173	weekday	Вторник	screens/173.txt:6
+173	173	account	43175	screens/173.txt:5
+173	173	BC	15	screens/173.txt:14
+330	330	date	1-Mar-2000	screens/330.txt:5
+330	330	weekday	Среда	screens/330.txt:6
+330	330	account	43175	screens/330.txt:5
+330	330	BC	15	screens/330.txt:14
+406	406	str_05d0_0dce	Примите соболезнования	screens/406.txt:15
+406	406	str_05d0_0de5	Ваш дом сгорел дотла	screens/406.txt:17
+487	487	str_05d0_10c3	Больница	screens/487.txt:15
+487	487	str_05d0_10cc	Ночуя на улице вы заболели простатитом	screens/487.txt:17
+498	498	date	1-Apr-2000	screens/498.txt:5
+498	498	weekday	Суббота	screens/498.txt:6
+498	498	account	43175	screens/498.txt:5
+498	498	BC	15	screens/498.txt:14
+563	563	str_0000_10bf	Cчет за лечение	screens/563.txt:15
+563	563	str_0000_10cf	Лечение стоило Вам    474 Гробля	screens/563.txt:17
+660	660	str_0000_01f4	Счет за землю	screens/660.txt:15
+660	660	str_0000_01e9	Вы должны    329 Гроблей	screens/660.txt:17
+661	661	date	1-May-2000	screens/661.txt:5
+661	661	weekday	Понедельник	screens/661.txt:6
+661	661	account	41384	screens/661.txt:5
+661	661	BC	15	screens/661.txt:14
+725	725	str_05d0_0bd1	Секретарь	screens/725.txt:15
+725	725	str_05d0_1607	Вам звонил господин Сидоров. Просил срочно позвонить ему!	screens/725.txt:17
+726	726	str_05d0_163e	Телефон	screens/726.txt:14
+733	733	str_05d0_0bd1	Секретарь	screens/733.txt:15
+733	733	str_05d0_16af	Никого нет дома	screens/733.txt:17
+736	736	str_05d0_10c3	Больница	screens/736.txt:15
+736	736	str_05d0_10cc	Ночуя на улице вы заболели свинкой	screens/736.txt:17
+833	833	date	1-Jun-2000	screens/833.txt:5
+833	833	weekday	Четверг	screens/833.txt:6
+833	833	account	41384	screens/833.txt:5
+833	833	BC	15	screens/833.txt:14
+855	855	str_0000_10bf	Cчет за лечение	screens/855.txt:15
+855	855	str_0000_10cf	Лечение стоило Вам    471 Гробль	screens/855.txt:17
+925	925	str_05d0_18f8	Спокойно!	screens/925.txt:15
+925	925	str_05d0_1902	Ваша жена в надежном месте	screens/925.txt:17
+926	926	str_05d0_191d	Выкуп!	screens/926.txt:15
+926	926	str_05d0_1924	Если хочешь увидеть ее живой, гони   2716 Гроблей	screens/926.txt:17
+927	927	str_05d0_1948	Последнее предупреждение	screens/927.txt:15
+927	927	str_05d0_1961	Если согласен, нажми единицу, если нет - хорошенько подумай!	screens/927.txt:17
+928	928	str_05d0_199e	Молодец!	screens/928.txt:15
+928	928	str_05d0_19a7	Ты себя спас от больших неприятностей!	screens/928.txt:17
+990	990	date	30-Jun-2000	screens/990.txt:5
+990	990	weekday	Пятница	screens/990.txt:6
+990	990	account	38197	screens/990.txt:5
+990	990	BC	15	screens/990.txt:14
+995	995	date	1-Jul-2000	screens/995.txt:5
+995	995	weekday	Суббота	screens/995.txt:6
+995	995	account	38197	screens/995.txt:5
+995	995	BC	15	screens/995.txt:14
+1006	1006	str_05d0_10c3	Больница	screens/1006.txt:15
+1006	1006	str_05d0_10cc	Ночуя на улице вы заболели грипом	screens/1006.txt:17
+1076	1076	str_0000_10bf	Cчет за лечение	screens/1076.txt:15
+1076	1076	str_0000_10cf	Лечение стоило Вам    216 Гроблей	screens/1076.txt:17
+1141	1141	str_05d0_10c3	Больница	screens/1141.txt:15
+1141	1141	str_05d0_10cc	Ночуя на улице вы заболели воспалением легких	screens/1141.txt:17
+1163	1163	date	1-Aug-2000	screens/1163.txt:5
+1163	1163	weekday	Вторник	screens/1163.txt:6
+1163	1163	account	37981	screens/1163.txt:5
+1163	1163	BC	15	screens/1163.txt:14
+1238	1238	str_0000_10bf	Cчет за лечение	screens/1238.txt:15
+1238	1238	str_0000_10cf	Лечение стоило Вам    229 Гроблей	screens/1238.txt:17
+1276	1276	str_05d0_10c3	Больница	screens/1276.txt:15
+1276	1276	str_05d0_10cc	Ночуя на улице вы заболели дизинтерией	screens/1276.txt:17
+1330	1330	str_0000_01f4	Счет за землю	screens/1330.txt:15
+1330	1330	str_0000_01e9	Вы должны    650 Гроблей	screens/1330.txt:17
+1331	1331	date	1-Sep-2000	screens/1331.txt:5
+1331	1331	weekday	Пятница	screens/1331.txt:6
+1331	1331	account	37427	screens/1331.txt:5
+1331	1331	BC	15	screens/1331.txt:14
+1395	1395	str_0000_10bf	Cчет за лечение	screens/1395.txt:15
+1395	1395	str_0000_10cf	Лечение стоило Вам    189 Гроблей	screens/1395.txt:17
+1396	1396	str_05d0_10c3	Больница	screens/1396.txt:15
+1396	1396	str_05d0_10cc	Ночуя на улице вы заболели корью	screens/1396.txt:17
+1492	1492	date	1-Oct-2000	screens/1492.txt:5
+1492	1492	weekday	ВОСКРЕСЕНЬЕ	screens/1492.txt:6
+1492	1492	account	37238	screens/1492.txt:5
+1492	1492	BC	15	screens/1492.txt:14
+1498	1498	str_0000_10bf	Cчет за лечение	screens/1498.txt:15
+1498	1498	str_0000_10cf	Лечение стоило Вам    750 Гроблей	screens/1498.txt:17
+1568	1568	str_05d0_10c3	Больница	screens/1568.txt:15
+1568	1568	str_05d0_10cc	Ночуя на улице вы заболели свинкой	screens/1568.txt:17
+1649	1649	str_0000_10bf	Cчет за лечение	screens/1649.txt:15
+1649	1649	str_0000_10cf	Лечение стоило Вам    689 Гроблей	screens/1649.txt:17
+1660	1660	date	1-Nov-2000	screens/1660.txt:5
+1660	1660	weekday	Среда	screens/1660.txt:6
+1660	1660	account	35798	screens/1660.txt:5
+1660	1660	BC	16	screens/1660.txt:14
+1698	1698	str_05d0_10c3	Больница	screens/1698.txt:15
+1698	1698	str_05d0_10cc	Ночуя на улице вы заболели свинкой	screens/1698.txt:17
+1822	1822	date	1-Dec-2000	screens/1822.txt:5
+1822	1822	weekday	Пятница	screens/1822.txt:6
+1822	1822	account	35798	screens/1822.txt:5
+1822	1822	BC	16	screens/1822.txt:14
+1828	1828	str_0000_10bf	Cчет за лечение	screens/1828.txt:15
+1828	1828	str_0000_10cf	Лечение стоило Вам    393 Гробля	screens/1828.txt:17
+1882	1882	str_05d0_10c3	Больница	screens/1882.txt:15
+1882	1882	str_05d0_10cc	Ночуя на улице вы заболели корью	screens/1882.txt:17
+1984	1984	str_0000_10bf	Cчет за лечение	screens/1984.txt:15
+1984	1984	str_0000_10cf	Лечение стоило Вам    226 Гроблей	screens/1984.txt:17
+1985	1985	date	31-Dec-2000	screens/1985.txt:5
+1985	1985	weekday	ВОСКРЕСЕНЬЕ	screens/1985.txt:6
+1985	1985	account	35180	screens/1985.txt:5
+1985	1985	BC	16	screens/1985.txt:14
+1990	1990	str_0000_01f4	Счет за землю	screens/1990.txt:15
+1990	1990	str_0000_01e9	Вы должны   2785 Гроблей	screens/1990.txt:17
+1991	1991	str_0ab6_12e1	Биржевые ведомости	screens/1991.txt:4
+1991	1991	str_0ab6_12f4	Изменение цен на нефть в 2000 году.	screens/1991.txt:5
+1991	1991	str_0ab6_18d3	нефть	screens/1991.txt:5
+1992	1992	str_0ab6_12e1	Биржевые ведомости	screens/1992.txt:4
+1992	1992	str_0ab6_12f4	Изменение цен на землю в 2000 году.	screens/1992.txt:5
+1992	1992	str_0ab6_18d9	землю	screens/1992.txt:5
+1993	1993	str_0ab6_1902	Анонимка	screens/1993.txt:15
+1993	1993	str_0ab6_190b	С Новым 2001 Годом!	screens/1993.txt:17
+1994	1994	str_0db6_3fb2	Лучшие коммерсанты 2000 года	screens/1994.txt:3
+1994	1994	row name	a	screens/1994.txt:9
+1994	1994	row grobl	34066	screens/1994.txt:9
+1994	1994	row time	00:25:07	screens/1994.txt:9
+1994	1994	row score	211	screens/1994.txt:9
+1995	1995	str_0db6_405f	Правило подсчета очков в конце игры	screens/1995.txt:15
+1995	1995	str_0db6_4083	Учитывается стоимость всего имущества, отношения с кредиторами и время.	screens/1995.txt:17
+1996	1996	date	1-Jan-2001	screens/1996.txt:5
+1996	1996	weekday	Понедельник	screens/1996.txt:6
+1996	1996	account	34066	screens/1996.txt:5
+1996	1996	BC	16	screens/1996.txt:14
+1997	1997	date	2-Jan-2001	screens/1997.txt:5
+1997	1997	weekday	Вторник	screens/1997.txt:6
+1997	1997	account	34066	screens/1997.txt:5
+1997	1997	BC	15	screens/1997.txt:14
+10	10	player_money[1]	900000006f29	mem DS:44F8
+10	10	oil_price_bc[1]	842e60a58b72	mem DS:44DA
+10	10	player_oil[1]	880000000031	mem DS:4534
+10	10	player_land[1]	870000000028	mem DS:4516
+10	10	hospital_days_left[1]	00	mem DS:03BE
+10	10	date	060101000100d007	mem DS:03A2
+11	11	player_money[1]	900000006f29	mem DS:44F8
+11	11	oil_price_bc[1]	84d94c9eaf73	mem DS:44DA
+11	11	player_oil[1]	880000000031	mem DS:4534
+11	11	player_land[1]	870000000028	mem DS:4516
+11	11	hospital_days_left[1]	00	mem DS:03BE
+11	11	date	070102000100d007	mem DS:03A2
+109	109	player_money[1]	900000006f29	mem DS:44F8
+109	109	oil_price_bc[1]	84d94c9eaf73	mem DS:44DA
+109	109	player_oil[1]	880000000031	mem DS:4534
+109	109	player_land[1]	870000000028	mem DS:4516
+109	109	hospital_days_left[1]	00	mem DS:03BE
+109	109	date	040114000100d007	mem DS:03A2
+110	110	player_money[1]	90434837a728	mem DS:44F8
+110	110	oil_price_bc[1]	84d94c9eaf73	mem DS:44DA
+110	110	player_oil[1]	880000000031	mem DS:4534
+110	110	player_land[1]	870000000028	mem DS:4516
+110	110	hospital_days_left[1]	00	mem DS:03BE
+110	110	date	040114000100d007	mem DS:03A2
+173	173	player_money[1]	90434837a728	mem DS:44F8
+173	173	oil_price_bc[1]	8432c6159e73	mem DS:44DA
+173	173	player_oil[1]	88fab9c21e2b	mem DS:4534
+173	173	player_land[1]	870000000028	mem DS:4516
+173	173	hospital_days_left[1]	00	mem DS:03BE
+173	173	date	020101000200d007	mem DS:03A2
+330	330	player_money[1]	90434837a728	mem DS:44F8
+330	330	oil_price_bc[1]	8488db337074	mem DS:44DA
+330	330	player_oil[1]	88ef210d5d21	mem DS:4534
+330	330	player_land[1]	870000000028	mem DS:4516
+330	330	hospital_days_left[1]	00	mem DS:03BE
+330	330	date	030101000300d007	mem DS:03A2
+406	406	player_money[1]	90434837a728	mem DS:44F8
+406	406	oil_price_bc[1]	8410f772b974	mem DS:44DA
+406	406	player_oil[1]	88ef210d5d21	mem DS:4534
+406	406	player_land[1]	870000000028	mem DS:4516
+406	406	hospital_days_left[1]	00	mem DS:03BE
+406	406	date	03010f000300d007	mem DS:03A2
+487	487	player_money[1]	90434837a728	mem DS:44F8
+487	487	oil_price_bc[1]	84fa5a6dfa71	mem DS:44DA
+487	487	player_oil[1]	88ef210d5d21	mem DS:4534
+487	487	player_land[1]	870000000028	mem DS:4516
+487	487	hospital_days_left[1]	00	mem DS:03BE
+487	487	date	04011e000300d007	mem DS:03A2
+498	498	player_money[1]	90434837a728	mem DS:44F8
+498	498	oil_price_bc[1]	84fa5a6dfa71	mem DS:44DA
+498	498	player_oil[1]	88f8a7416316	mem DS:4534
+498	498	player_land[1]	870000000028	mem DS:4516
+498	498	hospital_days_left[1]	0c	mem DS:03BE
+498	498	date	060101000400d007	mem DS:03A2
+563	563	player_money[1]	90b7ad43cd26	mem DS:44F8
+563	563	oil_price_bc[1]	84ae00923373	mem DS:44DA
+563	563	player_oil[1]	88f8a7416316	mem DS:4534
+563	563	player_land[1]	870000000028	mem DS:4516
+563	563	hospital_days_left[1]	01	mem DS:03BE
+563	563	date	04010d000400d007	mem DS:03A2
+660	660	player_money[1]	90b7ad43cd26	mem DS:44F8
+660	660	oil_price_bc[1]	845b687c0973	mem DS:44DA
+660	660	player_oil[1]	88c16a2a0e11	mem DS:4534
+660	660	player_land[1]	870000000028	mem DS:4516
+660	660	hospital_days_left[1]	00	mem DS:03BE
+660	660	date	01011f000400d007	mem DS:03A2
+661	661	player_money[1]	9065f524a821	mem DS:44F8
+661	661	oil_price_bc[1]	845b687c0973	mem DS:44DA
+661	661	player_oil[1]	88c16a2a0e11	mem DS:4534
+661	661	player_land[1]	870000000028	mem DS:4516
+661	661	hospital_days_left[1]	00	mem DS:03BE
+661	661	date	010101000500d007	mem DS:03A2
+725	725	player_money[1]	9065f524a821	mem DS:44F8
+725	725	oil_price_bc[1]	842740bb1d74	mem DS:44DA
+725	725	player_oil[1]	88c16a2a0e11	mem DS:4534
+725	725	player_land[1]	870000000028	mem DS:4516
+725	725	hospital_days_left[1]	00	mem DS:03BE
+725	725	date	06010d000500d007	mem DS:03A2
+733	733	player_money[1]	9065f524a821	mem DS:44F8
+733	733	oil_price_bc[1]	842740bb1d74	mem DS:44DA
+733	733	player_oil[1]	88c16a2a0e11	mem DS:4534
+733	733	player_land[1]	870000000028	mem DS:4516
+733	733	hospital_days_left[1]	00	mem DS:03BE
+733	733	date	06010d000500d007	mem DS:03A2
+736	736	player_money[1]	9065f524a821	mem DS:44F8
+736	736	oil_price_bc[1]	842740bb1d74	mem DS:44DA
+736	736	player_oil[1]	88c16a2a0e11	mem DS:4534
+736	736	player_land[1]	870000000028	mem DS:4516
+736	736	hospital_days_left[1]	00	mem DS:03BE
+736	736	date	07010e000500d007	mem DS:03A2
+833	833	player_money[1]	9065f524a821	mem DS:44F8
+833	833	oil_price_bc[1]	842740bb1d74	mem DS:44DA
+833	833	player_oil[1]	8810b38b200a	mem DS:4534
+833	833	player_land[1]	870000000028	mem DS:4516
+833	833	hospital_days_left[1]	04	mem DS:03BE
+833	833	date	040101000600d007	mem DS:03A2
+855	855	player_money[1]	902cc5ccd01f	mem DS:44F8
+855	855	oil_price_bc[1]	8426717bb375	mem DS:44DA
+855	855	player_oil[1]	8810b38b200a	mem DS:4534
+855	855	player_land[1]	870000000028	mem DS:4516
+855	855	hospital_days_left[1]	01	mem DS:03BE
+855	855	date	010105000600d007	mem DS:03A2
+925	925	player_money[1]	902cc5ccd01f	mem DS:44F8
+925	925	oil_price_bc[1]	842b07de8b75	mem DS:44DA
+925	925	player_oil[1]	8810b38b200a	mem DS:4534
+925	925	player_land[1]	870000000028	mem DS:4516
+925	925	hospital_days_left[1]	00	mem DS:03BE
+925	925	date	070112000600d007	mem DS:03A2
+926	926	player_money[1]	902cc5ccd01f	mem DS:44F8
+926	926	oil_price_bc[1]	842b07de8b75	mem DS:44DA
+926	926	player_oil[1]	8810b38b200a	mem DS:4534
+926	926	player_land[1]	870000000028	mem DS:4516
+926	926	hospital_days_left[1]	00	mem DS:03BE
+926	926	date	070112000600d007	mem DS:03A2
+927	927	player_money[1]	902cc5ccd01f	mem DS:44F8
+927	927	oil_price_bc[1]	842b07de8b75	mem DS:44DA
+927	927	player_oil[1]	8810b38b200a	mem DS:4534
+927	927	player_land[1]	870000000028	mem DS:4516
+927	927	hospital_days_left[1]	00	mem DS:03BE
+927	927	date	070112000600d007	mem DS:03A2
+928	928	player_money[1]	902cc5ccd01f	mem DS:44F8
+928	928	oil_price_bc[1]	842b07de8b75	mem DS:44DA
+928	928	player_oil[1]	8810b38b200a	mem DS:4534
+928	928	player_land[1]	870000000028	mem DS:4516
+928	928	hospital_days_left[1]	00	mem DS:03BE
+928	928	date	070112000600d007	mem DS:03A2
+990	990	player_money[1]	903488993415	mem DS:44F8
+990	990	oil_price_bc[1]	84e5fceca474	mem DS:44DA
+990	990	player_oil[1]	8810b38b200a	mem DS:4534
+990	990	player_land[1]	870000000028	mem DS:4516
+990	990	hospital_days_left[1]	00	mem DS:03BE
+990	990	date	05011e000600d007	mem DS:03A2
+995	995	player_money[1]	903488993415	mem DS:44F8
+995	995	oil_price_bc[1]	84e5fceca474	mem DS:44DA
+995	995	player_oil[1]	88bb17ae6f04	mem DS:4534
+995	995	player_land[1]	870000000028	mem DS:4516
+995	995	hospital_days_left[1]	00	mem DS:03BE
+995	995	date	060101000700d007	mem DS:03A2
+1006	1006	player_money[1]	903488993415	mem DS:44F8
+1006	1006	oil_price_bc[1]	8438d1191b74	mem DS:44DA
+1006	1006	player_oil[1]	88bb17ae6f04	mem DS:4534
+1006	1006	player_land[1]	870000000028	mem DS:4516
+1006	1006	hospital_days_left[1]	00	mem DS:03BE
+1006	1006	date	010103000700d007	mem DS:03A2
+1076	1076	player_money[1]	9090d5845c14	mem DS:44F8
+1076	1076	oil_price_bc[1]	8438d1191b74	mem DS:44DA
+1076	1076	player_oil[1]	88bb17ae6f04	mem DS:4534
+1076	1076	player_land[1]	870000000028	mem DS:4516
+1076	1076	hospital_days_left[1]	01	mem DS:03BE
+1076	1076	date	070110000700d007	mem DS:03A2
+1141	1141	player_money[1]	9090d5845c14	mem DS:44F8
+1141	1141	oil_price_bc[1]	846a744f0874	mem DS:44DA
+1141	1141	player_oil[1]	88bb17ae6f04	mem DS:4534
+1141	1141	player_land[1]	870000000028	mem DS:4516
+1141	1141	hospital_days_left[1]	00	mem DS:03BE
+1141	1141	date	05011c000700d007	mem DS:03A2
+1163	1163	player_money[1]	9090d5845c14	mem DS:44F8
+1163	1163	oil_price_bc[1]	846a744f0874	mem DS:44DA
+1163	1163	player_oil[1]	87a61800317a	mem DS:4534
+1163	1163	player_land[1]	870000000028	mem DS:4516
+1163	1163	hospital_days_left[1]	0e	mem DS:03BE
+1163	1163	date	020101000800d007	mem DS:03A2
+1238	1238	player_money[1]	900320c57713	mem DS:44F8
+1238	1238	oil_price_bc[1]	84fa04569f74	mem DS:44DA
+1238	1238	player_oil[1]	87a61800317a	mem DS:4534
+1238	1238	player_land[1]	870000000028	mem DS:4516
+1238	1238	hospital_days_left[1]	01	mem DS:03BE
+1238	1238	date	02010f000800d007	mem DS:03A2
+1276	1276	player_money[1]	900320c57713	mem DS:44F8
+1276	1276	oil_price_bc[1]	84f1d9aa8b74	mem DS:44DA
+1276	1276	player_oil[1]	87a61800317a	mem DS:4534
+1276	1276	player_land[1]	870000000028	mem DS:4516
+1276	1276	hospital_days_left[1]	00	mem DS:03BE
+1276	1276	date	020116000800d007	mem DS:03A2
+1330	1330	player_money[1]	900320c57713	mem DS:44F8
+1330	1330	oil_price_bc[1]	84f1d9aa8b74	mem DS:44DA
+1330	1330	player_oil[1]	876681561b6c	mem DS:4534
+1330	1330	player_land[1]	870000000028	mem DS:4516
+1330	1330	hospital_days_left[1]	0c	mem DS:03BE
+1330	1330	date	050120000800d007	mem DS:03A2
+1331	1331	player_money[1]	9022a5b03212	mem DS:44F8
+1331	1331	oil_price_bc[1]	84f1d9aa8b74	mem DS:44DA
+1331	1331	player_oil[1]	876681561b6c	mem DS:4534
+1331	1331	player_land[1]	870000000028	mem DS:4516
+1331	1331	hospital_days_left[1]	0c	mem DS:03BE
+1331	1331	date	050101000900d007	mem DS:03A2
+1395	1395	player_money[1]	90e750bb7511	mem DS:44F8
+1395	1395	oil_price_bc[1]	84a71c470774	mem DS:44DA
+1395	1395	player_oil[1]	876681561b6c	mem DS:4534
+1395	1395	player_land[1]	870000000028	mem DS:4516
+1395	1395	hospital_days_left[1]	01	mem DS:03BE
+1395	1395	date	03010d000900d007	mem DS:03A2
+1396	1396	player_money[1]	90e750bb7511	mem DS:44F8
+1396	1396	oil_price_bc[1]	84a71c470774	mem DS:44DA
+1396	1396	player_oil[1]	876681561b6c	mem DS:4534
+1396	1396	player_land[1]	870000000028	mem DS:4516
+1396	1396	hospital_days_left[1]	00	mem DS:03BE
+1396	1396	date	03010d000900d007	mem DS:03A2
+1492	1492	player_money[1]	90e750bb7511	mem DS:44F8
+1492	1492	oil_price_bc[1]	8498cfd1f673	mem DS:44DA
+1492	1492	player_oil[1]	87dcdc22d962	mem DS:4534
+1492	1492	player_land[1]	870000000028	mem DS:4516
+1492	1492	hospital_days_left[1]	01	mem DS:03BE
+1492	1492	date	070101000a00d007	mem DS:03A2
+1498	1498	player_money[1]	909a4974870e	mem DS:44F8
+1498	1498	oil_price_bc[1]	8464703b857a	mem DS:44DA
+1498	1498	player_oil[1]	87dcdc22d962	mem DS:4534
+1498	1498	player_land[1]	870000000028	mem DS:4516
+1498	1498	hospital_days_left[1]	01	mem DS:03BE
+1498	1498	date	010102000a00d007	mem DS:03A2
+1568	1568	player_money[1]	909a4974870e	mem DS:44F8
+1568	1568	oil_price_bc[1]	84aa8c6b4c7a	mem DS:44DA
+1568	1568	player_oil[1]	87dcdc22d962	mem DS:4534
+1568	1568	player_land[1]	870000000028	mem DS:4516
+1568	1568	hospital_days_left[1]	00	mem DS:03BE
+1568	1568	date	07010f000a00d007	mem DS:03A2
+1649	1649	player_money[1]	901edaf8d50b	mem DS:44F8
+1649	1649	oil_price_bc[1]	84aa8c6b4c7a	mem DS:44DA
+1649	1649	player_oil[1]	87dcdc22d962	mem DS:4534
+1649	1649	player_land[1]	870000000028	mem DS:4516
+1649	1649	hospital_days_left[1]	01	mem DS:03BE
+1649	1649	date	01011e000a00d007	mem DS:03A2
+1660	1660	player_money[1]	901edaf8d50b	mem DS:44F8
+1660	1660	oil_price_bc[1]	84881af8177a	mem DS:44DA
+1660	1660	player_oil[1]	87cb7231e057	mem DS:4534
+1660	1660	player_land[1]	870000000028	mem DS:4516
+1660	1660	hospital_days_left[1]	00	mem DS:03BE
+1660	1660	date	030101000b00d007	mem DS:03A2
+1698	1698	player_money[1]	901edaf8d50b	mem DS:44F8
+1698	1698	oil_price_bc[1]	84645f192e7a	mem DS:44DA
+1698	1698	player_oil[1]	87cb7231e057	mem DS:4534
+1698	1698	player_land[1]	870000000028	mem DS:4516
+1698	1698	hospital_days_left[1]	00	mem DS:03BE
+1698	1698	date	030108000b00d007	mem DS:03A2
+1822	1822	player_money[1]	901edaf8d50b	mem DS:44F8
+1822	1822	oil_price_bc[1]	84645f192e7a	mem DS:44DA
+1822	1822	player_oil[1]	872ad936994a	mem DS:4534
+1822	1822	player_land[1]	870000000028	mem DS:4516
+1822	1822	hospital_days_left[1]	01	mem DS:03BE
+1822	1822	date	050101000c00d007	mem DS:03A2
+1828	1828	player_money[1]	90ae22054d0a	mem DS:44F8
+1828	1828	oil_price_bc[1]	84a36c341f7a	mem DS:44DA
+1828	1828	player_oil[1]	872ad936994a	mem DS:4534
+1828	1828	player_land[1]	870000000028	mem DS:4516
+1828	1828	hospital_days_left[1]	01	mem DS:03BE
+1828	1828	date	060102000c00d007	mem DS:03A2
+1882	1882	player_money[1]	90ae22054d0a	mem DS:44F8
+1882	1882	oil_price_bc[1]	8422b839017a	mem DS:44DA
+1882	1882	player_oil[1]	872ad936994a	mem DS:4534
+1882	1882	player_land[1]	870000000028	mem DS:4516
+1882	1882	hospital_days_left[1]	00	mem DS:03BE
+1882	1882	date	02010c000c00d007	mem DS:03A2
+1984	1984	player_money[1]	90bebe836b09	mem DS:44F8
+1984	1984	oil_price_bc[1]	8422b839017a	mem DS:44DA
+1984	1984	player_oil[1]	872ad936994a	mem DS:4534
+1984	1984	player_land[1]	870000000028	mem DS:4516
+1984	1984	hospital_days_left[1]	01	mem DS:03BE
+1984	1984	date	07011f000c00d007	mem DS:03A2
+1985	1985	player_money[1]	90bebe836b09	mem DS:44F8
+1985	1985	oil_price_bc[1]	8422b839017a	mem DS:44DA
+1985	1985	player_oil[1]	872ad936994a	mem DS:4534
+1985	1985	player_land[1]	870000000028	mem DS:4516
+1985	1985	hospital_days_left[1]	00	mem DS:03BE
+1985	1985	date	07011f000c00d007	mem DS:03A2
+1990	1990	player_money[1]	90bebe836b09	mem DS:44F8
+1990	1990	oil_price_bc[1]	84d290fcef79	mem DS:44DA
+1990	1990	player_oil[1]	878313de112f	mem DS:4534
+1990	1990	player_land[1]	870000000028	mem DS:4516
+1990	1990	hospital_days_left[1]	00	mem DS:03BE
+1990	1990	date	010120000c00d007	mem DS:03A2
+1991	1991	player_money[1]	9081b4ac1105	mem DS:44F8
+1991	1991	oil_price_bc[1]	84d290fcef79	mem DS:44DA
+1991	1991	player_oil[1]	878313de112f	mem DS:4534
+1991	1991	player_land[1]	870000000028	mem DS:4516
+1991	1991	hospital_days_left[1]	00	mem DS:03BE
+1991	1991	date	010101000d00d007	mem DS:03A2
+1992	1992	player_money[1]	9081b4ac1105	mem DS:44F8
+1992	1992	oil_price_bc[1]	84d290fcef79	mem DS:44DA
+1992	1992	player_oil[1]	878313de112f	mem DS:4534
+1992	1992	player_land[1]	870000000028	mem DS:4516
+1992	1992	hospital_days_left[1]	00	mem DS:03BE
+1992	1992	date	010101000d00d007	mem DS:03A2
+1993	1993	player_money[1]	9081b4ac1105	mem DS:44F8
+1993	1993	oil_price_bc[1]	84d290fcef79	mem DS:44DA
+1993	1993	player_oil[1]	878313de112f	mem DS:4534
+1993	1993	player_land[1]	870000000028	mem DS:4516
+1993	1993	hospital_days_left[1]	00	mem DS:03BE
+1993	1993	date	010101000d00d007	mem DS:03A2
+1995	1995	player_money[1]	9081b4ac1105	mem DS:44F8
+1995	1995	oil_price_bc[1]	8411f83b8579	mem DS:44DA
+1995	1995	player_oil[1]	878313de112f	mem DS:4534
+1995	1995	player_land[1]	870000000028	mem DS:4516
+1995	1995	hospital_days_left[1]	00	mem DS:03BE
+1995	1995	date	010101000d00d007	mem DS:03A2
+1996	1996	player_money[1]	9081b4ac1105	mem DS:44F8
+1996	1996	oil_price_bc[1]	8411f83b8579	mem DS:44DA
+1996	1996	player_oil[1]	878313de112f	mem DS:4534
+1996	1996	player_land[1]	870000000028	mem DS:4516
+1996	1996	hospital_days_left[1]	00	mem DS:03BE
+1996	1996	date	010201000100d107	mem DS:03A2
+1997	1997	player_money[1]	9081b4ac1105	mem DS:44F8
+1997	1997	oil_price_bc[1]	84f7a93c786b	mem DS:44DA
+1997	1997	player_oil[1]	878313de112f	mem DS:4534
+1997	1997	player_land[1]	870000000028	mem DS:4516
+1997	1997	hospital_days_left[1]	00	mem DS:03BE
+1997	1997	date	020202000100d107	mem DS:03A2

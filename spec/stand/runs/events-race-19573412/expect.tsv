@@ -1,0 +1,83 @@
+# dump	keys	field	value	line
+10	10	date	1-Jan-2000	screens/10.txt:5
+10	10	weekday	Суббота	screens/10.txt:6
+10	10	account	66095	screens/10.txt:5
+10	10	BC	16	screens/10.txt:14
+10	10	player_money[1]	910000801701	mem DS:44F8
+10	10	oil_price_bc[1]	85f83be65c00	mem DS:44DA
+10	10	player_oil[1]	88000000004a	mem DS:4534
+10	10	player_land[1]	870000000042	mem DS:4516
+10	10	hospital_days_left[1]	00	mem DS:03BE
+10	10	date	060101000100d007	mem DS:03A2
+10	10	amount	000000000000	mem DS:448C
+10	10	play_time_origin	c3a80000	mem DS:4552
+38	38	str_0db6_20ce	Ипподром	screens/38.txt:6
+38	38	str_0db6_2112	<empty>	screens/38.txt:12
+38	38	player_money[1]	910000801701	mem DS:44F8
+38	38	oil_price_bc[1]	852ab8a45801	mem DS:44DA
+38	38	player_oil[1]	88000000004a	mem DS:4534
+38	38	player_land[1]	870000000042	mem DS:4516
+38	38	hospital_days_left[1]	00	mem DS:03BE
+38	38	date	050107000100d007	mem DS:03A2
+38	38	amount	000000000000	mem DS:448C
+38	38	play_time_origin	c3a80000	mem DS:4552
+39	39	str_0db6_2163	Паранья	screens/39.txt:12
+39	39	str_0db6_2175	<empty>	screens/39.txt:12
+39	39	player_money[1]	910000801701	mem DS:44F8
+39	39	oil_price_bc[1]	852ab8a45801	mem DS:44DA
+39	39	player_oil[1]	88000000004a	mem DS:4534
+39	39	player_land[1]	870000000042	mem DS:4516
+39	39	hospital_days_left[1]	00	mem DS:03BE
+39	39	date	050107000100d007	mem DS:03A2
+39	39	amount	000000000000	mem DS:448C
+39	39	play_time_origin	c3a80000	mem DS:4552
+40	40	str_0db6_2175	1	screens/40.txt:12
+40	40	player_money[1]	910000801701	mem DS:44F8
+40	40	oil_price_bc[1]	852ab8a45801	mem DS:44DA
+40	40	player_oil[1]	88000000004a	mem DS:4534
+40	40	player_land[1]	870000000042	mem DS:4516
+40	40	hospital_days_left[1]	00	mem DS:03BE
+40	40	date	050107000100d007	mem DS:03A2
+40	40	amount	000000000000	mem DS:448C
+40	40	play_time_origin	c3a80000	mem DS:4552
+41	41	str_0db6_2175	10	screens/41.txt:12
+41	41	player_money[1]	910000801701	mem DS:44F8
+41	41	oil_price_bc[1]	852ab8a45801	mem DS:44DA
+41	41	player_oil[1]	88000000004a	mem DS:4534
+41	41	player_land[1]	870000000042	mem DS:4516
+41	41	hospital_days_left[1]	00	mem DS:03BE
+41	41	date	050107000100d007	mem DS:03A2
+41	41	amount	000000000000	mem DS:448C
+41	41	play_time_origin	c3a80000	mem DS:4552
+42	42	str_0db6_2175	100	screens/42.txt:12
+42	42	player_money[1]	910000801701	mem DS:44F8
+42	42	oil_price_bc[1]	852ab8a45801	mem DS:44DA
+42	42	player_oil[1]	88000000004a	mem DS:4534
+42	42	player_land[1]	870000000042	mem DS:4516
+42	42	hospital_days_left[1]	00	mem DS:03BE
+42	42	date	050107000100d007	mem DS:03A2
+42	42	amount	000000000000	mem DS:448C
+42	42	play_time_origin	c3a80000	mem DS:4552
+43	43	str_0db6_2214	Паранья	screens/43.txt:20
+43	43	str_0db6_222f	Поздравляю!	screens/43.txt:15
+43	43	str_0db6_223b	Вы выиграли    115 Гроблей	screens/43.txt:17
+43	43	player_money[1]	91000080e500	mem DS:44F8
+43	43	oil_price_bc[1]	852ab8a45801	mem DS:44DA
+43	43	player_oil[1]	88000000004a	mem DS:4534
+43	43	player_land[1]	870000000042	mem DS:4516
+43	43	hospital_days_left[1]	00	mem DS:03BE
+43	43	date	050107000100d007	mem DS:03A2
+43	43	amount	87c8afc01365	mem DS:448C
+43	43	play_time_origin	c5a80000	mem DS:4552
+45	45	date	8-Jan-2000	screens/45.txt:5
+45	45	weekday	Суббота	screens/45.txt:6
+45	45	account	66110	screens/45.txt:5
+45	45	BC	16	screens/45.txt:14
+45	45	player_money[1]	912cf0c41e01	mem DS:44F8
+45	45	oil_price_bc[1]	85f0991a5901	mem DS:44DA
+45	45	player_oil[1]	88000000004a	mem DS:4534
+45	45	player_land[1]	870000000042	mem DS:4516
+45	45	hospital_days_left[1]	00	mem DS:03BE
+45	45	date	060108000100d007	mem DS:03A2
+45	45	amount	87c8afc01365	mem DS:448C
+45	45	play_time_origin	c5a80000	mem DS:4552

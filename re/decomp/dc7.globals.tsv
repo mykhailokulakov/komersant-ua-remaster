@@ -1,0 +1,33 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+DS:OFFS	proposed_name	type	evidence
+DS:03A2	weekday	Byte	1..7; 0000:1220 inc, 0000:1224 cmp 8, 0000:122B reset to 1 (day counter wraps); read at 0AB0A: casino only when > 5 (Saturday, Sunday if 1 = Monday ?). 0000:16DD indexes the day-name table with it
+DS:03BD	hospital_days_left	array[player] of Byte (stride 1)	set at 05D0:405C (RandomRange1(12)+12), 05D0:4871 (RandomRange1(5)+5), 05D0:4A9B (RandomRange1(7)+7); 0000:1237 compares it with 1, 0000:130B decrements it, 0000:1987 tests it; the treatment bill ("Cчет за лечение", 0000:12BA) is charged while it is non-zero
+DS:04EF	ransom_refused	array[player] of Byte (stride 1)	05D0:4D62 := 1 when the answer is not in {'1','Y'}; tested 05D0:4C30 and 05D0:4D83; also touched at 05D0:1B3F, 05D0:2084 (outside this range, DC5/DC6)
+DS:0501	kidnap_flag	array[player] of Byte (stride 1)	05D0:4D78 := ransom_refused; gates the kidnap arm at 05D0:4BE1 (non-zero skips it); also 05D0:2090, 05D0:20B3, 05D0:3283 (outside this range)
+DS:1091	honorific_table	array[1..5] of string[10] (stride 11, typed const)	05D0:412F-4140: RandomRange1(5)*11+1091h gives 'товарищ ' 'господин ' 'мистер ' 'гражданин ' 'сэр '; bytes read from re/image.bin at 16290h+109ch
+DS:10C8	surname_table	array[1..18] of string[11] (stride 12, typed const)	05D0:40A3-40B4: RandomRange1(18)*12+10c8h is copied to DS:46F4; entries Сидоров .. Столыпин read from re/image.bin
+DS:1960	city_table	array[1..10] of string[11] (stride 12, typed const)	05D0:4556-4576: RandomRange1(10)*12+1960h is copied to DS:4746; entries Москва .. Гомель
+DS:19D1	hijack_destination_table	array[1..6] of string[18] (stride 19, typed const)	05D0:48B4-48CB: Random 1..6 times 19+19d1h; entries ' Финляндию' .. ' Ташкент' (with a leading space)
+DS:1D0F	last_key	Char	written from AL after every Msg at e.g. 05D0:3ABA, 05D0:433C (ReadKeyExt result); tested by SetIn at 05D0:4348, 05D0:4714, 05D0:4D4C
+DS:3FFA	owed_to_player	array[player] of Real (stride 6)	05D0:4C5B-4C6F: owed/10 in the ransom; 0000:1779 prints it under the label 'Вам должны    :' (0000:1779)
+DS:448C	last_amount	Real	written by 05D0:0000 (05D0:0064) and at 05D0:3B29 (earthquake), 05D0:3C9E (bomber), 05D0:3E30 (gift); read for every message that prints an amount (e.g. 05D0:477E, 05D0:4A4B)
+DS:44AA	offer_price	Real	05D0:45AF := land_price / (Random(2)+1.2); read 05D0:46C1 and 05D0:4ADA
+DS:44B0	offer_acres	Real	05D0:4635 := (cash/4*RandomReal + cash/10) / offer_price; tested < 1.0 at 05D0:4659; read 05D0:4698, 05D0:4AE5, 05D0:4B69
+DS:44C2	car_value	Real (6 bytes, 44c2..44c7)	zeroed at 05D0:3F7E-3F8A with the car (DS:4878) and house (DS:487E) in the parcel-bomb arm; 0000:2CB1 uses it near the string 'Эта машина сломана!' (0000:28EF) ?
+DS:44C8	house_value	Real (6 bytes, 44c8..44cd)	zeroed at 05D0:3F90-3F9C; 0000:2E08 uses it beside DS:487E ?
+DS:44CE	land_price	Real (grobls per acre)	05D0:3DF6 divides cash by it ("Внучек, шлю тебе дарственную на N акр."), 05D0:459C divides it by Random(2)+1.2 for the offer price; 0000:1057 copies it into this month's cell of the monthly history (DS:03A6 index, DS:459C + 6*month)
+DS:44D4	oil_price_bc	array[0..5] of Real48; [0] = oil price, [1..5] = player BC (stride 6)	scales every probability and cost in this range (05D0:3A91, 05D0:3C06, 05D0:471E, 05D0:48E7, 05D0:497A, 05D0:49CA, 05D0:4BFA, 05D0:4E11); 0000:194F prints it after the label 'BC:' (0000:11C5, Latin letters). Meaning of BC unresolved (Open question 4)
+DS:44F2	player_cash	array[player] of Real (stride 6)	05D0:0000 adds c*amount to it (05D0:00C5-00F6); lowered at 05D0:4B42 and 05D0:4DE0; 0000:1745 prints it
+DS:4510	player_land	array[player] of Real (acres, stride 6)	reduced by the earthquake (05D0:3BA6) and bomber (05D0:3D1B), increased by the gift (05D0:3EC2) and the deal (05D0:4B8F); the messages say 'акр. земли'
+DS:4552	clock_origin	LongInt (4552 low, 4554 high)	05D0:4060-406F += 3; 0DB6:19E6 subtracts it from the time of day (0DB6:1A3D); 0DB6:1919 (WaitSeconds) adds its argument (0DB6:193A). F11 (c) in DR-1 sets it at 0000:0A83
+DS:468C	tmp_a	Byte	loop counter / scratch shared with all arms (05D0:3EED, 05D0:4096, 05D0:432C, 05D0:450D)
+DS:468D	tmp_b	Byte	loop counter (05D0:40BE, 05D0:451F, 05D0:47A6)
+DS:468E	tmp_c	Byte	length of the phone line, then the keypad column (05D0:4218, 05D0:427C), then the digit pressed (05D0:435A)
+DS:4695	cur_player	Byte	index of the current player: scaled by 6 (shl, mov si,di, shl, add) at every Real-array access, by 1 for the Byte arrays (05D0:3A40 onward, 217 loads in the listing)
+DS:469E	sound_on	Byte (Boolean ?)	non-zero enables Crt.Sound in this range (05D0:3EE3, 05D0:3FCC, 05D0:4314, 05D0:43BD, 05D0:44C3, 05D0:4528, 05D0:479F); segment U0AB6 reads it too (15 hits in re/asm/0ab6.asm)
+DS:46A2	phone_line	string[80]	05D0:4207-4215: surname + '.........' + 'ddd-dd-dd', length byte copied to DS:468E, written to the screen at 05D0:425F
+DS:46F4	caller_name	string[80]	05D0:40B4 := surname; read as the title of the messages at 05D0:4675, 05D0:46DA, 05D0:491D, 05D0:4AA2 and as text at 05D0:414B, 05D0:4172
+DS:4746	city_name	string[80]	05D0:4576 := city; read at 05D0:46EF
+DS:4878	car_kind	array[player] of Byte (stride 1)	cleared at 05D0:3FA9 in the parcel-bomb arm ('Взрывом разнесло вдребезги дом и машину!'); 0000:1B4C uses it as an index into a table (DS:3FF3) beside the string 'У Вас слома'
+DS:487E	house_kind	array[player] of Byte (stride 1)	cleared at 05D0:3FB5 in the same arm; the other uses are in MAIN (0000:2DE9, 0000:2E23 beside DS:44C8) ?
+DS:49FE	Output	Text (file record)	passed as the file argument of every System.Write* call in this range (e.g. 05D0:4247, 05D0:42A4); treated as the standard Output file (System.Init rewrites Output, symbols.tsv 1462:0000)

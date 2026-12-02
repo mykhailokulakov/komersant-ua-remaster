@@ -1,0 +1,8 @@
+id	addr	ru	uk	context	speaker
+rmk_hint_line	-	-	Tab-Швидкість Del-Звук 8-Рекорди 0-Пауза	main screen hint line for the keys the key bar does not show (R42, R44), each key joined to its word by the key bar's dash (R52): Tab speed, Del sound (R54), 8 high scores, 0 pause (KOM-246); single spaces, as the double-spaced line is 43 wide (R49 Q6); width: inside the 41-column span of screen row 1 (columns 20-60)	system
+rmk_credit_remaster	-	-	Ремастер і переклад: Михайло Кулаков, 2026	start notice box, the remaster and translation credit after the original's lines (R46); width: inside the 55-column span	system
+rmk_credit_github	-	-	github.com/mykhailokulakov	start notice box, the remaster credit's link (R46); width: inside the 55-column span	system
+rmk_speed_normal	-	-	Швидкість: звичайна	main screen note after the speed key (Home, Tab) sets divisor 2, a day every 2 s; shown 2 s on row 22 (R67); width: inside the 78-column span of row 22	system
+rmk_speed_high	-	-	Швидкість: висока	main screen note after the speed key (Home, Tab) sets divisor 1, a day every second; shown 2 s on row 22 (R67); width: inside the 78-column span of row 22	system
+rmk_sound_on	-	-	Звук увімкнено	main screen note after Del turns the sound on; shown 2 s on row 22 (R67); width: inside the 78-column span of row 22	system
+rmk_sound_off	-	-	Звук вимкнено	main screen note after Del turns the sound off; shown 2 s on row 22 (R67); width: inside the 78-column span of row 22	system

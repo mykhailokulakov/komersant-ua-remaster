@@ -1,0 +1,8 @@
+# ST1 sample: ST0 run E (seed 78563412, pace 10) to the Bank screen. Dumps start after the title animation (timing-dependent).
+seed 78563412
+clock vclock
+wait 5
+pace 10
+keys enter 2 enter 1 enter a enter f1 f1 f1 f1
+dump start 18 every 6 count 18
+final screens/17.txt   # decoded text of the expected last dump, relative to this file; `stand run` exits non-zero on a mismatch

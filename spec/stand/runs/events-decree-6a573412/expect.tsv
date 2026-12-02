@@ -1,0 +1,57 @@
+# dump	keys	field	value	line
+10	10	date	1-Jan-2000	screens/10.txt:5
+10	10	weekday	Суббота	screens/10.txt:6
+10	10	account	55734	screens/10.txt:5
+10	10	BC	15	screens/10.txt:14
+10	10	player_money[1]	90000000b659	mem DS:44F8
+10	10	oil_price_bc[1]	843368c17375	mem DS:44DA
+10	10	player_oil[1]	880000000030	mem DS:4534
+10	10	player_land[1]	87000000002a	mem DS:4516
+10	10	hospital_days_left[1]	00	mem DS:03BE
+10	10	date	060101000100d007	mem DS:03A2
+11	11	str_05d0_0fce	Указ ПРЕЗИДЕНТА	screens/11.txt:15
+11	11	str_05d0_0fde	Изъять из обращения 50-ти и 100-Гроблевые купюры	screens/11.txt:17
+11	11	date	2-Jan-2000	screens/11.txt:5
+11	11	weekday	ВОСКРЕСЕНЬЕ	screens/11.txt:6
+11	11	account	55734	screens/11.txt:5
+11	11	BC	16	screens/11.txt:14
+11	11	player_money[1]	90000000b659	mem DS:44F8
+11	11	oil_price_bc[1]	847e8c805b78	mem DS:44DA
+11	11	player_oil[1]	880000000030	mem DS:4534
+11	11	player_land[1]	87000000002a	mem DS:4516
+11	11	hospital_days_left[1]	00	mem DS:03BE
+11	11	date	070102000100d007	mem DS:03A2
+12	12	str_05d0_100f	ГосБанк	screens/12.txt:15
+12	12	str_05d0_1017	У Вас было таких купюр на сумму  10032 Гробля	screens/12.txt:17
+12	12	player_money[1]	90000000b659	mem DS:44F8
+12	12	oil_price_bc[1]	847e8c805b78	mem DS:44DA
+12	12	player_oil[1]	880000000030	mem DS:4534
+12	12	player_land[1]	87000000002a	mem DS:4516
+12	12	hospital_days_left[1]	00	mem DS:03BE
+12	12	date	070102000100d007	mem DS:03A2
+13	13	str_05d0_100f	ГосБанк	screens/13.txt:15
+13	13	str_05d0_1038	Мы можем обменять лишь   4998 Гроблей	screens/13.txt:17
+13	13	player_money[1]	90ae47e18532	mem DS:44F8
+13	13	oil_price_bc[1]	847e8c805b78	mem DS:44DA
+13	13	player_oil[1]	880000000030	mem DS:4534
+13	13	player_land[1]	87000000002a	mem DS:4516
+13	13	hospital_days_left[1]	00	mem DS:03BE
+13	13	date	070102000100d007	mem DS:03A2
+14	14	str_05d0_1050	Газета Молодая Гвардия	screens/14.txt:15
+14	14	ds_1794	Так вам и надо спекулянтам!	screens/14.txt:17
+14	14	player_money[1]	90a90ad00b46	mem DS:44F8
+14	14	oil_price_bc[1]	847e8c805b78	mem DS:44DA
+14	14	player_oil[1]	880000000030	mem DS:4534
+14	14	player_land[1]	87000000002a	mem DS:4516
+14	14	hospital_days_left[1]	00	mem DS:03BE
+14	14	date	070102000100d007	mem DS:03A2
+17	17	date	3-Jan-2000	screens/17.txt:5
+17	17	weekday	Понедельник	screens/17.txt:6
+17	17	account	50700	screens/17.txt:5
+17	17	BC	15	screens/17.txt:14
+17	17	player_money[1]	90a90ad00b46	mem DS:44F8
+17	17	oil_price_bc[1]	842fd1fdc576	mem DS:44DA
+17	17	player_oil[1]	880000000030	mem DS:4534
+17	17	player_land[1]	87000000002a	mem DS:4516
+17	17	hospital_days_left[1]	00	mem DS:03BE
+17	17	date	010103000100d007	mem DS:03A2

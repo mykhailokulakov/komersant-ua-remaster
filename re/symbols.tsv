@@ -1,0 +1,140 @@
+# address (SSSS:OOOO, standards S5)	name	note: signature; evidence (addresses SSSS:OOOO or (lin XXXXX)). RTL rows (Crt, System, U13F2) are RE2 (KOM-2); game routine rows (MAIN, U05D0, U0AB6, U0DB6) are the X1 (KOM-21) merge of re/decomp/dc*.calls.tsv, settled against the listing. Names are English-first; the original names are not in the EXE.
+1400:0000	Crt.Init	unit initialiser, no args; video mode via INT 10h/0Fh (1400:0030), screen size, TextAttr, hooks INT 1Bh (1400:008F-0095), AssignCrt on Input/Output (1400:000C, 1400:001F); listing 1400:0000-002F
+1400:0182	Crt.Window	Window(X1,Y1,X2,Y2: Byte); range-checks, stores WindMin/WindMax DS:48F2/48f4; retf 8 at 1400:01BF
+1400:01C2	Crt.ClrScr	ClrScr; INT 10h AX=0600h with attr DS:48F0 over the window, cursor home (1400:01C2-01DB)
+1400:01DC	Crt.ClrEol	ClrEol; INT 10h AX=0600h from cursor to WindMaxX on the cursor row (1400:01DC-01EF)
+1400:0215	Crt.GotoXY	GotoXY(X,Y: Byte); 1-based, window-relative, ignored if outside the window; retf 4 at 1400:023E
+1400:0241	Crt.WhereX	WhereX: Byte; cursor column minus WindMinX plus 1 (1400:0241-024C)
+1400:024D	Crt.WhereY	WhereY: Byte; cursor row minus WindMinY plus 1 (1400:024D-0258)
+1400:0259	Crt.TextColor	TextColor(C: Byte); low nibble to DS:48F0, bit 7 blink from any of bits 4-7 (1400:0259-0270)
+1400:0273	Crt.TextBackground	TextBackground(C: Byte); (C and 7) shl 4 into DS:48F0 bits 4-6 (1400:0273-0288)
+1400:029E	Crt.Delay	Delay(ms: Word); busy loop of DS:48F6 counts per ms, measured in Crt.Init at 1400:006B-0089 (1400:029E-02BB)
+1400:02C6	Crt.Sound	Sound(Hz: Word); PIT ch.2 divisor 1234DDh div Hz to ports 43h/42h, speaker on via port 61h; Hz<=18 ignored (1400:02C6-02F0)
+1400:02F3	Crt.NoSound	NoSound; port 61h and 0FCh (1400:02F3-02F9)
+1400:02FA	Crt.KeyPressed	KeyPressed: Boolean; true if DS:48FB pending scan code or INT 16h AH=1 reports a key (1400:02FA-030B)
+1400:030C	Crt.ReadKey	ReadKey: Char; INT 16h AH=0, an extended key returns #0 now and its scan code on the next call via DS:48FB (1400:030C-032D)
+1462:0000	System.Init	program start, no args; PSP seg to DS:1D02, saves 18 vectors to DS:4AFE, hooks INT 00/23/24/3F, Reset Input/Rewrite Output (1462:0000-009C)
+1462:00D8	System.Halt	Halt(code in AX); runs ExitProc if set, closes Input/Output, restores vectors, prints runtime-error text if ErrorAddr set, INT 21h/4Ch (1462:00D8-0192); callers 00:5ced mov ax,0 and 0DB6:1500 mov ax,1
+1462:0207	System.IOResult	IOResult: Word in AX; xor ax,ax; xchg ax,DS:1D06 (1462:0207-020D)
+1462:020E	System.IOCheck	IOCheck; if InOutRes DS:1D06 is not 0, runtime error with that code (1462:020E-0219)
+1462:0244	System.StackCheck	StackCheck(AX = bytes needed); runtime error 202 if sp-ax-200h is below DS:1D04 (1462:0244-0257)
+1462:025D	System.MoveNoOverlap	(src,dst: Pointer; n: Word); cld rep movsb forward only, retf 0Ah (1462:025D-0272); the original name is not known, the behaviour is
+1462:0279	System.LongMul	dx:ax := dx:ax * bx:cx, 32-bit, overflow lost (1462:0279-0293); callers 0000:0A9F, 0DB6:1A22 with cx=0E10h
+1462:0294	System.LongDivMod	dx:ax / bx:cx, quotient dx:ax, remainder bx:cx (low cx), error 200 on zero (1462:0294-02FF); callers 0DB6:1A99 use dx:ax, 0DB6:1AE0 uses cx:bx
+1462:0329	System.StrLoad	(dst temp: ^string; src: ^string); copies the string, leaves dst on the stack, retf 4 (1462:0329-0340)
+1462:0343	System.StrStore	(src, dst: ^string; maxlen: Word), src pushed first (lds si [bx+0Ah], les di [bx+6] at 1462:0348-034C); copy truncated to maxlen, retf 0Ah (1462:0343-0364)
+1462:0375	System.StrCopy	Copy(s, index, count): string; (dst temp, s, index, count) retf 8 leaves dst (1462:0375-03B3); call 05D0:4195 index 1 count 3
+1462:03B6	System.StrConcat	(dst temp, src: ^string); appends src, length capped at 255, retf 4 (1462:03B6-03DF)
+1462:03E2	System.Pos	Pos(substr, s: string): Byte in AX, 0 if absent (1462:03E2-042B); call 0DB6:306B pushes "$" then the string
+1462:042E	System.StrCmp	(s1, s2: ^string); compares, result in flags, retf 8 (1462:042E-0456); call 0DB6:30AF is followed by jne
+1462:0459	System.CharToStr	(dst: ^string; ch: Char); makes a 1-char string, retf 2 (1462:0459-0468)
+1462:0530	System.SetLoad	(dst32 on stack; src: ^bytes; word: high byte = zero bytes before the data, low byte = bytes copied from src, rest zero); builds a 32-byte set, retf 6 leaves dst (1462:0530-0557); call 05D0:1F05 len 2 from DS:4882+2i
+1462:055A	System.SetEmpty	(dst32); zeroes a 32-byte set, retf with no pop leaves dst (1462:055A-0568)
+1462:0569	System.SetAdd	(dst32; elem: Byte); sets bit elem, retf 2 leaves dst (1462:0569-0587)
+1462:05BE	System.SetStore	(src32; dst: ^bytes; word: high byte = bytes skipped in src32, low byte = bytes copied); copies the set bytes back to a small set variable, retf 0Ah (1462:05BE-05DB); call 05D0:1F69 stores to DS:4882+2i
+1462:05DE	System.SetIn	(elem: Byte; set: ^set32); test bit, ZF=0 if member, retf 6 (1462:05DE-05FC)
+1462:05FF	System.SetUnion	(dst32, src32); dst := dst or src over 16 words, retf 4 leaves dst (1462:05FF-0618)
+1462:0992	System.RealAdd	dx:bx:ax += cx:si:di (Real48); overflow is runtime error 205 (1462:0992-0997, 1462:09D2)
+1462:0998	System.RealSub	dx:bx:ax -= cx:si:di (1462:0998-099D; core at 1462:068A flips the sign of the second operand and adds)
+1462:099E	System.RealSqr	dx:bx:ax := x*x; copies ax,bx,dx to cx,si,di then falls into RealMul (1462:099E-09A9)
+1462:09A4	System.RealMul	dx:bx:ax *= cx:si:di (1462:09A4-09A9)
+1462:09AA	System.RealDiv	dx:bx:ax /= cx:si:di; cl=0 is runtime error 200 (1462:09AA-09B3, 1462:09D8)
+1462:09B4	System.RealCmp	compares dx:bx:ax with cx:si:di, flags set for jb/je/ja (1462:09B4-09B7, core 1462:08CD)
+1462:09B8	System.LongToReal	dx:ax (Longint) to dx:bx:ax (Real48) (1462:09B8-09BB, core 1462:08F7)
+1462:09BC	System.RealTrunc	dx:bx:ax to dx:ax Longint, truncate; not called by the game (1462:09BC-09CB with ch=0)
+1462:09C4	System.RealRound	dx:bx:ax to dx:ax Longint, round (1462:09C4-09CB with ch=1)
+1462:0B66	System.Ln	Ln(x: Real): Real; x<=0 is runtime error 207 (1462:0B66-0B6F); constants 1/sqrt2 and ln2 (decoded with tools/real48.py: 0.70710678 at 1462:0B75-0B82, 0.34657359 and ln2 at 1462:0BB7-0BD4)
+1462:0E4F	System.Random	Random(N: Word): Word in AX; seed step then high word of seed mod N, 0 if N=0 (1462:0E4F-0E62)
+1462:0E65	System.RandomReal	Random: Real in dx:bx:ax, 0 <= x < 1; builds the mantissa from the seed (1462:0E65-0E81)
+1462:0ED6	System.Randomize	Randomize; INT 21h AH=2Ch, seed DS:1D08 := CX, DS:1D0A := DX (1462:0ED6, F6 of DR-1)
+1462:133C	System.StrLong	Str(l: Longint; w; var s: string; maxlen); right-aligned to w, retf 0Ch (1462:133C-1384)
+1462:1387	System.ValLong	Val(s; var code: Integer): Longint in dx:ax; code receives the error position, retf 8 (1462:1387-13B5)
+1462:13B8	System.StrReal	Str(r: Real; w, d; var s: string; maxlen); retf 10h (1462:13B8-1418)
+1462:141B	System.ValReal	Val(s; var code: Integer): Real in dx:bx:ax, retf 8 (1462:141B-144B)
+1462:1771	System.ReadLn	ReadLn(var f: Text); skips to after CR LF, flushes, pops f, retf 4 (1462:1771-1798, 1462:17BF)
+1462:179A	System.WriteLn	WriteLn(var f: Text); writes CR LF, flushes, pops f, retf 4 (1462:179A-17B7, 1462:17BF)
+1462:17B9	System.WriteEnd	end of a Write list; flushes through the file's FlushFunc and pops f, retf 4 (1462:17B9-17C6)
+1462:17FD	System.WriteChar	Write(f, ch:w); (f, ch, width) pads with spaces, leaves f, retf 4 (1462:17FD-1827)
+1462:182A	System.ReadString	Read(f, s); (f, var s, maxlen) reads up to CR, leaves f, retf 6 (1462:182A-185F)
+1462:1862	System.WriteString	Write(f, s:w); (f, s, width) pads left with spaces, leaves f, retf 6 (1462:1862-189D)
+1462:18F8	System.WriteLong	Write(f, l:w); (f, l: Longint, width) via 1462:0EE3, leaves f, retf 6 (1462:18F8-193E)
+1462:199B	System.WriteReal	Write(f, r:w:d); (f, r, width, decimals) via 1462:0FF5, leaves f, retf 0Ah (1462:199B-19F9)
+1462:19FC	System.FileAssign	Assign(var f: file; name: string); FileRec: handle 0, mode 0D7B0h, name at +30h (1462:19FC-1A27)
+1462:1A2A	System.FileReset	Reset(var f: file; recsize: Word); DOS open, mode DS:1D0C, retf 6 (1462:1A2A-1A8C)
+1462:1A33	System.FileRewrite	Rewrite(var f: file; recsize: Word); DOS create, retf 6 (1462:1A33-1A8C)
+1462:1AAB	System.FileClose	Close(var f: file); INT 21h AH=3Eh, mode back to 0D7B0h, retf 4 (1462:1AAB-1ACD)
+1462:1ADF	System.FileRead	Read(var f: file; var rec); reads recsize bytes, short read is error 100, pops rec only, retf 4 (1462:1ADF-1B12); caller does add sp,4 at 0DB6:183F
+1462:1AE6	System.FileWrite	Write(var f: file; var rec); error 101 on a short write, same frame as FileRead (1462:1AE6-1B12)
+1462:1BDF	System.FileEof	Eof(var f: file): Boolean in AL, position >= size (1462:1BDF-1BF1, helper 1462:1BF4)
+1462:1C39	System.Move	Move(src, dst: Pointer; n: Word); chooses direction by comparing src and dst, retf 0Ah (1462:1C39-1C59)
+13F2:000B	U13F2.Intr	Intr(IntNo: Byte; var Regs: Registers); loads AX BX CX DX BP SI DI DS ES from the record (9 words, 13F2:0028-003E), calls the IVT vector, stores those 9 plus Flags back (10 words = 20 bytes, 13F2:004F-0066), retf 6 (13F2:000B-0069); callers 0DB6:0026 (INT 10h), 0DB6:03B7 (INT 11h)
+13F2:006C	U13F2.GetDate	GetDate(var Year, Month, Day, DOW: Word); INT 21h AH=2Ah, retf 10h (13F2:006C-008B)
+13F2:00A2	U13F2.GetTime	GetTime(var Hour, Minute, Second, Sec100: Word); INT 21h AH=2Ch, retf 10h (13F2:00A2-00C4)
+0000:0021	MAIN.NotEnoughMoney	procedure; MsgBox 'Простите' / 'У Вас нет столько денег'; MAIN 0000:0021-0040 (outside range, DC1); 6 calls in range (0000:2DCF, 0000:2F16, 0000:3887, 0000:3AB8, 0000:3D16, 0000:3F52) (dc3); listing ret; other names: dc2:NoMoneyNotice
+0000:0052	MAIN.HolidayGreeting	function HolidayGreeting: Boolean; near; 0000:0052-00EB: sets DS:468D to 1 (1 Jan), 2 (7 Jan) or 3 (8 Mar) from month/day, shows 'С праздником!' / 'C ' + holiday text, returns true if one applies; caller 0000:2240 (dc2); listing ret; other names: dc3:TodayIsHoliday
+0000:0111	MAIN.PoorPlayerTip	procedure PoorPlayerTip; near; 0000:0111-0188: ShowMessage with 'Дорогой <player name DS:4831+11*p>!' + 'На эти деньги Вы сможете ' + a text chosen by U0DB6.proc_19c0(3) (1..3); called at 0000:1A42 when 0 <= cash < 1000.0 and RandomReal < 0.1; name by role, the message wording is DC1's (dc2); listing ret
+0000:020E	MAIN.MonthEnd	procedure MonthEnd (nested: caller pushes bp); near; 0000:020E-: month-end bills (strings 'С Вас за прошлый месяц - ', 'Налоговая инспекция', 'Мафия', 'Должок'); called at 0000:1335, 0000:134F, 0000:136F, 0000:137D with push bp first; body is DC1 (dc2); listing ret 2
+0000:11C9	MAIN.CalendarTick	procedure (near); no arguments; call site 0000:5B51 each loop pass; DR-1 F11 a (real-time tick); in DC2's range (dc4); listing ret; other names: dc4:Game.CalendarTick
+0000:1A62	MAIN.DrawMainScreen	procedure (near); no arguments; call site 0000:5B33 once before the main loop; range of DC2 (MAIN 11c9-298b) (dc4); named in dc2.notes.md DrawMainScreen; listing 0000:1A63..1A9E pushes 1,1,50h,17h and Коммерсантъ for DrawWindow (dc4 StartOfGameSetup? dropped); listing ret; other names: dc4:Game.StartOfGameSetup?
+0000:1B21	MAIN.CarBreakdown	procedure; 'Механик' message, car[p] becomes broken (DS:3FF3[car] := 1) and unowned (DS:4878[p] := 0), car price rescaled by value/(Random*16+4); MAIN 0000:1B21-1C3D (outside range, DC1/DC2); calls 0000:37A3 (dc3); listing ret; other names: dc4:Game.TripEvent?
+0000:1C73	MAIN.NoCarCannotWalkTo	procedure(s: string); MsgBox 'Секретарь' / 'У Вас нет автомобиля, пешком до ' + s + ' не дойти'; ret 4; MAIN 0000:1C73-1CCB (outside range); call 0000:373C with 'Биржи' (dc3); listing ret 4; other names: dc4:Game.NeedCarMessage?
+0000:1D0D	MAIN.TreatmentBlocksVisit	procedure; MsgBox 'Доктор' / 'Из больницы не выходить! Вы не прошли еще курс лечения!'; MAIN 0000:1D0D-1D2C (outside range); calls 0000:2B3B, 0000:35ED (dc3); listing ret; other names: dc4:Game.SickBlocksTrade?
+0000:1F4C	MAIN.BankVisit	procedure (near); no arguments; call site 0000:5B7B on key 0xBB (F1); in DC2's range (dc4); dc2.notes.md BankVisit (F1, key 0xBB at 0000:5B7B); listing ret; other names: dc4:Game.MenuF1?
+0000:298C	MAIN.MarketBuyCarOrHouse	procedure (near); no arguments; call site 0000:5B85 on key 0xBC (F2); in DC3's range (dc4); dc3.notes.md MarketBuyCarOrHouse (F2); listing ret; other names: dc4:Game.MenuF2?
+0000:31B5	MAIN.BrokerCalmPanic	procedure (near); no arguments; call sites 0000:4B1A, 0000:4F2E when the player does not answer 1/Y to "Будете продавать?"; in DC3's range (dc4); dc3.notes.md BrokerCalmPanic (str_319f Паника немного утихла); dc4 SaleRefused? names a call site, not the routine; listing ret; other names: dc4:Game.SaleRefused?
+0000:33A2	MAIN.ExchangeBuy	procedure (near); no arguments; call site 0000:5B8F on key 0xBD (F3); in DC3's range (dc4); dc3.notes.md ExchangeBuy (F3); listing ret; other names: dc4:Game.MenuF3?
+05D0:0000	U05D0.AmountEvent	procedure AmountEvent(A, B, C: Real); far frame, retf 12h, args pushed A, B, C (A at [bp+12h], B at [bp+0Ch], C at [bp+6]); leaves the amount in DS:448C; 05D0:0000-00FD: if B<=0 then B:=|B|*A; DS:448C := A + RandomReal*B (1.0 if that is 0); player_cash[p] += C * DS:448C. Called near-style (push cs; call) at 05D0:241B-243C, 05D0:2519, 05D0:30AF, 05D0:3133, 05D0:3217, 05D0:335F, 05D0:340D, 05D0:35F0. Lies in DC5' (dc6); listing retf 0x12; other names: dc2:ApplyRandomCashChange dc6:AmountEvent? dc7:ApplyRandomAmount
+05D0:02E6	U05D0.RestaurantVisit	procedure RestaurantVisit (nested in proc_19ce: caller pushes bp, near call); no other args; called at 05D0:34A7-34A8 when the player answers '1' or 'Y' to the restaurant offer; body shows 'Друзья' (05D0:036F), 'Метрдотель' (05D0:03B3), 'Добро пожаловать в наш ресторан!' (05D0:03B8) -- body is DC5's range, only the call site is understood here; name ' (dc6); listing ret 2; other names: dc6:RestaurantVisit?
+05D0:19CE	U05D0.DailyEvents	procedure DailyEvents; far, no args; called at 0000:19A6 once per tick on days 2.. when the player is not in hospital, between a save and a restore of the screen; the events procedure of F12 (DR-1); body is DC5-DC7 (dc2); listing retf
+0AB6:0000	U0AB6.FillWindowChars	procedure(code: byte); near, in DC8's range (outside this task); named only for the call at 0AB6:1C72 with argument 0x24; purpose not read here (?) (dc9); name from dc8.notes.md proc_0000 FillWindowChars(ch); dc9 called it intro_draw; listing ret 2; other names: dc9:intro_draw
+0AB6:084D	U0AB6.Intro	procedure; no arguments; call site 0000:5B1F; DR-1 F11 d: Randomize runs twice inside it, with Random(10) drawn between (0AB6:0861 and 0AB6:0C42, rtl.md) (dc4); name from dc8.notes.md proc_084d Intro; listing retf; other names: dc4:Intro.Start?
+0AB6:0C5C	U0AB6.DrawCreditsAndKeyBar	procedure; no arguments; call site 0000:5B24; body not read (dc4); name from dc8.notes.md proc_0c5c DrawCreditsAndKeyBar (reads frame_chars style 0 as key columns, hunt 3 H3-3); listing retf; other names: dc4:Intro.Part2?
+0AB6:0D4D	U0AB6.InitRandomGameData	procedure; no arguments; call site 0000:5B2E, after 0AB6:1C3A; body read for KOM-103, see spec/turn-calendar.md Game start; name from dc8.notes.md proc_0d4d InitRandomGameData (sets game_speed_divisor := 2 at 0AB6:1021); listing retf; other names: dc4:Intro.Part4?
+0AB6:191C	U0AB6.NewYearScreen	procedure NewYearScreen;  far, no args; Saves the text screen (0AB6:192B-193F), draws the price history charts for 'нефть' (DS:455A) and 'землю' (DS:45A2) with proc_1327 (0AB6:1944-1962), prints the year as text and tests DS:03A8 = 1999 and DS:469E (0AB6:1965-198A); the rest of the body is DC9's. Ca (dc1); name from dc9.notes.md new_year_screen; listing retf; other names: dc1:YearChartsScreen?
+0AB6:1C3A	U0AB6.TitleAndRegistration	procedure; no arguments; call site 0000:5B29; body not read (dc4); name from dc9.notes.md title_and_registration; listing retf; other names: dc4:Intro.Part3?
+0DB6:0000	U0DB6.SetCursorShape	far, retf 4 (startLine, endLine: Byte); INT 10h AH=1 via U13F2.Intr, 0DB6:0026; 0DB6:000E-0026 (dc10); listing retf 4
+0DB6:0031	U0DB6.HideCursor	far (); calls 0000 with ($20, 0), 0DB6:003B-0042; far-call target (dc10); listing retf; other names: dc4:UI.HideCursor?
+0DB6:0049	U0DB6.ShowCursor	far (); calls 0000 with (6, 7), 0DB6:0053-005A; far-call target (dc10); listing retf; other names: dc4:UI.ShowCursor?
+0DB6:0061	U0DB6.ReadInt	far (): Integer; ReadLn + ValLong loop, 0DB6:0096-00DF (dc10); listing retf
+0DB6:00E9	U0DB6.ReadIntInRange	far (min, max: Integer): Integer; loop on 0061, 0DB6:0107-013F; far-call target (dc10); listing retf 4; other names: dc11:ReadInt
+0DB6:0153	U0DB6.FileExists	far, retf 4 (name: string): Boolean; Assign/Reset/Close/IOResult, 0DB6:0182-01AE (dc10); listing retf 4
+0DB6:01BC	U0DB6.Beep	far (); Write(#7), 0DB6:01CB-01D6 (dc10); listing retf
+0DB6:01E4	U0DB6.ReadKeyExt	function: Byte; waits for a key; plain key = its code, extended key = scan code + $80 (Up $C8, Down $D0, Left $CB, Right $CD); never returns 0; 0DB6:01E4-0233: loops on Crt.ReadKey, a result of 0 then a second Crt.ReadKey (0DB6:0200), +0x80, retf with no args; 2 calls in range, 0000:2BA1, 0000:37C5 (dc3); listing retf; other names: dc11:ReadKey dc2:ReadKeyCode dc4:UI.GetKey dc9:read_key
+0DB6:0234	U0DB6.ReadReal	far (): Real; ReadLn + ValReal loop, 0DB6:0269-02B4 (dc10); listing retf
+0DB6:02D8	U0DB6.ReadRealInRange	function ReadRealInRange(min, max: Real): Real; retf 0Ch (dc3 names it ReadReal; 0DB6:0234 is the unranged ReadReal); loop on 0234 with RealCmp, 0DB6:0315-0376; far-call target (dc10); listing retf 0xc; other names: dc11:ReadReal dc3:ReadReal dc4:UI.AskReal
+0DB6:03A1	U0DB6.IsColorAdapter	far (): Boolean; INT 11h equipment word, (AL and $1F) < $10, 0DB6:03B7-03D2; far-call target (dc10); listing retf; other names: dc12:IsColorDisplay dc4:UI.IsColorDisplay? dc8:IsColorAdapter?
+0DB6:03DC	U0DB6.CellIndex	far (col, row: Word): Word; (row-1)*80+col, 0DB6:03EA-03F6; far-call target (dc10); listing retf 4; other names: dc12:Cell dc8:ScreenCellIndex
+0DB6:0402	U0DB6.ShadeCell	far, retf 4 (col, row: Byte); attribute byte of a cell, 0DB6:042D, 0DB6:044D (dc10); listing retf 4
+0DB6:0458	U0DB6.WriteAt	procedure(x, y: Byte; s: string): GotoXY(x, y) then Write(s) on Output; 0DB6:0458-04A8: copies s, Crt.GotoXY([bp+0xc],[bp+0xa]), WriteString to DS:49FE, retf 8; calls 0000:2B7C, 0000:2C44 (dc3); listing retf 8; other names: dc11:PutAt dc2:PrintAt dc4:UI.WriteAt dc7:PutTextAt dc9:write_at
+0DB6:04AB	U0DB6.DrawFrame	far, retf 8 (x1, y1, x2, y2: Byte); box outline from DS:0178 table, 0DB6:04C8-065D (dc10); listing retf 8
+0DB6:0662	U0DB6.DrawWindow	procedure DrawWindow(x1, y1, x2, y2: Byte; title: string); retf 0Ch; settled from the pushes at 0000:1A63..1A7D (1, 1, 50h, 17h, then the title) and 0DB6:0696, where the FIRST pushed byte is divided by 4 for the colour when DS:4699 is set; dc3 (color, a, b, c) and dc5 (a, b, c, d) are wrong, dc7/dc9/dc12 right; 0DB6:0662: Window(x1..y2), frame and title; callers 0DB6:229D, 34ed, 3558, 3a22 (dc11); other names: dc10:DrawWindowBox dc12:DrawTitledWindow dc3:Frame? dc4:UI.Frame dc5:OpenPanel? dc7:DrawBox dc8:DrawBox? dc9:titled_box
+0DB6:084D	U0DB6.SaveWindowState	far, retf 0Ch (var max, min, attr: Word); copies DS:48F4, DS:48F2, DS:48F0, 0DB6:0857-0871 (dc10); listing retf 0xc
+0DB6:087A	U0DB6.RestoreWindowState	far, retf 6 (max, min, attr: Word); Window(...) and TextAttr, 0DB6:0884-08A8 (dc10); listing retf 6
+0DB6:08B1	U0DB6.CenterMessageBox	near, nested in 0909, ret 2; geometry of the message box, 0DB6:08BF-08FE (dc10); listing ret 2
+0DB6:0909	U0DB6.MessageBox	function(title, text: string): Byte; saves the screen (4000 bytes B800/B000), shows a modal box, waits for a key, returns it; 0DB6:0909: copies both strings (maxlen 255), drains the keyboard with KeyPressed/proc_01e4, saves video memory (MoveNoOverlap $FA0 bytes); 12 calls in range, result always stored to DS:1D0F. Head read only (dc3); listing retf 8; other names: dc1:Msg dc2:ShowMessage dc3:MsgBox dc4:UI.Msg dc5:Msg dc6:Msg? dc7:Msg dc9:message_box
+0DB6:0B1E	U0DB6.FormatMoney	function FormatMoney(r: Real; flag: Byte): string; retf 8 at 0DB6:0F66: Real 6 bytes + Byte pushed as a word, the result string pointer is pushed first by the caller and left on the stack; a function, not a procedure (dc7 right; dc6 retf 0Ch and dc2/dc3/dc4/dc12 procedure forms wrong); dc12 AmountFlag order (var s first) is the pointer the caller pushes; 0DB6:0B1E: StrReal of |r| plus sign handling; arg order from 0DB6:2A06-2A16 (result ptr, real, byte 1); the meaning of flag is DC10's (dc11); other names: dc10:FormatGrobl dc12:FormatAmount dc1:MoneyStr dc3:FormatMoney? dc4:UI.FormatReal dc5:Money dc6:MoneyToStr? dc7:FormatReal
+0DB6:0F69	U0DB6.PrintStatLine	procedure PrintStatLine(row: Byte; caption: string; value: Real); far, retf 0xc; 0DB6:0F8C-0FCE: TextColor(0); builds caption + proc_0b1e(value,1); PrintAt(37, row, text); callers 0000:1749, 0000:1771, 0000:1799, 0000:17D5 (rows 3..6) (dc2); listing retf 0xc; other names: dc10:WriteAmountAt
+0DB6:0FD1	U0DB6.UpdateCarHouseMarket	far (); fills DS:45E4 and DS:4626 for the current player, 0DB6:0FDF-12E9; far-call target (dc10); F2 (hunt 4): car/house market, DS:4693 = min(Round(BC/20)+6, 11) then raised to player_car/house_rooms (lin 0EB8C..0EBBC); dc1 CreditOffers and dc8 InitPlayerPriceTables names dropped; listing retf; other names: dc10:GenerateQuotes? dc1:CreditOffers? dc8:InitPlayerPriceTables?
+0DB6:12F1	U0DB6.UpdateMarketPrices	far (); random walk of DS:44CE and DS:44D4, 0DB6:12FB-1435; far-call target (dc10); dc10: random walk of land_price [150, 800] and oil_price [15, 60] scaled by month (0DB6:12F1); listing retf; other names: dc10:UpdateMarketTrends? dc1:LandPriceDrift dc8:PerturbBasePrices?
+0DB6:148B	U0DB6.NextPlayer	procedure NextPlayer;  far, no args; Checks DS:04DD[1..DS:4694] (bankruptcy flags, 0DB6:14AB-14D8). If all are bankrupt: with DS:03A0 = 0 shows 'Коммерсант' / 'Увы, Вы обанкротились, прощайте!' (0DB6:14E8-14F6), calls proc_4454 and System.Halt(1) (0DB6:14FA-1500); with DS:03A0 != 0 jumps to 0DB6: (dc1); listing retf; other names: dc10:NextPlayerTurn dc12:AdvanceToNextPlayer dc4:Game.NextTurnOrEnd?
+0DB6:15E3	U0DB6.BrokerRefusal	procedure; MsgBox 'СЭР!'+ refusal text (index = Random(5)+1 into DS:015E+48*i, index 3 adds the player's car name) then MsgBox 'Биржа' / 'К глубокому сожалению мы не можем ВАС обслужить!'; 0DB6:15E3-1678; one call, 0000:36B1 (dc3); listing retf; other names: dc10:BrokerRefusesService dc4:Exchange.RefuseService?
+0DB6:167B	U0DB6.ZeroPad2	far (n: Word): string; two-digit string, 0DB6:169E-16CF; far-call target (dc10); listing retf 2; other names: dc11:Pad2 dc1:TwoDigits
+0DB6:16F0	U0DB6.ZeroPad2Nested	near, nested in 1783, ret 4 (n: Word): string; same as 167b, 0DB6:1713-1744 (dc10); listing ret 4
+0DB6:1783	U0DB6.LoadScoreTable	far (tableNo: Byte); reads Comers<NN>.rec into DS:3D34 or fills defaults, 0DB6:1798-190E; far-call target (dc10); listing retf 2; other names: dc1:LoadYearRecords? dc4:Records.YearFile?
+0DB6:1919	U0DB6.WaitSeconds	far (sec: Byte); Delay(sec*1000) and DS:4552 += sec, 0DB6:1923-1945; far-call target (dc10); listing retf 2; other names: dc11:GamePause dc12:Pause
+0DB6:194F	U0DB6.PlayNote	far (a, b, len: Byte); Sound from DS:1C4E[a]*DS:1C84[b], 0DB6:1968-19BA; far-call target (dc10); listing retf 6; other names: dc9:play_note
+0DB6:19C0	U0DB6.RandomRange1	function (n: Byte): Byte; retf 2; 0DB6:19C0-19E3: Random(n) + 1, so 1..n (dc7); listing retf 2; other names: dc10:RandomRange dc11:RandomFrom1 dc3:RandomIndex dc5:Rnd1 dc6:Roll? dc8:RandomOneBased
+0DB6:19E6	U0DB6.ElapsedPlaySeconds	far (): Longint; GetTime minus DS:4552, 0DB6:1A08-1A67; far-call target (dc10); listing retf; other names: dc11:GameClock dc1:ElapsedSeconds
+0DB6:1A80	U0DB6.FormatHMS	far, retf 4 (secs: Longint): string; HH:MM:SS, 0DB6:1A99-1B29 (dc10); listing retf 4; other names: dc12:FormatSeconds
+0DB6:1B34	U0DB6.ComputeScore	ComputeScore: Word; 0DB6:1B34: from current_player's Real fields (DS:44CE..44D8 etc.) with Ln and Sqr; caller 0DB6:1F38; body is DC10's (dc11); listing retf; other names: dc10:UpdatePlayerScore? dc2:ComputeRating
+0DB6:1EF8	U0DB6.InsertHighScore	procedure InsertHighScore;  far, no args; Builds the current player's play-time text (proc_1a80 on DS:04C6[p]) and score (proc_1b34 -> DS:4876), then searches the 15-record table at DS:3D34 (+0x21 per record, 0DB6:1F55) for the rank and sets DS:03A1 (0DB6:1F5F-1F71). Exact table update not read by DC1 (dc1); dc11.notes.md InsertHighScore; listing retf; other names: dc1:ScoreCurrentPlayer?
+0DB6:225B	U0DB6.Racetrack	procedure; no arguments; 0DB6:225B-2A88: draws the window 'Ипподром' (0DB6:2297, glossary: racetrack, 0DB6:20CE) and runs a horse-race; not read beyond its entry. Called at 05D0:4E03 (dc7); listing retf
+0DB6:34CC	U0DB6.Casino	procedure; no arguments; 0DB6:34CC-3FB1: draws the window 'Казино' (0DB6:34E7), menu 'F1 - Однорукий Джо    F2 - Рулетка  Esc - Выход' (0DB6:34F6); not read beyond its entry. Called at 05D0:4E52 (dc7); listing retf
+0DB6:40CB	U0DB6.ShowHighScores	procedure ShowHighScores(year_number_minus_1: Byte);  far, retf 2; Saves the 80x25 text screen to DS:2CBA (MoveNoOverlap 0xfa0 bytes, 0DB6:40DA-40ED), builds the year number as text (argument+2000 via StrLong, 0DB6:40F2-410A) and the heading 'Лучшие коммерсанты ' (str 0DB6:3FB2). Called at 0000:09C9 with year_number-1. DC12 o (dc1); listing retf 2; other names: dc4:Game.ShowYearScores?
+0DB6:4454	U0DB6.ScreenWipe	far (); outside DC10's range (DC12); called by 148b at 0DB6:14FA before Halt(1); loops proc_43ed over the screen with Delay and Sound (0DB6:4454-4598) (dc10); dc12.notes.md: library, screen wipe on cells with Sound and Delay; listing retf; other names: dc10:ScreenWipeEffect? dc4:UI.Pause?
+0DB6:4796	U0DB6.Bankruptcy	procedure Bankruptcy; far, no args; 0DB6:479C-49C0: shows "Банкрот!", "Простите, но Вы прогорели!...", "Судебный исполнитель", "Акт на продажу имущества"; callers 0000:14EE, 0000:19FC after cash < 0; game routine (bankruptcy) -- unclassified, DC12 (dc2); listing retf; other names: dc5:Bankrupt
+0DB6:5488	U0DB6.OpenMusicFile	procedure; if proc_0153('Comcase.cmr' {0DB6:5470}) then FileAssign(DS:3C5A, 'comcase.cmr' {0DB6:547C}); FileReset; DS:46A1 := 1 else DS:46A1 := 0; 0DB6:5492-54C8; ? file purpose, contract is DC10-DC12's (dc8); dc12.notes.md OpenMusicFile (COMCASE.CMR); listing retf; other names: dc8:OpenCaseFile?
+0DB6:54D3	U0DB6.PlayMusicStep	PlayComcaseNote; far, no args; reads the next record from the file variable at DS:3C5A (FileEof/FileRead 0DB6:54E7..0DB6:54FF, reopened at EOF 0DB6:5513..0DB6:551E), derives DS:3CDA..3CDD, then plays one note with Crt.Sound (0DB6:564C) and Crt.NoSound (0DB6:576B); cycles DS:4696 while DS:469C is se (dc5); dc12.notes.md PlayMusicStep; listing retf; other names: dc5:PlayComcaseNote dc8:ReadNextCaseRecord?
+0DB6:57AE	U0DB6.ShowAuthorCredits	procedure; no arguments; call site 0000:5C11 when Enter is pressed in the "(c) 1991, Rada Ltd." box; body not read (dc4); dc12.notes.md ShowAuthorCredits; listing retf; other names: dc4:Game.AboutDetail?
+0DB6:5AAB	U0DB6.FillWindow	procedure FillWindow(ch: Byte); far, retf 2; 0DB6:5AB1-5B3B: loops over the current window (DS:48F2..48F5 + 1) and stores ch via proc_03dc into B800 video memory; caller 0000:1A85 passes 0xb1 (dc2); listing retf 2
+0DB6:61CC	U0DB6.ShowToolkitAdvert	procedure; no arguments; call site 0000:5CD9 between two 0DB6:4454 calls; body (0DB6:61D1-61FC) sets window, colours and ClrScr (dc4); dc12.notes.md: advert of the SoftMaker Tools toolkit (library); listing retf; other names: dc4:Game.FinalScreen?

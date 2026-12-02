@@ -1,0 +1,41 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+# DS:OFFS	proposed_name	type	evidence (addresses SSSS:OOOO, R13)
+DS:03A2	weekday	Byte (1..7, 7 = Sunday)	cmp = 7 then 'Сегодня Воскресенье!' at 0000:35F3-360C
+DS:03A6	month	Word (1..12; low byte used as for-bound)	for 1..low byte prints price history 0000:343A-3492; indexes history arrays 0000:3A00,0000:3E9A; header loop 1..12 at 0000:33D4
+DS:03BD	treatment_left?	array[p] of Byte (hospital turns left?)	[p]>0 -> MAIN.proc_1d0d 'Доктор: Из больницы не выходить!' at 0000:2B34, 0000:35E6
+DS:03F2	land_bought?	array[p] of Real48, DS:03F2+6*p	+= trade_qty on land purchase 0000:3BEE-3C28; role beyond that unknown (Open question Q5)
+DS:0410	oil_bought?	array[p] of Real48, DS:0410+6*p	+= trade_qty on oil purchase 0000:4088-40C2; role beyond that unknown (Q5)
+DS:046A	land_net_spend?	array[p] of Real48, DS:046A+6*p	-= land cost on purchase 0000:3C3B-3C72; mirror of DS:0488 for oil (Q5)
+DS:0488	oil_net_spend?	array[p] of Real48, DS:0488+6*p	-= oil cost on purchase 0000:40F4-4125 (Q5)
+DS:14FE	closed_excuse	array[1..10] of String[45], DS:14FE+46*i	'У нас '+entry at 0000:36F6; entries 152c.. e.g. 'санитарный день', 'ремонт '; index from U0DB6.proc_19c0(10)
+DS:1705	car_name	array[1..11] of String[12], DS:16F8+13*i	printed in the market list 0000:2A53, drawn at cursor 0000:2B6F; entry 1 at 1705 'ЛуАЗ-969', entry 11 at 1787 'Роллс-Ройс'
+DS:1D0F	last_key	Byte	every ReadKeyExt/MsgBox result is stored here (0000:2BA6, 0000:2C90, 0000:3003, 0000:37CA ...)
+DS:3FF3	car_broken	array[car] of Byte, DS:3FF3+car	non-zero -> 'Эта машина сломана!' at 0000:2C7A; tested for owned car at 0000:3799
+DS:448C	trade_qty	Real48 (scratch)	result of U0DB6.proc_02d8 (ReadReal) at 0000:382C, 0000:3CBB; used as quantity in 0000:384E-4125
+DS:44BC	trade_threshold	Real48 (scratch)	panic threshold / panic price factor, written 0000:391B, 0000:3E3B, read 0000:3931, 0000:3DC0
+DS:44C2	car_value	Real48 (current player's car value)	added back to money on trade-in 0000:2CB1; set to new car price 0000:2D7C; basis of premium 0000:2F34
+DS:44C8	house_value	Real48 (current player's house value)	same pattern as DS:44C2 for houses: 0000:2E08, 0000:2EBC, 0000:3022
+DS:44CE	land_price	Real48 (price per acre)	shown 'Z. Земля - ' 0000:355A; cost = price*trade_qty 0000:3837; stored to history 0000:3A00
+DS:44D4	oil_price_bc	array[0..5] of Real48; [0] = oil price per barrel, [1..5] = player BC	[0] shown 'N. Нефть - ' 0000:359E; cost = price*trade_qty 0000:3CC6; [p] read at 0000:3619 (dress-code test, BC of the player; Q1 closed by MAIN 0000:1929/194F)
+DS:44F2	money	array[p] of Real48, DS:44F2+6*p	read/written by every purchase: 0000:2CA5, 0000:3872, 0000:3B5D; compared with 0.0 at 0000:3174 -> bankruptcy
+DS:4510	land_acres	array[p] of Real48, DS:4510+6*p	+= trade_qty on land purchase 0000:3BA1-3BDB
+DS:452E	oil_barrels	array[p] of Real48, DS:452E+6*p	+= trade_qty on oil purchase 0000:403B-4075
+DS:455A	oil_price_hist	array[month] of Real48, DS:4554+6*m	row 2 of the table 0000:34E7; panic price stored 0000:3EA6, 0000:3FBA
+DS:45A2	land_price_hist	array[month] of Real48, DS:459C+6*m	row 1 of the table 0000:3464; panic price stored 0000:3A0C, 0000:3B20
+DS:45E4	car_price	array[1..n] of Real48, DS:45E4+6*i	market list 0000:2A7B; affordability 0000:2CD7; also rewritten at 0000:1BFC by MAIN.proc_1b21 (outside range, DC1): value/(Random*16+4)
+DS:4626	house_price	array[1..n] of Real48 (price of an i-room house), DS:4626+6*i	market list 0000:2ACD; affordability 0000:2E33
+DS:468C	loop_i	Byte (global loop counter)	for-loop variable of the table and list loops: 0000:2A1B, 0000:33D4, 0000:3447, 0000:34CA
+DS:468F	prev_col	Byte (scratch)	cursor column before the key press, 0000:2B98; read 0000:2C0A
+DS:4690	prev_row	Byte (scratch)	cursor row before the key press, 0000:2B9E; read 0000:2C01
+DS:4691	car_insurance_pct?	Byte	Round(100*premium/value + 70) at 0000:2FC0; not read inside DC3's range (Q6)
+DS:4692	house_insurance_pct?	Byte	same for houses, 0000:30AE; not read in range (Q6)
+DS:4693	catalogue_size	Byte (number of cars = number of house types)	bound of the market list 0000:2A0B; window height 0000:299E; cursor limit 0000:2BC4
+DS:4695	current_player	Byte (player index; 51 uses in range)	index of every per-player array: 0000:2B2D, 0000:2C96, 0000:3872 ...
+DS:4697	car_insured?	Byte (0/1)	1 if key in ['1','Y'] after the car insurance offer, 0000:301C; tested 0000:3114 (Q3)
+DS:4698	house_insured?	Byte (0/1)	same for house insurance, 0000:310A; tested 0000:310D (Q3)
+DS:469B	exchange_closed_this_month	Byte (0/1)	set to 1 by MAIN.proc_31b5 (0000:31D1) and by the closed-exchange message (0000:3721); tested 0000:36CE; cleared only at 0000:0939 (month rollover, outside range)
+DS:46A2	text_scratch	string[80] scratch	System.StrReal target for the panic factor 0000:39C0, 0000:3E5A; concatenated into the broker message 0000:3A2D
+DS:47EA	msg_text	string[80] scratch	'У нас '+excuse stored here 0000:3701, shown by MsgBox 0000:3714
+DS:4878	car_owned	array[p] of Byte (car number, 0 = none)	written 0000:2D01; tested 0000:3730, 0000:3799; indexes car_price/car_broken
+DS:487E	house_owned	array[p] of Byte (house type number)	written 0000:2DE9 (before the affordability test, Q4)
+DS:49FE	Output	Text (System Output file)	target of every Write/WriteLn in the range (0000:29CB ...); see re/decomp/rtl.md System.Init

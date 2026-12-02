@@ -1,0 +1,168 @@
+# dump	keys	field	value	line
+10	10	date	1-Jan-2000	screens/10.txt:5
+10	10	weekday	Суббота	screens/10.txt:6
+10	10	account	48766	screens/10.txt:5
+10	10	BC	16	screens/10.txt:14
+10	10	player_money[1]	900000007e3e	mem DS:44F8
+10	10	oil_price_bc[1]	841b68603d78	mem DS:44DA
+10	10	player_oil[1]	880000000053	mem DS:4534
+10	10	player_land[1]	860000000070	mem DS:4516
+10	10	hospital_days_left[1]	00	mem DS:03BE
+10	10	date	060101000100d007	mem DS:03A2
+10	10	lent_total[1]	000000000000	mem DS:4000
+18	18	str_0000_1dc7	Банк Ivanov & Co.	screens/18.txt:11
+18	18	player_money[1]	900000007e3e	mem DS:44F8
+18	18	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+18	18	player_oil[1]	880000000053	mem DS:4534
+18	18	player_land[1]	860000000070	mem DS:4516
+18	18	hospital_days_left[1]	00	mem DS:03BE
+18	18	date	010103000100d007	mem DS:03A2
+18	18	lent_total[1]	000000000000	mem DS:4000
+19	19	str_0000_1e6b	Вы хотите	screens/19.txt:15
+19	19	str_0000_1e75	взять [1] или дать [0] деньги под проценты?	screens/19.txt:17
+19	19	player_money[1]	900000007e3e	mem DS:44F8
+19	19	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+19	19	player_oil[1]	880000000053	mem DS:4534
+19	19	player_land[1]	860000000070	mem DS:4516
+19	19	hospital_days_left[1]	00	mem DS:03BE
+19	19	date	010103000100d007	mem DS:03A2
+19	19	lent_total[1]	000000000000	mem DS:4000
+20	20	str_0000_1f2d	<empty>	screens/20.txt:18
+20	20	player_money[1]	900000007e3e	mem DS:44F8
+20	20	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+20	20	player_oil[1]	880000000053	mem DS:4534
+20	20	player_land[1]	860000000070	mem DS:4516
+20	20	hospital_days_left[1]	00	mem DS:03BE
+20	20	date	010103000100d007	mem DS:03A2
+20	20	lent_total[1]	000000000000	mem DS:4000
+21	21	str_0000_1f2d	1	screens/21.txt:18
+21	21	player_money[1]	900000007e3e	mem DS:44F8
+21	21	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+21	21	player_oil[1]	880000000053	mem DS:4534
+21	21	player_land[1]	860000000070	mem DS:4516
+21	21	hospital_days_left[1]	00	mem DS:03BE
+21	21	date	010103000100d007	mem DS:03A2
+21	21	lent_total[1]	000000000000	mem DS:4000
+22	22	str_0000_1f2d	10	screens/22.txt:18
+22	22	player_money[1]	900000007e3e	mem DS:44F8
+22	22	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+22	22	player_oil[1]	880000000053	mem DS:4534
+22	22	player_land[1]	860000000070	mem DS:4516
+22	22	hospital_days_left[1]	00	mem DS:03BE
+22	22	date	010103000100d007	mem DS:03A2
+22	22	lent_total[1]	000000000000	mem DS:4000
+23	23	str_0000_1f2d	100	screens/23.txt:18
+23	23	player_money[1]	900000007e3e	mem DS:44F8
+23	23	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+23	23	player_oil[1]	880000000053	mem DS:4534
+23	23	player_land[1]	860000000070	mem DS:4516
+23	23	hospital_days_left[1]	00	mem DS:03BE
+23	23	date	010103000100d007	mem DS:03A2
+23	23	lent_total[1]	000000000000	mem DS:4000
+24	24	str_0000_1f2d	1000	screens/24.txt:18
+24	24	player_money[1]	900000007e3e	mem DS:44F8
+24	24	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+24	24	player_oil[1]	880000000053	mem DS:4534
+24	24	player_land[1]	860000000070	mem DS:4516
+24	24	hospital_days_left[1]	00	mem DS:03BE
+24	24	date	010103000100d007	mem DS:03A2
+24	24	lent_total[1]	000000000000	mem DS:4000
+25	25	str_0000_1f2d	10000	screens/25.txt:18
+25	25	player_money[1]	900000007e3e	mem DS:44F8
+25	25	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+25	25	player_oil[1]	880000000053	mem DS:4534
+25	25	player_land[1]	860000000070	mem DS:4516
+25	25	hospital_days_left[1]	00	mem DS:03BE
+25	25	date	010103000100d007	mem DS:03A2
+25	25	lent_total[1]	000000000000	mem DS:4000
+26	26	str_0000_1d2d	<empty>	screens/26.txt:19
+26	26	player_money[1]	900000007e3e	mem DS:44F8
+26	26	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+26	26	player_oil[1]	880000000053	mem DS:4534
+26	26	player_land[1]	860000000070	mem DS:4516
+26	26	hospital_days_left[1]	00	mem DS:03BE
+26	26	date	010103000100d007	mem DS:03A2
+26	26	lent_total[1]	000000000000	mem DS:4000
+27	27	str_0000_1d2d	1	screens/27.txt:19
+27	27	player_money[1]	900000007e3e	mem DS:44F8
+27	27	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+27	27	player_oil[1]	880000000053	mem DS:4534
+27	27	player_land[1]	860000000070	mem DS:4516
+27	27	hospital_days_left[1]	00	mem DS:03BE
+27	27	date	010103000100d007	mem DS:03A2
+27	27	lent_total[1]	000000000000	mem DS:4000
+28	28	str_0000_1d2d	11	screens/28.txt:19
+28	28	player_money[1]	900000007e3e	mem DS:44F8
+28	28	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+28	28	player_oil[1]	880000000053	mem DS:4534
+28	28	player_land[1]	860000000070	mem DS:4516
+28	28	hospital_days_left[1]	00	mem DS:03BE
+28	28	date	010103000100d007	mem DS:03A2
+28	28	lent_total[1]	000000000000	mem DS:4000
+38	38	str_05d0_0bd1	Секретарь	screens/38.txt:15
+38	38	str_05d0_1607	Вам звонил гражданин Петренко. Просил срочно позвонить ему!	screens/38.txt:17
+38	38	player_money[1]	900000006e17	mem DS:44F8
+38	38	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+38	38	player_oil[1]	880000000053	mem DS:4534
+38	38	player_land[1]	860000000070	mem DS:4516
+38	38	hospital_days_left[1]	00	mem DS:03BE
+38	38	date	040106000100d007	mem DS:03A2
+38	38	lent_total[1]	8e000000401c	mem DS:4000
+39	39	str_05d0_163e	Телефон	screens/39.txt:14
+39	39	player_money[1]	900000006e17	mem DS:44F8
+39	39	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+39	39	player_oil[1]	880000000053	mem DS:4534
+39	39	player_land[1]	860000000070	mem DS:4516
+39	39	hospital_days_left[1]	00	mem DS:03BE
+39	39	date	040106000100d007	mem DS:03A2
+39	39	lent_total[1]	8e000000401c	mem DS:4000
+46	46	ds_1134	Петренко	screens/46.txt:15
+46	46	str_05d0_16bf	Привет! Можно купить     54 акр. земли по    238 Гроблей	screens/46.txt:17
+46	46	player_money[1]	900000006e17	mem DS:44F8
+46	46	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+46	46	player_oil[1]	880000000053	mem DS:4534
+46	46	player_land[1]	860000000070	mem DS:4516
+46	46	hospital_days_left[1]	00	mem DS:03BE
+46	46	date	040106000100d007	mem DS:03A2
+46	46	lent_total[1]	8e000000401c	mem DS:4000
+47	47	str_05d0_16e5	Это город Монреаль. Ты можешь срочно вылететь?  [1 - Да]	screens/47.txt:17
+47	47	player_money[1]	900000006e17	mem DS:44F8
+47	47	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+47	47	player_oil[1]	880000000053	mem DS:4534
+47	47	player_land[1]	860000000070	mem DS:4516
+47	47	hospital_days_left[1]	00	mem DS:03BE
+47	47	date	040106000100d007	mem DS:03A2
+47	47	lent_total[1]	8e000000401c	mem DS:4000
+119	119	str_05d0_0f01	Программа 120+30	screens/119.txt:15
+119	119	str_05d0_0f12	Обанкротился банк Ivanov & Co.	screens/119.txt:17
+119	119	date	20-Jan-2000	screens/119.txt:5
+119	119	weekday	Четверг	screens/119.txt:6
+119	119	account	38766	screens/119.txt:5
+119	119	BC	16	screens/119.txt:14
+119	119	player_money[1]	900000006e17	mem DS:44F8
+119	119	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+119	119	player_oil[1]	880000000053	mem DS:4534
+119	119	player_land[1]	860000000070	mem DS:4516
+119	119	hospital_days_left[1]	00	mem DS:03BE
+119	119	date	040114000100d007	mem DS:03A2
+119	119	lent_total[1]	8e000000401c	mem DS:4000
+120	120	str_05d0_0f31	Банк Ivanov & Co.	screens/120.txt:15
+120	120	str_05d0_0f43	Мы сможем вернуть лишь   5439 Гроблей	screens/120.txt:17
+120	120	player_money[1]	900000006e17	mem DS:44F8
+120	120	oil_price_bc[1]	844f4a7a987c	mem DS:44DA
+120	120	player_oil[1]	880000000053	mem DS:4534
+120	120	player_land[1]	860000000070	mem DS:4516
+120	120	hospital_days_left[1]	00	mem DS:03BE
+120	120	date	040114000100d007	mem DS:03A2
+120	120	lent_total[1]	8dc01fdbf829	mem DS:4000
+125	125	date	21-Jan-2000	screens/125.txt:5
+125	125	weekday	Пятница	screens/125.txt:6
+125	125	account	44205	screens/125.txt:5
+125	125	BC	16	screens/125.txt:14
+125	125	player_money[1]	90f8631bad2c	mem DS:44F8
+125	125	oil_price_bc[1]	8487876b4a7b	mem DS:44DA
+125	125	player_oil[1]	880000000053	mem DS:4534
+125	125	player_land[1]	860000000070	mem DS:4516
+125	125	hospital_days_left[1]	00	mem DS:03BE
+125	125	date	050115000100d007	mem DS:03A2
+125	125	lent_total[1]	000000000000	mem DS:4000

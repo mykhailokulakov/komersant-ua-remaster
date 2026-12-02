@@ -1,0 +1,13 @@
+# dump	keys	field	value	line
+0	14	date	1-Jan-2000	screens/00.txt:5
+0	14	weekday	Суббота	screens/00.txt:6
+0	14	account	43375	screens/00.txt:5
+0	14	you owe	0	screens/00.txt:6
+0	14	owed to you	0	screens/00.txt:7
+0	14	profit	0	screens/00.txt:8
+0	14	house_fee_rate	8.0%	screens/00.txt:10
+0	14	land_fee_rate	4.0%	screens/00.txt:11
+0	14	credit_rate_percent	9	screens/00.txt:11
+0	14	lent_rate_percent	7	screens/00.txt:12
+0	14	income_tax_rate	3	screens/00.txt:13
+0	14	BC	15	screens/00.txt:14

@@ -1,0 +1,19 @@
+# KOM-185 ST8: restaurant stranger with stolen oil to the court verdict (coordinator Q2); LongInt 123456ea; str_05d0_13f8 on 6-3-2000 after 358 keys; the script ends at the next day's first panel (363 keys)
+seed ea563412
+clock vclock
+feed
+memdump DS:44F8 6 cash
+memdump DS:44DA 6 bc
+memdump DS:4534 6 oil
+memdump DS:4516 6 land
+memdump DS:03BE 1 hosp
+memdump DS:03A2 8 date
+memdump DS:03AA 6 offerprice
+memdump DS:03DA 6 offerbarrels
+memdump DS:4492 6 dealcost
+memdump DS:04EA 1 stolen
+memdump DS:03D0 2 oiltimer
+memdump DS:03C6 2 courttimer
+memdump DS:04E4 1 courtcase
+final final.txt
+keys enter 2 enter 1 enter a enter space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space 1 space space 1 space space space space space space space space space space space space space space space space space space space space space space space space space space space space 1 space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space space

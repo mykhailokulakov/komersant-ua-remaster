@@ -1,0 +1,5 @@
+[package]
+name = "printable"
+version = "0.1.0"
+edition = "2021"
+description = "Shows external text on a terminal with control bytes visible, never raw (KOM-90 F3, KOM-63 F4; docs/architecture.md section 6)"

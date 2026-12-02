@@ -1,0 +1,10 @@
+# dump	keys	field	value	line
+0	12	date	1-Jan-2000	screens/00.txt:5
+0	12	weekday	Суббота	screens/00.txt:6
+0	12	account	43375	screens/00.txt:5
+0	12	you owe	0	screens/00.txt:6
+0	12	owed to you	0	screens/00.txt:7
+0	12	profit	0	screens/00.txt:8
+0	12	house_fee_rate	8.0%	screens/00.txt:10
+0	12	bank	Банк Ivanov & Co.	screens/00.txt:11
+0	12	str_0000_1e29	1-го числа мы не работаем с клиентами!	screens/00.txt:17

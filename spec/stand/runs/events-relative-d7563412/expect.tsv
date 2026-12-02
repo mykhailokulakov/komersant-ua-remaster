@@ -1,0 +1,41 @@
+# dump	keys	field	value	line
+10	10	date	1-Jan-2000	screens/10.txt:5
+10	10	weekday	Суббота	screens/10.txt:6
+10	10	account	46204	screens/10.txt:5
+10	10	BC	16	screens/10.txt:14
+10	10	player_money[1]	900000007c34	mem DS:44F8
+10	10	oil_price_bc[1]	84cca9fcee7e	mem DS:44DA
+10	10	player_oil[1]	89000000000d	mem DS:4534
+10	10	player_land[1]	87000000003c	mem DS:4516
+10	10	hospital_days_left[1]	00	mem DS:03BE
+10	10	date	060101000100d007	mem DS:03A2
+44	44	str_05d0_0e5b	Инюрколлегия	screens/44.txt:15
+44	44	str_05d0_0e68	С прискорбием сообщаем, что у Вас умерла бабушка	screens/44.txt:17
+44	44	player_money[1]	900000007c34	mem DS:44F8
+44	44	oil_price_bc[1]	857fd60d3600	mem DS:44DA
+44	44	player_oil[1]	89000000000d	mem DS:4534
+44	44	player_land[1]	87000000003c	mem DS:4516
+44	44	hospital_days_left[1]	00	mem DS:03BE
+44	44	date	060108000100d007	mem DS:03A2
+45	45	str_05d0_0e8f	Завещание	screens/45.txt:15
+45	45	str_05d0_0e99	Вы получили наследство  69755 Гроблей	screens/45.txt:17
+45	45	date	8-Jan-2000	screens/45.txt:5
+45	45	weekday	Суббота	screens/45.txt:6
+45	45	account	46204	screens/45.txt:5
+45	45	BC	16	screens/45.txt:14
+45	45	player_money[1]	9196d5a67b62	mem DS:44F8
+45	45	oil_price_bc[1]	857fd60d3600	mem DS:44DA
+45	45	player_oil[1]	89000000000d	mem DS:4534
+45	45	player_land[1]	87000000003c	mem DS:4516
+45	45	hospital_days_left[1]	00	mem DS:03BE
+45	45	date	060108000100d007	mem DS:03A2
+49	49	date	9-Jan-2000	screens/49.txt:5
+49	49	weekday	ВОСКРЕСЕНЬЕ	screens/49.txt:6
+49	49	account	115959	screens/49.txt:5
+49	49	BC	17	screens/49.txt:14
+49	49	player_money[1]	9196d5a67b62	mem DS:44F8
+49	49	oil_price_bc[1]	851181f6df07	mem DS:44DA
+49	49	player_oil[1]	89000000000d	mem DS:4534
+49	49	player_land[1]	87000000003c	mem DS:4516
+49	49	hospital_days_left[1]	00	mem DS:03BE
+49	49	date	070109000100d007	mem DS:03A2

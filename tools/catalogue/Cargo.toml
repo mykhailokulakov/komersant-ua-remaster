@@ -1,0 +1,9 @@
+[package]
+name = "catalogue"
+version = "0.1.0"
+edition = "2021"
+description = "Extracts every user-visible string referenced by the original's code into the translation catalogue (standards S6)"
+
+[dependencies]
+printable = { path = "../printable" }
+encoding_rs = "0.8"

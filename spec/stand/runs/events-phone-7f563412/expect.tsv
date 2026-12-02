@@ -1,0 +1,79 @@
+# dump	keys	field	value	line
+11	11	date	1-Jan-2000	screens/11.txt:5
+11	11	weekday	Суббота	screens/11.txt:6
+11	11	account	52282	screens/11.txt:5
+11	11	BC	15	screens/11.txt:14
+11	11	player_money[1]	900000003a4c	mem DS:44F8
+11	11	oil_price_bc[1]	843d65345d76	mem DS:44DA
+11	11	player_oil[1]	88000000006b	mem DS:4534
+11	11	player_land[1]	87000000000c	mem DS:4516
+11	11	hospital_days_left[1]	00	mem DS:03BE
+11	11	date	060101000100d007	mem DS:03A2
+55	55	str_05d0_0bd1	Секретарь	screens/55.txt:15
+55	55	str_05d0_1607	Вам звонил товарищ Иванопуло. Просил срочно позвонить ему!	screens/55.txt:17
+55	55	player_money[1]	900000003a4c	mem DS:44F8
+55	55	oil_price_bc[1]	844ae1e44b78	mem DS:44DA
+55	55	player_oil[1]	88000000006b	mem DS:4534
+55	55	player_land[1]	87000000000c	mem DS:4516
+55	55	hospital_days_left[1]	00	mem DS:03BE
+55	55	date	01010a000100d007	mem DS:03A2
+56	56	str_05d0_163e	Телефон	screens/56.txt:14
+56	56	player_money[1]	900000003a4c	mem DS:44F8
+56	56	oil_price_bc[1]	844ae1e44b78	mem DS:44DA
+56	56	player_oil[1]	88000000006b	mem DS:4534
+56	56	player_land[1]	87000000000c	mem DS:4516
+56	56	hospital_days_left[1]	00	mem DS:03BE
+56	56	date	01010a000100d007	mem DS:03A2
+63	63	ds_10e0	Иванопуло	screens/63.txt:15
+63	63	str_05d0_16bf	Привет! Можно купить    111 акр. земли по    128 Гроблей	screens/63.txt:17
+63	63	player_money[1]	900000003a4c	mem DS:44F8
+63	63	oil_price_bc[1]	844ae1e44b78	mem DS:44DA
+63	63	player_oil[1]	88000000006b	mem DS:4534
+63	63	player_land[1]	87000000000c	mem DS:4516
+63	63	hospital_days_left[1]	00	mem DS:03BE
+63	63	date	01010a000100d007	mem DS:03A2
+64	64	str_05d0_16e5	Это город Ереван. Ты можешь срочно вылететь?  [1 - Да]	screens/64.txt:17
+64	64	player_money[1]	900000003a4c	mem DS:44F8
+64	64	oil_price_bc[1]	844ae1e44b78	mem DS:44DA
+64	64	player_oil[1]	88000000006b	mem DS:4534
+64	64	player_land[1]	87000000000c	mem DS:4516
+64	64	hospital_days_left[1]	00	mem DS:03BE
+64	64	date	01010a000100d007	mem DS:03A2
+65	65	str_05d0_0bd1	Секретарь	screens/65.txt:15
+65	65	str_05d0_1717	Билет на самолет стоил    936 Гроблей	screens/65.txt:17
+65	65	player_money[1]	905d35279248	mem DS:44F8
+65	65	oil_price_bc[1]	844ae1e44b78	mem DS:44DA
+65	65	player_oil[1]	88000000006b	mem DS:4534
+65	65	player_land[1]	87000000000c	mem DS:4516
+65	65	hospital_days_left[1]	00	mem DS:03BE
+65	65	date	01010a000100d007	mem DS:03A2
+66	66	ds_10e0	Иванопуло	screens/66.txt:15
+66	66	str_05d0_18da	Поздравляю с удачной сделкой!	screens/66.txt:17
+66	66	date	10-Jan-2000	screens/66.txt:5
+66	66	weekday	Понедельник	screens/66.txt:6
+66	66	account	52282	screens/66.txt:5
+66	66	BC	16	screens/66.txt:14
+66	66	player_money[1]	905d35279248	mem DS:44F8
+66	66	oil_price_bc[1]	844ae1e44b78	mem DS:44DA
+66	66	player_oil[1]	88000000006b	mem DS:4534
+66	66	player_land[1]	87000000000c	mem DS:4516
+66	66	hospital_days_left[1]	00	mem DS:03BE
+66	66	date	01010a000100d007	mem DS:03A2
+67	67	str_05d0_0bd1	Секретарь	screens/67.txt:15
+67	67	str_05d0_1873	Билет на самолет обратно стоил   1816 Гроблей	screens/67.txt:17
+67	67	player_money[1]	903a98a8b202	mem DS:44F8
+67	67	oil_price_bc[1]	844ae1e44b78	mem DS:44DA
+67	67	player_oil[1]	88000000006b	mem DS:4534
+67	67	player_land[1]	88356b6e3635	mem DS:4516
+67	67	hospital_days_left[1]	00	mem DS:03BE
+67	67	date	01010a000100d007	mem DS:03A2
+71	71	date	11-Jan-2000	screens/71.txt:5
+71	71	weekday	Вторник	screens/71.txt:6
+71	71	account	33459	screens/71.txt:5
+71	71	BC	16	screens/71.txt:14
+71	71	player_money[1]	903a98a8b202	mem DS:44F8
+71	71	oil_price_bc[1]	84f6963e067c	mem DS:44DA
+71	71	player_oil[1]	88000000006b	mem DS:4534
+71	71	player_land[1]	88356b6e3635	mem DS:4516
+71	71	hospital_days_left[1]	00	mem DS:03BE
+71	71	date	02010b000100d007	mem DS:03A2

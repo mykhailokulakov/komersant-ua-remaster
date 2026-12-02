@@ -1,0 +1,214 @@
+# dump	keys	field	value	line
+10	10	date	1-Jan-2000	screens/10.txt:5
+10	10	weekday	Суббота	screens/10.txt:6
+10	10	account	62411	screens/10.txt:5
+10	10	BC	16	screens/10.txt:14
+10	10	player_money[1]	90000000cb73	mem DS:44F8
+10	10	oil_price_bc[1]	8507cc554201	mem DS:44DA
+10	10	player_oil[1]	890000008002	mem DS:4534
+10	10	player_land[1]	870000000018	mem DS:4516
+10	10	hospital_days_left[1]	00	mem DS:03BE
+10	10	date	060101000100d007	mem DS:03A2
+10	10	amount	000000000000	mem DS:448C
+10	10	play_time_origin	c3a80000	mem DS:4552
+49	49	str_0db6_3204	Казино	screens/49.txt:5
+49	49	str_0db6_320b	F1 - Однорукий Джо    F2 - Рулетка  Esc - Выход	screens/49.txt:6
+49	49	player_money[1]	90000000cb73	mem DS:44F8
+49	49	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+49	49	player_oil[1]	890000008002	mem DS:4534
+49	49	player_land[1]	870000000018	mem DS:4516
+49	49	hospital_days_left[1]	00	mem DS:03BE
+49	49	date	070109000100d007	mem DS:03A2
+49	49	amount	000000000000	mem DS:448C
+49	49	play_time_origin	c3a80000	mem DS:4552
+50	50	str_0db6_3321	Рулетка	screens/50.txt:7
+50	50	str_0db6_33e5	Вы ставите на	screens/50.txt:14
+50	50	str_0db6_2ee9	62411 Гробль	screens/50.txt:17
+50	50	player_money[1]	90000000cb73	mem DS:44F8
+50	50	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+50	50	player_oil[1]	890000008002	mem DS:4534
+50	50	player_land[1]	870000000018	mem DS:4516
+50	50	hospital_days_left[1]	00	mem DS:03BE
+50	50	date	070109000100d007	mem DS:03A2
+50	50	amount	000000000000	mem DS:448C
+50	50	play_time_origin	c3a80000	mem DS:4552
+51	51	str_0db6_33e5	Вы ставите на  цвет -	screens/51.txt:14
+51	51	player_money[1]	90000000cb73	mem DS:44F8
+51	51	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+51	51	player_oil[1]	890000008002	mem DS:4534
+51	51	player_land[1]	870000000018	mem DS:4516
+51	51	hospital_days_left[1]	00	mem DS:03BE
+51	51	date	070109000100d007	mem DS:03A2
+51	51	amount	000000000000	mem DS:448C
+51	51	play_time_origin	c3a80000	mem DS:4552
+52	52	str_0db6_33e5	Вы ставите на  цвет - Черный	screens/52.txt:14
+52	52	str_0db6_2d74	<empty>	screens/52.txt:15
+52	52	player_money[1]	90000000cb73	mem DS:44F8
+52	52	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+52	52	player_oil[1]	890000008002	mem DS:4534
+52	52	player_land[1]	870000000018	mem DS:4516
+52	52	hospital_days_left[1]	00	mem DS:03BE
+52	52	date	070109000100d007	mem DS:03A2
+52	52	amount	000000000000	mem DS:448C
+52	52	play_time_origin	c3a80000	mem DS:4552
+53	53	str_0db6_2d74	1	screens/53.txt:15
+53	53	player_money[1]	90000000cb73	mem DS:44F8
+53	53	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+53	53	player_oil[1]	890000008002	mem DS:4534
+53	53	player_land[1]	870000000018	mem DS:4516
+53	53	hospital_days_left[1]	00	mem DS:03BE
+53	53	date	070109000100d007	mem DS:03A2
+53	53	amount	000000000000	mem DS:448C
+53	53	play_time_origin	c3a80000	mem DS:4552
+54	54	str_0db6_2d74	10	screens/54.txt:15
+54	54	player_money[1]	90000000cb73	mem DS:44F8
+54	54	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+54	54	player_oil[1]	890000008002	mem DS:4534
+54	54	player_land[1]	870000000018	mem DS:4516
+54	54	hospital_days_left[1]	00	mem DS:03BE
+54	54	date	070109000100d007	mem DS:03A2
+54	54	amount	000000000000	mem DS:448C
+54	54	play_time_origin	c3a80000	mem DS:4552
+55	55	str_0db6_33e5	Вы ставите на	screens/55.txt:14
+55	55	str_0db6_2ee9	62401 Гробль	screens/55.txt:17
+55	55	player_money[1]	90000000c173	mem DS:44F8
+55	55	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+55	55	player_oil[1]	890000008002	mem DS:4534
+55	55	player_land[1]	870000000018	mem DS:4516
+55	55	hospital_days_left[1]	00	mem DS:03BE
+55	55	date	070109000100d007	mem DS:03A2
+55	55	amount	840000000020	mem DS:448C
+55	55	play_time_origin	a3a80000	mem DS:4552
+56	56	str_0db6_33e5	Вы ставите на  F2 -	screens/56.txt:14
+56	56	player_money[1]	90000000c173	mem DS:44F8
+56	56	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+56	56	player_oil[1]	890000008002	mem DS:4534
+56	56	player_land[1]	870000000018	mem DS:4516
+56	56	hospital_days_left[1]	00	mem DS:03BE
+56	56	date	070109000100d007	mem DS:03A2
+56	56	amount	840000000020	mem DS:448C
+56	56	play_time_origin	a3a80000	mem DS:4552
+57	57	str_0db6_33e5	Вы ставите на  F2 -  Нечет	screens/57.txt:14
+57	57	str_0db6_2d74	<empty>	screens/57.txt:15
+57	57	player_money[1]	90000000c173	mem DS:44F8
+57	57	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+57	57	player_oil[1]	890000008002	mem DS:4534
+57	57	player_land[1]	870000000018	mem DS:4516
+57	57	hospital_days_left[1]	00	mem DS:03BE
+57	57	date	070109000100d007	mem DS:03A2
+57	57	amount	840000000020	mem DS:448C
+57	57	play_time_origin	a3a80000	mem DS:4552
+58	58	str_0db6_2d74	1	screens/58.txt:15
+58	58	player_money[1]	90000000c173	mem DS:44F8
+58	58	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+58	58	player_oil[1]	890000008002	mem DS:4534
+58	58	player_land[1]	870000000018	mem DS:4516
+58	58	hospital_days_left[1]	00	mem DS:03BE
+58	58	date	070109000100d007	mem DS:03A2
+58	58	amount	840000000020	mem DS:448C
+58	58	play_time_origin	a3a80000	mem DS:4552
+59	59	str_0db6_2d74	10	screens/59.txt:15
+59	59	player_money[1]	90000000c173	mem DS:44F8
+59	59	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+59	59	player_oil[1]	890000008002	mem DS:4534
+59	59	player_land[1]	870000000018	mem DS:4516
+59	59	hospital_days_left[1]	00	mem DS:03BE
+59	59	date	070109000100d007	mem DS:03A2
+59	59	amount	840000000020	mem DS:448C
+59	59	play_time_origin	a3a80000	mem DS:4552
+60	60	str_0db6_33e5	Вы ставите на	screens/60.txt:14
+60	60	str_0db6_2ee9	62391 Гробль	screens/60.txt:17
+60	60	player_money[1]	90000000b773	mem DS:44F8
+60	60	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+60	60	player_oil[1]	890000008002	mem DS:4534
+60	60	player_land[1]	870000000018	mem DS:4516
+60	60	hospital_days_left[1]	00	mem DS:03BE
+60	60	date	070109000100d007	mem DS:03A2
+60	60	amount	840000000020	mem DS:448C
+60	60	play_time_origin	85a80000	mem DS:4552
+61	61	str_0db6_33e5	Вы ставите на Число:	screens/61.txt:14
+61	61	player_money[1]	90000000b773	mem DS:44F8
+61	61	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+61	61	player_oil[1]	890000008002	mem DS:4534
+61	61	player_land[1]	870000000018	mem DS:4516
+61	61	hospital_days_left[1]	00	mem DS:03BE
+61	61	date	070109000100d007	mem DS:03A2
+61	61	amount	840000000020	mem DS:448C
+61	61	play_time_origin	85a80000	mem DS:4552
+62	62	str_0db6_33e5	Вы ставите на Число: 1	screens/62.txt:14
+62	62	player_money[1]	90000000b773	mem DS:44F8
+62	62	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+62	62	player_oil[1]	890000008002	mem DS:4534
+62	62	player_land[1]	870000000018	mem DS:4516
+62	62	hospital_days_left[1]	00	mem DS:03BE
+62	62	date	070109000100d007	mem DS:03A2
+62	62	amount	840000000020	mem DS:448C
+62	62	play_time_origin	85a80000	mem DS:4552
+63	63	str_0db6_33e5	Вы ставите на Число: 17	screens/63.txt:14
+63	63	player_money[1]	90000000b773	mem DS:44F8
+63	63	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+63	63	player_oil[1]	890000008002	mem DS:4534
+63	63	player_land[1]	870000000018	mem DS:4516
+63	63	hospital_days_left[1]	00	mem DS:03BE
+63	63	date	070109000100d007	mem DS:03A2
+63	63	amount	840000000020	mem DS:448C
+63	63	play_time_origin	85a80000	mem DS:4552
+64	64	str_0db6_2d74	<empty>	screens/64.txt:15
+64	64	player_money[1]	90000000b773	mem DS:44F8
+64	64	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+64	64	player_oil[1]	890000008002	mem DS:4534
+64	64	player_land[1]	870000000018	mem DS:4516
+64	64	hospital_days_left[1]	00	mem DS:03BE
+64	64	date	070109000100d007	mem DS:03A2
+64	64	amount	840000000020	mem DS:448C
+64	64	play_time_origin	85a80000	mem DS:4552
+65	65	str_0db6_2d74	1	screens/65.txt:15
+65	65	player_money[1]	90000000b773	mem DS:44F8
+65	65	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+65	65	player_oil[1]	890000008002	mem DS:4534
+65	65	player_land[1]	870000000018	mem DS:4516
+65	65	hospital_days_left[1]	00	mem DS:03BE
+65	65	date	070109000100d007	mem DS:03A2
+65	65	amount	840000000020	mem DS:448C
+65	65	play_time_origin	85a80000	mem DS:4552
+66	66	str_0db6_2d74	10	screens/66.txt:15
+66	66	player_money[1]	90000000b773	mem DS:44F8
+66	66	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+66	66	player_oil[1]	890000008002	mem DS:4534
+66	66	player_land[1]	870000000018	mem DS:4516
+66	66	hospital_days_left[1]	00	mem DS:03BE
+66	66	date	070109000100d007	mem DS:03A2
+66	66	amount	840000000020	mem DS:448C
+66	66	play_time_origin	85a80000	mem DS:4552
+67	67	str_0db6_33e5	Вы ставите на	screens/67.txt:14
+67	67	str_0db6_2ee9	62381 Гробль	screens/67.txt:17
+67	67	player_money[1]	90000000ad73	mem DS:44F8
+67	67	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+67	67	player_oil[1]	890000008002	mem DS:4534
+67	67	player_land[1]	870000000018	mem DS:4516
+67	67	hospital_days_left[1]	00	mem DS:03BE
+67	67	date	070109000100d007	mem DS:03A2
+67	67	amount	840000000020	mem DS:448C
+67	67	play_time_origin	7aa80000	mem DS:4552
+68	68	str_0db6_348c	Крупье	screens/68.txt:15
+68	68	str_0db6_3493	Вы уже уходите? [1 - Да]	screens/68.txt:17
+68	68	player_money[1]	90000000ad73	mem DS:44F8
+68	68	oil_price_bc[1]	85edff5cd101	mem DS:44DA
+68	68	player_oil[1]	890000008002	mem DS:4534
+68	68	player_land[1]	870000000018	mem DS:4516
+68	68	hospital_days_left[1]	00	mem DS:03BE
+68	68	date	070109000100d007	mem DS:03A2
+68	68	amount	840000000020	mem DS:448C
+68	68	play_time_origin	7aa80000	mem DS:4552
+71	71	date	10-Jan-2000	screens/71.txt:5
+71	71	weekday	Понедельник	screens/71.txt:6
+71	71	account	62381	screens/71.txt:5
+71	71	BC	16	screens/71.txt:14
+71	71	player_money[1]	90000000ad73	mem DS:44F8
+71	71	oil_price_bc[1]	85f1936ed001	mem DS:44DA
+71	71	player_oil[1]	890000008002	mem DS:4534
+71	71	player_land[1]	870000000018	mem DS:4516
+71	71	hospital_days_left[1]	00	mem DS:03BE
+71	71	date	01010a000100d007	mem DS:03A2
+71	71	amount	840000000020	mem DS:448C
+71	71	play_time_origin	7aa80000	mem DS:4552

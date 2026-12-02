@@ -1,0 +1,32 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+# target	proposed_name	signature	evidence (listing addresses are SSSS:OOOO; "call site" = the use in the DC4 range)
+0DB6:0031	UI.HideCursor?	procedure; no arguments	0DB6:0031-0048 calls 0DB6:0000 (INT 10h via U13F2.Intr, byte [bp+6]=0x00, [bp+8]=0x20, reads as AH=1 CX=2000h = cursor off); call site 0000:5AC1 first statement of the main body
+0DB6:0049	UI.ShowCursor?	procedure; no arguments	0DB6:0049-0060 same helper with CX=0607h (normal underline cursor); call site 0000:5CE3 just before Halt
+0DB6:01E4	UI.GetKey	function: Byte; waits for a key; an ordinary key returns its ASCII code, an extended key returns its scan code + 0x80 if the scan code is below 0x80, else 0 and the loop reads again	0DB6:01E4-0233 (loops on Crt.ReadKey, 0DB6:0208 cmp 7Fh, 0DB6:0219 add 80h); call sites 0000:460F, 0000:573C, 0000:59A6, 0000:5B6C; confirms F10 = scan 44h = 0xC4
+0DB6:02D8	UI.AskReal	function(lo, hi: Real): Real; reads a number at the cursor and returns it (dx:bx:ax); the pair is pushed lo first (1.0) then hi	call sites 0000:48F1, 04d05: pushes Real(1.0) then the upper bound, result stored at DS:448C; the body calls Crt.WhereX/WhereY and RealCmp (0DB6:02DE-0315); the range check behaviour (reject, clamp or retry) is not read here
+0DB6:03A1	UI.IsColorDisplay?	function: Boolean (AL)	0DB6:03A1-03D2: Intr(0x11), (AL and 1Fh) < 10h gives true; call sites 0000:57C8, 0000:58DE, 0000:5ADF choose video segment B800 when true, B000 when false
+0DB6:0458	UI.WriteAt	procedure(col, row: Byte; text: string)	call sites 0000:5956, 0000:596E push 28,10,text / 32,12,text; body (0DB6:045E-0483) StrStore then Crt.GotoXY; a centred or plain write is not read here
+0DB6:0662	UI.Frame	procedure(x1, y1, x2, y2: Byte; title: string)	call sites 0000:43B9 (10,8,70,20) and 0000:52B4 (8,9,72,19); body (0DB6:0668-0691) StrStore then Crt.Window; how the box is drawn is not read here
+0DB6:0909	UI.Msg	function(title, text: string): Byte; message box, returns the key pressed	call sites 0000:493E, 0000:4A13, 0000:4AF0, 0000:4B02, 0000:5C02, 0000:5C57 etc.; result stored to DS:1D0F and tested with the sets {1,Y} (0000:4B0A) and CR (0000:5C0A); body 0DB6:090F-0940 uses StrStore and Crt.KeyPressed
+0DB6:0B1E	UI.FormatReal	function(r: Real; money: Byte): string (result through the first pushed string pointer)	call sites 0000:4474 (money=1), 0000:4557 (0), 0000:560E (0), 0000:5672 (1); output is a number string shown in a column; money=1 for prices and results, 0 for acres and barrels; formatting rules are not read here
+0DB6:148B	Game.NextTurnOrEnd?	procedure; no arguments; loops 1..DS:4694 over player_quit, may change cur_player DS:4695 and DS:03A0	0DB6:148E-15A5: if all players have quit and DS:03A0=0: message "Увы, Вы обанкротились, прощайте!" and Halt(1); if all quit and DS:03A0<>0: returns; else DS:03A0:=0, cur_player moves to the next player not quit (wraps to 1, 0DB6:151F), "<name>, теперь Ваша очередь" if player_count>1, cash copied to DS:447A; call site 0000:5C9D; the caller compares DS:4695 with DS:468E right after (0000:5CA2-5CA9)
+0DB6:15E3	Exchange.RefuseService?	procedure; no arguments	0DB6:15E3-1678 shows "СЭР!" / "Биржа" / "К глубокому сожалению мы не можем ВАС обслужить!"; call site 0000:47BD when the oil_price_bc[p] check fails (dc4.notes.md)
+0DB6:1783	Records.YearFile?	procedure(yearIndex: Byte)	call site 0000:5773 in the loop 0..year_minus_1999-1 (DS:03A3 = year - 1999, only store 0000:0B01-0B07); body 0DB6:1789-17B7 builds a file name "Comers<n>.rec" from the argument; whether it reads or writes is not read here
+0DB6:40CB	Game.ShowYearScores?	procedure(yearIndex: Byte)	call sites 0000:577C (loop variable over years), 0000:5BAA (F8, year_minus_1999-1); body 0DB6:40D1 uses MoveNoOverlap (screen save)
+0DB6:4454	UI.Pause?	procedure; no arguments	call sites 0000:5CD4 and 0000:5CDE (before and after 0DB6:61CC); body not read
+0DB6:57AE	Game.AboutDetail?	procedure; no arguments	call site 0000:5C11 when Enter is pressed in the "(c) 1991, Rada Ltd." box; body not read
+0DB6:61CC	Game.FinalScreen?	procedure; no arguments	call site 0000:5CD9 between two 0DB6:4454 calls; body (0DB6:61D1-61FC) sets window, colours and ClrScr
+0AB6:084D	Intro.Start?	procedure; no arguments	call site 0000:5B1F; DR-1 F11 d: Randomize runs twice inside it, with Random(10) drawn between (0AB6:0861 and 0AB6:0C42, rtl.md)
+0AB6:0C5C	Intro.Part2?	procedure; no arguments	call site 0000:5B24; body not read
+0AB6:0D4D	Intro.Part4?	procedure; no arguments	call site 0000:5B2E, after 0AB6:1C3A; body not read
+0AB6:1C3A	Intro.Part3?	procedure; no arguments	call site 0000:5B29; body not read
+13F2:00A2	U13F2.GetTime	(var Hour, Minute, Second, Sec100: Word)	already in re/symbols.tsv; call site 0000:585D passes DS:1D10, 1d12, 1d16, 1d18
+0000:1A62	Game.StartOfGameSetup?	procedure (near); no arguments	call site 0000:5B33 once before the main loop; range of DC2 (MAIN 11c9-298b)
+0000:11C9	Game.CalendarTick	procedure (near); no arguments	call site 0000:5B51 each loop pass; DR-1 F11 a (real-time tick); in DC2's range
+0000:1F4C	Game.MenuF1?	procedure (near); no arguments	call site 0000:5B7B on key 0xBB (F1); in DC2's range
+0000:298C	Game.MenuF2?	procedure (near); no arguments	call site 0000:5B85 on key 0xBC (F2); in DC3's range
+0000:33A2	Game.MenuF3?	procedure (near); no arguments	call site 0000:5B8F on key 0xBD (F3); in DC3's range
+0000:1D0D	Game.SickBlocksTrade?	procedure (near); no arguments	call site 0000:4652 when player_sick_days[p] > 0 and the key is N or Z; in DC2's range
+0000:1C73	Game.NeedCarMessage?	procedure(title: string) (near; one cs string pushed, 'Биржи')	call site 0000:46B8 when car_type[p] = 0 on the N/Z path; in DC2's range
+0000:1B21	Game.TripEvent?	procedure (near); no arguments	call site 0000:471F when the 0.01/(n*n+1) draw hits or the car flag DS:3FF3[n] is set; in DC2's range
+0000:31B5	Game.SaleRefused?	procedure (near); no arguments	call sites 0000:4B1A, 0000:4F2E when the player does not answer 1/Y to "Будете продавать?"; in DC3's range

@@ -1,0 +1,217 @@
+# docs/rules/build-process.md § Checks and the glossary check, split into jobs (KOM-315); tools/check_ci.py keeps the two in step.
+# § CI says how the jobs run and what is not run here.
+name: checks
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["tracker/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  # `git status` (komersant's build script, adapter-highscores' tests) must not rewrite the index that build script watches:
+  # a fresh checkout's index is rewritten on its first status, which reran the build script after the test binaries were built
+  GIT_OPTIONAL_LOCKS: "0"
+
+jobs:
+  # the cheap checks; nothing else starts unless they pass
+  gate:
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: ${{ runner.os }}-${{ runner.arch }}-registry-${{ hashFiles('Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-registry-
+      - name: Rust toolchain from rust-toolchain.toml
+        run: rustup toolchain install && cargo --version
+      - name: Python .venv with capstone (docs/component-versions.md pins Python 3.9.6)
+        run: |
+          test "$(/usr/bin/python3 -V)" = "Python 3.9.6"
+          /usr/bin/python3 -I -m venv .venv
+          .venv/bin/pip -q install capstone==5.0.9
+      - name: cargo fetch (the offline checks need every crate in the registry cache)
+        run: cargo fetch --locked
+      - name: tools/regen.sh
+        run: tools/regen.sh
+      - name: annotate self-check
+        run: .venv/bin/python -I tools/annotate.py --selfcheck
+      - name: disasm self-check
+        run: .venv/bin/python -I tools/disasm.py --selfcheck
+      - name: real48 self-check
+        run: .venv/bin/python -I tools/real48.py 84 0 2000
+      - name: str_val_emu check
+        run: .venv/bin/python -I remake/domain/tests/gen/str_val_emu.py --check
+      - name: architecture check 3
+        run: tools/check_arch.sh 3
+      - name: architecture check 4
+        run: tools/check_arch.sh 4
+      - name: architecture check 5
+        run: tools/check_arch.sh 5
+      - name: architecture check 6
+        run: tools/check_arch.sh 6
+      - name: catalogue check
+        run: cargo run -q -p catalogue -- check .
+      - name: catalogue complete
+        run: cargo run -q -p catalogue -- complete .
+      - name: check_globals
+        run: .venv/bin/python -I tools/check_globals.py --selfcheck && .venv/bin/python -I tools/check_globals.py .
+      - name: check_faults
+        run: .venv/bin/python -I tools/check_faults.py --selfcheck && .venv/bin/python -I tools/check_faults.py .
+      - name: check_r13
+        run: .venv/bin/python -I tools/check_r13.py --selfcheck && .venv/bin/python -I tools/check_r13.py .
+      - name: check_ci
+        run: .venv/bin/python -I tools/check_ci.py --selfcheck && .venv/bin/python -I tools/check_ci.py .
+      - name: glossary check
+        run: |
+          awk -F'|' 'BEGIN{n=split("turn/calendar bank market exchange estate car events mafia restaurant races casino taxes bankruptcy high-scores intro/credits",w," "); for(k=1;k<=n;k++)need[w[k]]=1} /^[[:space:]]+\|/{bad=1} /^([^|]|$)/{next} {rows++; if(NF!=7)bad=1; if(rows==2){if($2!~/^-+$/)bad=1; next} for(i=2;i<=6;i++){gsub(/^[[:space:]]+|[[:space:]]+$/,"",$i); t=$i; gsub(/[[:space:][:punct:]]| |–|—/,"",t); if(t=="")bad=1} if(rows==1){if($2!="Capability")bad=1; next} c=$2; gsub(/ /,"-",c); if(!(c in need))bad=1; seen[c]=1; if($6!~/^(0000|05D0|0AB6|0DB6|DS):[0-9A-F][0-9A-F][0-9A-F][0-9A-F]$/)bad=1} END{for(c in need)if(!(c in seen))bad=1; exit(bad||rows<3)}' spec/glossary.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: regen
+          path: |
+            re/image.bin
+            re/asm/
+            re/procs.tsv
+          if-no-files-found: error
+          retention-days: 1
+
+  # one build of every test binary, handed to the test jobs as target/debug
+  build:
+    needs: gate
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: ${{ runner.os }}-${{ runner.arch }}-registry-${{ hashFiles('Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-registry-
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: target
+          key: ${{ runner.os }}-${{ runner.arch }}-target-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-target-
+      - name: Rust toolchain from rust-toolchain.toml (with x86_64-unknown-none for check 2)
+        run: rustup toolchain install && cargo --version
+      - name: cargo fetch
+        run: cargo fetch --locked
+      # every package set a test job selects (resolver 2 unifies features per selection), so no test job compiles
+      - name: build the test binaries
+        run: |
+          cargo test --no-run -p stand
+          cargo test --no-run -p komersant
+          cargo test --no-run --workspace --exclude stand --exclude komersant
+      - name: architecture check 1
+        run: tools/check_arch.sh 1
+      - name: architecture check 2
+        run: tools/check_arch.sh 2
+      - name: pack target/debug
+        run: tar -cf target-debug.tar --exclude target/debug/incremental target/debug && ls -l target-debug.tar
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: target-debug
+          path: target-debug.tar
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 1
+
+  test:
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 15
+    name: test (${{ matrix.shard }})
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          # stand's tests by a name filter and its --skip complement; the third shard is komersant, the second also the rest
+          - shard: stand-a
+            cmd: cargo test -p stand -- feed seed gap --skip sigkill_of_stand_in_the_first_moments_leaves_nothing
+          - shard: stand-b
+            cmd: cargo test -p stand -- --skip feed --skip seed --skip gap --skip sigkill_of_stand_in_the_first_moments_leaves_nothing && cargo test --workspace --exclude stand --exclude komersant
+          - shard: komersant
+            cmd: cargo test -p komersant
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: ${{ runner.os }}-${{ runner.arch }}-registry-${{ hashFiles('Cargo.lock') }}
+          fail-on-cache-miss: true
+      - name: Rust toolchain from rust-toolchain.toml
+        run: rustup toolchain install && cargo --version
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: regen
+          path: re
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: target-debug
+      - name: unpack target/debug; the sources made older than it, so that cargo reuses it
+        run: &reuse |
+          tar -xf target-debug.tar && rm target-debug.tar
+          git ls-files -z | xargs -0 touch -h -t 200001010000
+          # the same for the files komersant's build script watches (rerun-if-changed): HEAD, the index and the branch ref
+          for f in HEAD index "$(git symbolic-ref -q HEAD || echo HEAD)"; do touch -c -t 200001010000 "$(git rev-parse --git-path "$f")"; done
+          for sel in "-p stand" "-p komersant" "--workspace --exclude stand --exclude komersant"; do
+            # shellcheck disable=SC2086 # $sel is several words
+            out=$(cargo test --no-run $sel 2>&1) || { echo "$out"; exit 1; }
+            echo "$out"
+            if grep -q Compiling <<<"$out"; then echo "::error::cargo test --no-run $sel compiled: the build job's binaries were not reused"; exit 1; fi
+          done
+      - name: ${{ matrix.cmd }}
+        run: ${{ matrix.cmd }}
+
+  early_kill:
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: ${{ runner.os }}-${{ runner.arch }}-registry-${{ hashFiles('Cargo.lock') }}
+          fail-on-cache-miss: true
+      - name: Rust toolchain from rust-toolchain.toml
+        run: rustup toolchain install && cargo --version
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: target-debug
+      - name: unpack target/debug; the sources made older than it, so that cargo reuses it
+        run: *reuse
+      - name: cargo test early_kill, alone (load-sensitive, KOM-224)
+        run: cargo test -p stand --test early_kill

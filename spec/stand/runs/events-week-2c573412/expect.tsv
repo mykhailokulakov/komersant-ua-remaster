@@ -1,0 +1,121 @@
+# dump	keys	field	value	line
+10	10	date	1-Jan-2000	screens/10.txt:5
+10	10	weekday	Суббота	screens/10.txt:6
+10	10	account	47475	screens/10.txt:5
+10	10	BC	15	screens/10.txt:14
+11	11	date	2-Jan-2000	screens/11.txt:5
+11	11	weekday	ВОСКРЕСЕНЬЕ	screens/11.txt:6
+11	11	account	47475	screens/11.txt:5
+17	17	date	3-Jan-2000	screens/17.txt:5
+17	17	weekday	Понедельник	screens/17.txt:6
+17	17	account	47475	screens/17.txt:5
+24	24	date	3-Jan-2000	screens/24.txt:5
+24	24	weekday	Понедельник	screens/24.txt:6
+24	24	account	47475	screens/24.txt:5
+28	28	date	4-Jan-2000	screens/28.txt:5
+28	28	weekday	Вторник	screens/28.txt:6
+28	28	account	54975	screens/28.txt:5
+28	28	profit	7500	screens/28.txt:8
+33	33	date	5-Jan-2000	screens/33.txt:5
+33	33	weekday	Среда	screens/33.txt:6
+33	33	account	54975	screens/33.txt:5
+38	38	date	6-Jan-2000	screens/38.txt:5
+38	38	weekday	Четверг	screens/38.txt:6
+38	38	account	54975	screens/38.txt:5
+44	44	date	7-Jan-2000	screens/44.txt:5
+44	44	weekday	Пятница	screens/44.txt:6
+44	44	account	54975	screens/44.txt:5
+49	49	date	8-Jan-2000	screens/49.txt:5
+49	49	weekday	Суббота	screens/49.txt:6
+49	49	account	54975	screens/49.txt:5
+52	52	date	8-Jan-2000	screens/52.txt:5
+52	52	weekday	Суббота	screens/52.txt:6
+52	52	account	54975	screens/52.txt:5
+17	17	str_05d0_0bd1	Секретарь	screens/17.txt:15
+17	17	str_05d0_0bdb	Поздравляю с днем рождения!	screens/17.txt:17
+18	18	str_05d0_01a9	Друзья	screens/18.txt:15
+18	18	str_05d0_01b0	Прими скромную сумму в  13702 Гробля	screens/18.txt:17
+19	19	str_05d0_01c8	Метрдотель	screens/19.txt:15
+19	19	str_05d0_01d3	Добро пожаловать в наш ресторан!	screens/19.txt:17
+20	20	str_05d0_01f4	Color Music	screens/20.txt:13
+20	20	str_05d0_0200	Официант	screens/20.txt:15
+20	20	str_05d0_0209	Извините, с Вами хочет поговорить какой-то странный тип	screens/20.txt:17
+21	21	ds_1c30	Рзршите обратитца	screens/21.txt:15
+21	21	str_05d0_0241	Я могу продать Вам    661 баррл. нефти по     12 Гробля	screens/21.txt:17
+21	21	str_05d0_0255	баррл. нефти по     12 Гробля	screens/21.txt:17
+22	22	str_05d0_0267	Думай скорее	screens/22.txt:15
+22	22	str_05d0_0274	Если согласен, нажми 1	screens/22.txt:17
+23	23	str_05d0_0200	Официант	screens/23.txt:15
+23	23	str_05d0_02ab	С Вас по счету -   6202 Гробля	screens/23.txt:17
+10	10	player_money[1]	900000007339	mem DS:44F8
+10	10	oil_price_bc[1]	845ff5113a72	mem DS:44DA
+10	10	player_oil[1]	88000000007f	mem DS:4534
+10	10	player_land[1]	870000000002	mem DS:4516
+10	10	hospital_days_left[1]	00	mem DS:03BE
+10	10	date	060101000100d007	mem DS:03A2
+11	11	player_money[1]	900000007339	mem DS:44F8
+11	11	oil_price_bc[1]	84bd1ed64975	mem DS:44DA
+11	11	player_oil[1]	88000000007f	mem DS:4534
+11	11	player_land[1]	870000000002	mem DS:4516
+11	11	hospital_days_left[1]	00	mem DS:03BE
+11	11	date	070102000100d007	mem DS:03A2
+17	17	player_money[1]	900000007339	mem DS:44F8
+17	17	oil_price_bc[1]	84bd1ed64975	mem DS:44DA
+17	17	player_oil[1]	88000000007f	mem DS:4534
+17	17	player_land[1]	870000000002	mem DS:4516
+17	17	hospital_days_left[1]	00	mem DS:03BE
+17	17	date	010103000100d007	mem DS:03A2
+18	18	player_money[1]	9021c862f96e	mem DS:44F8
+18	18	oil_price_bc[1]	84bd1ed64975	mem DS:44DA
+18	18	player_oil[1]	88000000007f	mem DS:4534
+18	18	player_land[1]	870000000002	mem DS:4516
+18	18	hospital_days_left[1]	00	mem DS:03BE
+18	18	date	010103000100d007	mem DS:03A2
+19	19	player_money[1]	9021c862f96e	mem DS:44F8
+19	19	oil_price_bc[1]	84bd1ed64975	mem DS:44DA
+19	19	player_oil[1]	88000000007f	mem DS:4534
+19	19	player_land[1]	870000000002	mem DS:4516
+19	19	hospital_days_left[1]	00	mem DS:03BE
+19	19	date	010103000100d007	mem DS:03A2
+20	20	player_money[1]	9021c862f96e	mem DS:44F8
+20	20	oil_price_bc[1]	84bd1ed64975	mem DS:44DA
+20	20	player_oil[1]	88000000007f	mem DS:4534
+20	20	player_land[1]	870000000002	mem DS:4516
+20	20	hospital_days_left[1]	00	mem DS:03BE
+20	20	date	010103000100d007	mem DS:03A2
+21	21	player_money[1]	9021c862f96e	mem DS:44F8
+21	21	oil_price_bc[1]	84bd1ed64975	mem DS:44DA
+21	21	player_oil[1]	88000000007f	mem DS:4534
+21	21	player_land[1]	870000000002	mem DS:4516
+21	21	hospital_days_left[1]	00	mem DS:03BE
+21	21	date	010103000100d007	mem DS:03A2
+22	22	player_money[1]	9021c862f96e	mem DS:44F8
+22	22	oil_price_bc[1]	84bd1ed64975	mem DS:44DA
+22	22	player_oil[1]	88000000007f	mem DS:4534
+22	22	player_land[1]	870000000002	mem DS:4516
+22	22	hospital_days_left[1]	00	mem DS:03BE
+22	22	date	010103000100d007	mem DS:03A2
+23	23	player_money[1]	9008bd52bf56	mem DS:44F8
+23	23	oil_price_bc[1]	84bd1ed64975	mem DS:44DA
+23	23	player_oil[1]	88000000007f	mem DS:4534
+23	23	player_land[1]	870000000002	mem DS:4516
+23	23	hospital_days_left[1]	00	mem DS:03BE
+23	23	date	010103000100d007	mem DS:03A2
+24	24	player_money[1]	9008bd52bf56	mem DS:44F8
+24	24	oil_price_bc[1]	84bd1ed64975	mem DS:44DA
+24	24	player_oil[1]	88000000007f	mem DS:4534
+24	24	player_land[1]	870000000002	mem DS:4516
+24	24	hospital_days_left[1]	00	mem DS:03BE
+24	24	date	010103000100d007	mem DS:03A2
+28	28	player_money[1]	9008bd52bf56	mem DS:44F8
+28	28	oil_price_bc[1]	84a1133bb477	mem DS:44DA
+28	28	player_oil[1]	88000000007f	mem DS:4534
+28	28	player_land[1]	870000000002	mem DS:4516
+28	28	hospital_days_left[1]	00	mem DS:03BE
+28	28	date	020104000100d007	mem DS:03A2
+52	52	player_money[1]	9008bd52bf56	mem DS:44F8
+52	52	oil_price_bc[1]	84a1133bb477	mem DS:44DA
+52	52	player_oil[1]	88000000007f	mem DS:4534
+52	52	player_land[1]	870000000002	mem DS:4516
+52	52	hospital_days_left[1]	00	mem DS:03BE
+52	52	date	060108000100d007	mem DS:03A2

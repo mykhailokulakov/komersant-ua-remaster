@@ -1,0 +1,54 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+# DS:OFFS	proposed_name	type	evidence (DC10, U0DB6 0000-1e2d). A trailing ? marks a name or meaning that is not settled.
+DS:015E	broker_insults	array of String[47], stride 48	15e3 (0DB6:1648): DS:015E + 48*roll, roll 1..5
+DS:0178	frame_chars	array of 6-char styles	04ab (0DB6:04D7, 0DB6:0502, 0DB6:052D, 0DB6:0558, 0DB6:059F, 0DB6:05CA): DS:0178 + 6*frame_style + 0..5 are the box characters; style 1 is single line (DA BF D9 C0 C4 B3), style 2 double line (C9 BB BC C8 CD BA)
+DS:018A	sign_strings	2 x String[1]	0b1e (0DB6:0C99): DS:018A + 2*neg; bytes 00 00 (empty) and 01 2D ('-')
+DS:03A0	turn_end_flag?	Byte	148b (0DB6:14DE, 0DB6:1505): when nonzero and all players out, the game-over message is skipped; cleared when play continues
+DS:03A3	calendar_03a3?	Byte	1b34 (0DB6:1D7E): divisor term DS:03A3 + 1 in the Score; meaning not settled
+DS:03A6	market_scale_03a6?	Word	12f1 (0DB6:12FB, 0DB6:1399): scales the Random range of both market walks (x20 and x2)
+DS:03B1	round_wrapped	Boolean	148b (0DB6:1540): True when the next player index is not above the previous one
+DS:04C6	player_play_time	array of Longint, stride 4, index player	"Time" of the score record (spec/formats.md); 1b34 (0DB6:1B4D-1B6F, 0DB6:1D98): floor 800 if below 370; divided by DS:03A3+1 in the Score
+DS:04DD	player_out	array of Byte, index 1..	148b (0DB6:14C0, 0DB6:152B): nonzero means player i is out of the game (bankrupt?)
+DS:1705	car_names	array of String[12], stride 13	15e3 (0DB6:1616): DS:16F8 + 13*car
+DS:1C4E	note_table_a	array of Real48	194f (0DB6:1986): first factor of the note frequency, index = first argument
+DS:1C8A	note_table_b	array of Real48	194f (0DB6:1968): second factor, index = second argument
+DS:1D0F	last_key	Byte	0909 (0DB6:094D, 0DB6:0A17), 148b (0DB6:14F6), 15e3 (0DB6:1661): the key returned by ReadKeyExt
+DS:1D10	time_hour	Word	19e6 (0DB6:19F4, 0DB6:1A0D); DR-1 F11
+DS:1D12	time_minute	Word	19e6 (0DB6:19F9, 0DB6:1A29)
+DS:1D16	time_second	Word	19e6 (0DB6:19FE, 0DB6:1A31)
+DS:1D18	time_hundredths	Word	19e6 (0DB6:1A03); the same address is also the address of a screen buffer whose cell 1 is at DS:1D1A, read by proc_43ed (0DB6:4423)
+DS:3CE0	score_file	untyped file (record size 2Ch)	1783 (0DB6:1805, 0DB6:180E)
+DS:3D34	score_table	array [1..15] of 44-byte record	1783 (0DB6:1834, 0DB6:187B): name String[10] +0, Real48 +0Bh +11h +17h, Longint +1Dh, Word +21h, date String[8] +23h
+DS:3FF3	quote_flag?	array of Byte	0fd1 (0DB6:1265): cleared per k; meaning not settled
+DS:3FFA	player_value_d?	array of Real48, stride 6	1b34 (0DB6:1C00): added to the Score sum; per player
+DS:4018	player_value_e?	array of Real48, stride 6	1b34 (0DB6:1BE2): subtracted in the Score sum; per player
+DS:447A	current_player_value_a?	Real48	148b (0DB6:1598): set to DS:44F2[p] when the turn passes
+DS:44C2	market_quote_a?	Real48	0fd1 (0DB6:12A6), 1b34 (0DB6:1C3A): copy of DS:45E4[DS:4878[p]]
+DS:44C8	market_quote_b?	Real48	0fd1 (0DB6:12E2), 1b34 (0DB6:1C4B): copy of DS:4626[DS:487E[p]]
+DS:44CE	market_trend_a?	Real48	12f1 (0DB6:1323-1395): random walk bounded to [150, 800]; 1b34 (0DB6:1B90)
+DS:44D4	market_trend_b?	Real48 scalar; also element 0 of a per-player Real48 array (element p at DS:44D4 + 6*p, p >= 1)	12f1 (0DB6:13C1-1439): bounded to [15, 60]; 0fd1 (0DB6:0FEE); 1b34 (0DB6:1BBF, 0DB6:1C9B, 0DB6:1CE4)
+DS:44F2	player_value_a	array of Real48, stride 6, index player	148b (0DB6:158C), 1b34 (0DB6:1C1E): "value A" of the score record (spec/formats.md, copied at 0DB6:1FF9); added in the Score sum
+DS:4510	player_value_b	array of Real48, stride 6	1b34 (0DB6:1B84, 0DB6:1D5E): "value B" of the score record (spec/formats.md); factor of DS:44CE and Ln(x+1) term
+DS:452E	player_value_c	array of Real48, stride 6	1b34 (0DB6:1BB3, 0DB6:1D2F): "value C" of the score record (spec/formats.md); factor of DS:44D4 and Ln(x+1) term
+DS:4552	play_time_origin	Longint	1919 (0DB6:193A-1945), 19e6 (0DB6:1A3D-1A41); DR-1 F11 c
+DS:45E4	quote_table_a	array of Real48, stride 6, index 1..11	0fd1 (0DB6:1176-117E)
+DS:4626	quote_table_b	array of Real48, stride 6, index 1..11	0fd1 (0DB6:1252-125A)
+DS:468C	loop_counter_468c	Byte	0fd1 (0DB6:106F-1270), 1783 (0DB6:1818-184C, 0DB6:1860-190E): shared global loop variable
+DS:4693	quote_count	Byte	0fd1 (0DB6:1012-105C)
+DS:4694	player_count	Byte	148b (0DB6:149E, 0DB6:1513, 0DB6:1543)
+DS:4695	current_player	Byte	148b (0DB6:150A-1524), 15e3 (0DB6:1602), 0fd1, 1b34
+DS:4699	colour_cycle_mode?	Byte	0662 (0DB6:06A5, 0DB6:06C2); written by U0AB6 (0AB6:08B2, 0AB6:09C4)
+DS:46A2	car_name_text	String[79]	15e3 (0DB6:161C-162C): the car name or empty, appended to the broker insult
+DS:4831	player_names	array of String[10], stride 11, index player	148b (0DB6:1561)
+DS:4876	player_score	Integer	"Score" of the score record (spec/formats.md); proc_1ef8 stores the result of 1b34 (0DB6:1F3B)
+DS:4878	player_car?	array of Byte, index player	15e3 (0DB6:1609), 0fd1 (0DB6:1028-103D), 1b34 (0DB6:1D0F): car index (names at DS:16F8); also an index into DS:45E4
+DS:487E	player_slot_487e?	array of Byte, index player	0fd1 (0DB6:1047-105C), 1b34 (0DB6:1CF7): second index into DS:4626
+DS:48E5	frame_text_colour	Byte	0662 (0DB6:06B9)
+DS:48E6	frame_background	Byte	0662 (0DB6:06D5)
+DS:48E7	frame_title_colour	Byte	0662 (0DB6:07A8)
+DS:48E8	frame_style	Byte	04ab (0DB6:04C8 etc.)
+DS:48F0	text_attr	Byte	Crt.TextAttr; 084d (0DB6:0869), 087a (0DB6:08A8)
+DS:48F2	wind_min	Word	Crt.WindMin; 084d (0DB6:0860)
+DS:48F4	wind_max	Word	Crt.WindMax; 084d (0DB6:0857)
+DS:48FE	input_file	Text	0061 (0DB6:0096), 0234 (0DB6:0269), 0909: the Input text file
+DS:49FE	output_file	Text	0458 (0DB6:0488), 01bc (0DB6:01C6): the Output text file

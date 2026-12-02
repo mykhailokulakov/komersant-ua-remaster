@@ -1,0 +1,9 @@
+# id<TAB>reason. A row over its width limit whose width was checked by hand. `catalogue check` fails if the row fits (stale entry).
+str_05d0_1607	frame «Вам дзвонив » in a self-sizing message box (proc_0909, 74 columns); the composed line «Вам дзвонив добродій Стародубцев. Просив негайно передзвонити!» is 63 columns
+str_0db6_4692	translator states the whole line «2. Будинок » + room count fits the Russian width (context, see row 218); the menu column has 75 columns
+ds_05dc	owner chose the full form; remake's name field is wider (R7)
+str_0db6_0ad2	R68 гривня: stem « грив» (5 of 6) plus a 3-character ending, so « гривня »/« гривні »/« гривень» are 8 columns, as « Гробл» plus a 2-character ending was
+str_0db6_0ad5	R68 гривня: stem « грив» (5 of 6) plus a 3-character ending, so « гривня »/« гривні »/« гривень» are 8 columns, as « Гробл» plus a 2-character ending was
+str_0db6_0ad8	R68 гривня: stem « грив» (5 of 6) plus a 3-character ending, so « гривня »/« гривні »/« гривень» are 8 columns, as « Гробл» plus a 2-character ending was
+str_0000_4140	R70 (KOM-338): heading «Ціна / Кількість» over the amount column (inside column 27); the window (10, 8, 70, 20) has 59 columns
+str_0000_4163	R70 (KOM-338): the rule line under the 42-column heading; the window (10, 8, 70, 20) has 59 columns

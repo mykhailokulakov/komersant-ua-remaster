@@ -1,0 +1,12 @@
+# KOM-184 ST7: E16 banknote decree; LongInt 1234576a; str_05d0_0fde on 2-1-2000 after 11 keys; the script ends at the next day's first panel (17 keys)
+seed 6a573412
+clock vclock
+feed
+final final.txt
+memdump DS:44F8 6 cash
+memdump DS:44DA 6 bc
+memdump DS:4534 6 oil
+memdump DS:4516 6 land
+memdump DS:03BE 1 hosp
+memdump DS:03A2 8 date
+keys enter 2 enter 1 enter a enter space space space space space space space space space space

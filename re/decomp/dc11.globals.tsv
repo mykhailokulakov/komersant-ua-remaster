@@ -1,0 +1,22 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+DS:OFFS	proposed_name	type	evidence
+DS:4695	current_player	Byte	index into the per-player arrays; 0DB6:1F12, 1fca, 2538, 2e1f, 2f6c (26 uses in range)
+DS:44F2	player_money	array of Real (stride 6)	player_money[current_player]: read 0DB6:2538-255F, written 0DB6:25F8-2600, 0DB6:2ED0-2ED8, 0DB6:39DB; high-score Money field copies it 0DB6:1FF9
+DS:4510	player_land	array of Real (stride 6)	copied to high-score row +0x11 at 0DB6:2023; column 'ЗЕМЛЯ' (str_3fcc); column-to-array match is by order only, so the name carries a ?
+DS:452E	player_oil	array of Real (stride 6)	copied to high-score row +0x17 at 0DB6:204D; 'НЕФТЬ' column (str_3fcc)
+DS:04C6	player_play_time	array of Longint (stride 4)	0DB6:1F1D/1f21 loads it for FormatHMS (1a80) and 0DB6:2073 stores it in row +0x1d, 'ВРЕМЯ' column; unit seconds? (1a80 splits by 60 and 60); name ?
+DS:4831	player_name	array of string[10] (stride 11)	0DB6:1FD6-1FE5 copies it into the row Name (StrStore max 10)
+DS:3D34	high_score_table	array[1..15] of HighScoreRow (0x2c bytes)	row k at DS:3D34 + 0x2c*k, so row 1 = DS:3D60 and DS:3D34 is the unused row 0; compare 0DB6:1F55 (Score at +0x21, [di+3d55]), shift 0DB6:1F81-1FAA, fill 0DB6:1FB4-20A5
+DS:03A1	high_score_rank	Byte	0DB6:1F5F clears it, 0DB6:1F71 sets it to the row; 0 = not placed (only 0DB6 code touches it in the four listings; 3 uses)
+DS:4876	score	Word	0DB6:1F3B stores the result of 1b34 (ComputeScore); compared at 0DB6:1F59 and stored in row +0x21 at 0DB6:2084
+DS:46A2	play_time_text	string[80]	0DB6:1F29-1F32: StrStore(FormatHMS(play_time[p]), max 0x50); read elsewhere (?)
+DS:448C	bet_amount	Real (6 bytes, 448c/448e/4490)	result of ReadReal(02d8) at 0DB6:252D and 0DB6:2E14; compared 0DB6:255F, 0DB6:2E46; multiplied 0DB6:29DB, 0DB6:38CA, 0DB6:399B
+DS:4552	clock_offset	Longint (DS:4552 low, DS:4554 high)	0DB6:2954-295F adds race time; 0DB6:381C adds slot time; 0DB6:3DDD subtracts roulette time; 19e6 returns seconds-of-day minus clock_offset (0DB6:1A3D)
+DS:469E	sound_on	Boolean	tested before every Sound call: 0DB6:2620, 2813, 2900, 3742, 3851, 38f0, 3d3e
+DS:1D0F	last_key	Char	last key read: 0DB6:2477, 351e, 3b2c; set to 0x1B at 0DB6:2FD0 (29 uses)
+DS:468C	scratch_a	Byte	untyped scratch used as loop variable and as the lane the player bet on (225b); as rank candidate (1ef8); as roulette cell loop var (34cc 0DB6:3A25); 28 uses
+DS:468D	scratch_b	Byte	untyped scratch: lane loop var and drawn horse number in 225b (0DB6:232B, 0DB6:264A..2937); 30 uses
+DS:034A	marker_chars	array[1..10] of byte (base DS:0349, element v at 0349+v; spec table 15, re/globals.tsv)	bytes 01 02 03 04 05 06 0B 0C 0F 24; value 10 = '$' (0x24), 3 = chr(3); read at 0DB6:2AD6, 0DB6:3009, 0DB6:3024, 0DB6:3044; used nowhere else in the four listings
+DS:0272	horse_name	array[1..12] of string[11] (stride 12)	0DB6:24E4, 2868, 28cb, 299c; index = horse number 1..12; text from image.bin: Белая метка, Наполеон, Костолом, Роккер, Ласточка, Пегги, Молния, Штирлиц, Перестройка, Ангина, Паранья, Гаврила; element k at DS:0272 + 12*k, so name 1 is the string at DS:027E
+DS:02FA	horse_mishap_text	array[1..3] of string[19] (stride 20)	0DB6:28E6 (+20*r); ' сломала ногу', ' сбросила наездника', ' сошла с дистанции'; element r at DS:02FA + 20*r, so text 1 is the string at DS:030E
+DS:49FE	output_text	Text	the console Output file passed to every Write/WriteLn; 49 uses

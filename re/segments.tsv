@@ -1,0 +1,9 @@
+# segment	start	end	name	role
+0000	00000	05cff	MAIN	main program (game screens, monthly events, main loop)
+05D0	05d00	0ab5f	U05D0	game unit: restaurant, mafia, friends, events
+0AB6	0ab60	0db5f	U0AB6	game unit: intro, stock-news, charts, holidays
+0DB6	0db60	13f1f	U0DB6	UI/toolkit unit (SoftMaker Tools based) + bankruptcy, high scores, racetrack 0DB6:225B, casino 0DB6:34CC, music 0DB6:5488/0DB6:54D3, credits 0DB6:57AE, broker refusal 0DB6:15E3, play clock 0DB6:19E6
+13F2	13f20	13fff	U13F2	Turbo Pascal 5 Dos unit (Intr, GetDate, GetTime)
+1400	14000	1461f	CRT	Turbo Pascal 5.x Crt
+1462	14620	1628f	SYSTEM	Turbo Pascal 5.x System RTL
+1629	16290	17f9f	DATA	data segment: initialized typed constants (vars follow, uninitialized)

@@ -1,0 +1,22 @@
+dosbox-x: DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.
+COMERSNT.EXE sha256: f1fdc7285db37f852f38ec0a3e7658596405b189eff8628dfb31dde0d38d1b3a
+VCLOCK.COM sha256: b609dc80bff8dae3ecc7b874fa9c4784e04cb063f248308e18f38042eea4d215
+clock: VCLOCK, starts 12:00:00.00, date 1991-09-27, +37 hundredths per INT 16h AH=00h key read
+seed: 19573412 (4 bytes written in this order to DS:1D08 at every Randomize return)
+keys: fed by VCLOCK (no typing)
+peer check 0.13 s
+BPINT 21 2C sent 0.11 s after the peer check
+intro Randomize stop seen 1.25 s after the peer check
+code segment 1cf4
+DS 1ebb
+randomize hit 1 at 2.2 s: seed read before 000c0000, set 19573412, stop 0.3 s
+randomize hit 2 at 6.5 s: seed read before 000c4a00, set 19573412, stop 0.2 s
+feed: 45 keys from VCLOCK.COM, a stop at every key read (BPINT 16 00), dump k after k keys; longest stop 0.6 s
+host: Mac16,8, macOS 27.0.1; start 2026-12-01 03:46:00 load { 13.61 14.98 16.05 }; end 03:47:06 load { 9.87 13.74 15.52 } (load averages 1/5/15 min)
+run time: run 1 1 min 6 s (03:46:00 to 03:47:06), run 2 1 min 7 s, 45 keys, the race included
+answers (coordinator Q4): at the racetrack (dump 38) lane 1, `1` at key 39 («Паранья», shown 1:1.1); the bet `1 0 0 enter` at keys 40-43 (100)
+target: a won race, str_0db6_222f «Поздравляю!», predicted 7-Jan-2000 at dump 43; fired on 7-Jan-2000 at dump 43, «Вы выиграли 115 Гроблей» (odds shown 1:1.1, paid at full precision, races.md RC8 and open question 2)
+corrective runs: none
+records: the full records of both runs are in ~/work/agent-tmp/kom185-runs/events-race-19573412/run1/record and run2/record; this directory keeps only the dumps and screens expect.tsv cites and the last (45) (ST6's rule, KOM-179 Q2)
+host load: the 1-minute load was 5 to 20 during the window (the host lines of meta.txt and meta-run2.txt of the five runs); no other agent of this project ran (coordinator's stand window), `pgrep -lf dosbox-x` found nothing before each run; the dumps and screens of both runs are identical (`diff -r`)
+expect.tsv: written by a scratch script (KOM-185, R11 item 4; a copy of KOM-184's) from run 1's screens and dumps: the panel (date, weekday, account, BC) at the first main screen, the target and the last dump; every box line from the first main screen on under the catalogue id it starts with, cited at the first dump it shows; a typed prompt's row is what follows its colon; the memdumps at every cited dump; lines that are not a whole field are left out and named in PR-185

@@ -1,0 +1,9 @@
+[package]
+name = "rec"
+version = "0.1.0"
+edition = "2021"
+description = "Reader for the original game's COMERSnn.REC high-score files (spec/formats.md)"
+
+[dependencies]
+printable = { path = "../printable" }
+encoding_rs = "0.8"

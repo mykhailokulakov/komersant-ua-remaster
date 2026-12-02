@@ -1,0 +1,22 @@
+dosbox-x: DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.
+COMERSNT.EXE sha256: f1fdc7285db37f852f38ec0a3e7658596405b189eff8628dfb31dde0d38d1b3a
+VCLOCK.COM sha256: 098a22f1a21f55007f43219554d8081b54f5af39831872f3fd799e799731f250
+clock: VCLOCK, starts 12:00:00.00, date 1991-09-27, +37 hundredths per INT 16h AH=00h key read
+seed: ea563412 (4 bytes written in this order to DS:1D08 at every Randomize return)
+keys: fed by VCLOCK (no typing)
+peer check 0.11 s
+BPINT 21 2C sent 0.11 s after the peer check
+intro Randomize stop seen 1.46 s after the peer check
+code segment 1cff
+DS 1ec6
+randomize hit 1 at 2.4 s: seed read before 000c0000, set ea563412, stop 0.3 s
+randomize hit 2 at 6.6 s: seed read before 000c4a00, set ea563412, stop 0.2 s
+feed: 136 keys from VCLOCK.COM, a stop at every key read (BPINT 16 00), dump k after k keys; longest stop 0.6 s
+host: Mac16,8, macOS 27.0.1; start 2026-12-01 03:16:41 load { 12.06 14.45 21.61 }; end 03:19:17 load { 18.57 15.62 20.84 } (load averages 1/5/15 min)
+run time: run 1 2 min 36 s (03:16:41 to 03:19:17), run 2 2 min 36 s, 136 keys, the restaurant music included; run 2 reported "final screen matches"
+route (coordinator Q2): the remake has no exchange (F3, gap G3), so the oil comes from E25's invitation on 23-Jan, `1` at key 126 (dump 125 shows the question), and the restaurant stranger's offer of 879 barrels, `1` at key 129 (dump 128, «Если согласен, нажми 1»), which takes player_oil above 1000.0 (events.md E17)
+target: E17 oil shock, str_05d0_1084 «Программа "Время"», predicted 24-Jan-2000 at dump 131; fired on 24-Jan-2000 at dump 131, «Super Channel» at 132 (fell 4.12 times); also E11, inheritance branch, on 12-Jan at dumps 65 and 66
+corrective runs: none
+records: the full records of both runs are in ~/work/agent-tmp/kom184-runs/events-oilshock-ea563412/run1/record and ~/work/agent-tmp/kom184-runs/events-oilshock-ea563412/run2/record; this directory keeps only the dumps and screens expect.tsv cites and the last (136) (ST6's rule, KOM-179 Q2)
+host load: the 1-minute load was 7 to 21 during the window (meta.txt and meta-run2.txt host lines); no other agent of this project ran (coordinator's stand window), `pgrep -lf dosbox-x` found nothing before the runs, and `ps -Ao pid,pcpu,etime,args -r` showed the top processes to be macOS's fseventsd, a Python sync tool and an agent of another repository, none a stand; the dumps of both runs are identical (`diff -r`)
+expect.tsv: written by a scratch script (KOM-184, R11 item 4) from run 1's screens and dumps: the panel (date, weekday, account, BC) at the first main screen, the target and the last dump; every box line from the first main screen on under the catalogue id it starts with, cited at the first dump it shows; a typed prompt's row is what follows its colon; the memdumps at every cited dump; lines that are not a whole field (support/run.rs has_whole_field) are left out and named in PR-184

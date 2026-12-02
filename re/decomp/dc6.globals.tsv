@@ -1,0 +1,49 @@
+# superseded by re/symbols.tsv and re/globals.tsv (X1, KOM-21); kept as history
+# DS:OFFS	proposed_name	type	evidence   (task DC6 / KOM-12; range 05D0:21F5-3A3F of re/asm/05d0.asm; a trailing ? in the name column marks an uncertain name, see dc6.notes.md Open questions)
+DS:1D0F	last_key	byte	every Msg call (U0DB6.proc_0909) is followed by mov [DS:1D0F],al (38 stores in range, first 05D0:233D; two reads: 05D0:3492, 05D0:3564); tested against '1' at 05D0:3564 and set {'1','Y'} at 05D0:3492
+DS:03A6	month?	word	SetIn(byte [DS:03A6], set {1,2,10,11,12}) at 05D0:2FF4 chooses 'no heating' illness; index of oil_price_history at 05D0:2E07; MAIN 0000:0947 adds it to year*12; guess (month 1-12)
+DS:03AA	stolen_oil_price?	Real (6 bytes, 03aa-03af)	court: stolen_oil[p] * [DS:03AA] at 05D0:371F-372B; written at 05D0:0579 (DC5 range). Meaning (price per barrel paid for the stolen oil) is inferred
+DS:03C4	months_elapsed	word	unindexed compare: > 1 at 05D0:2573 (income tax change), > 3 at 05D0:33A1 (lottery); MAIN 0000:0947-0950: [DS:03C4] := year*12 + [DS:03A6]. Same address is element 0 of court_timer[p] below (aliasing, see dc6.notes.md Open question 4)
+DS:03C4	court_timer[p]?	word[], stride 2, index p	set to Roll(20)+10 at 05D0:36B5-36C3 (case accepted), reset to 0 at 05D0:3700, verdict when = 1 at 05D0:36DF; decremented by 1 while > 1 at 05D0:1B24-1B34 (proc_19ce, DC5's range)
+DS:03B7	restaurant_visits[p]	byte[], index p	= 5 at 05D0:2EA2 then food poisoning; > Roll(5)+15 at 05D0:2F34 then alcoholism; reset to 0 at 05D0:2F5A; incremented at 05D0:2EC5
+DS:03BD	hospital_days[p]?	byte[], index p	set to Roll(14)+10 (05D0:2E94), Roll(7)+10 (05D0:2F17), Roll(10)+20 (05D0:2F99), Roll(10)+7 (05D0:3053) by illness arms; MAIN bills 'Cчет за лечение' (glossary: treatment)
+DS:03CE	stolen_case_timer[p]?	word[], stride 2, index p	= 1 at 05D0:34B4 starts the police/stolen-oil section; set to Roll(5)+5 at 05D0:3682, 0 at 05D0:3693/093d2; decremented by 1 while > 1 at 05D0:1B07-1B17 (DC5's range)
+DS:03D4	stolen_oil[p]?	Real[], stride 6, index p (03d4-03d9 + 6p)	05D0:34DE loads it; subtracted from oil_barrels at 05D0:350B, zeroed at 05D0:3540-354C (police path); value*[DS:03AA] at 05D0:3713 (court, then 0 if the police path ran); set at 05D0:0604 (DC5 range)
+DS:3FFA	deposit[p]?	Real[], stride 6, index p	bank failure arm: tested > 0 at 05D0:2682-268C, /10, /5, /3 at 05D0:26F5-2794, added to player_cash at 05D0:2800-285E, zeroed at 05D0:2871-287D; also /10000 at 05D0:2499 (inheritance debts); glossary: account/bank. Name ? (account vs deposit)
+DS:401E	term_deposit[k][p]?	Real[12][..], address 401e + 1Eh*k + 6*p, k = 1..12	zeroed in loop 05D0:288A-28C2 after a bank failure (loop var byte DS:468E, ends at 0Ch); meaning of k (month? term?) unknown
+DS:448C	amount	Real (448c-4491)	result slot of AmountEvent (U05D0.proc_0000, writes 05D0:0064-006B); then formatted by Money into the message (e.g. 05D0:2454-2469); also scratch in Arm_085c7 (05D0:2A41), Arm_0914f (05D0:3730)
+DS:4492	court_refund?	Real (4492-4497)	added to player_cash at 05D0:37D1-37DD when the court case is won, then zeroed at 05D0:3803-380F; not written inside this range
+DS:449E	income_tax_rate	Real (449e-44a3)	compared with and replaced by LongToReal(new_rate) at 05D0:25D5-2600; glossary: income tax (rate in percent, printed with '%' at 05D0:2656)
+DS:44C2	car_value	Real (44c2-44c7)	x insurance_percent/100 added to cash at 05D0:22A6-22EA; zeroed at 05D0:2310 (accident) and 05D0:2920 (ОМОН confiscation); MAIN prints it (glossary: car)
+DS:44C8	house_value	Real (44c8-44cd)	house_value/4 is the flood damage base at 05D0:307E-3090; zeroed at 05D0:298B when the council takes the house (glossary: house)
+DS:44D4	oil_price	Real (44d4-44d9), element 0 of player_wealth[p]	unindexed use: Round(price*factor) at 05D0:2D22, price/factor at 05D0:2CEF, penalty base at 05D0:35C7; printed after 'N. Нефть - ' at MAIN 0000:3591-359E (glossary: oil, price)
+DS:44D4	player_wealth[p]?	Real[], stride 6, index p	drives probabilities: 8/x (05D0:2380), x*0.00005 (05D0:26B1, 05D0:32E9), x*0.00004 (05D0:28E2), x*0.00001 (05D0:29B8), x*0.0001 (05D0:3190), 0.01/x (05D0:33C9); x/6*Rnd+1 is a tax percent (05D0:2598). Meaning (net worth? score?) NOT settled; aliasing with oil_price: Open question 4
+DS:44F2	player_cash[p]	Real[], stride 6, index p	AmountEvent adds C*amount to it (05D0:00C5-00F6); inheritance, lottery, fines, theft change it; MAIN statement 'на счету' (glossary: money); the arms read it as 'cash'
+DS:452E	oil_barrels[p]	Real[], stride 6, index p	'баррл. нефти' burnt at 05D0:39DE-3A39; > 1000 at 05D0:2C56 and > 900 at 05D0:38F9; stolen oil subtracted at 05D0:350B; may be negative (05D0:35A4 jb) so also a short position; glossary: oil, barrel
+DS:455A	oil_price_history[month]?	Real[], stride 6, index [DS:03A6]	oil_price copied to it at 05D0:2E13-2E1B after a price shock; name and meaning inferred (index is the month), ?
+DS:4878	car_level[p]?	byte[], index p	0 = no car; car_level*car_level+1 divides accident chance at 05D0:21F5-220F; set to 0 on accident (05D0:2329) and confiscation (05D0:291B); fine needs > 0 (05D0:3313). Whether values above 1 occur is unknown (class of car?), ?
+DS:487E	house_level[p]	byte[], index p	0 = no house: homeless illness at 05D0:2E29; > 0 required at 05D0:2FEA for house trouble; zeroed at 05D0:2986 (council takes house)
+DS:04E3	court_wanted[p]	byte[], index p	set to (last_key = '1') at 05D0:3571-357A; tested before the restaurant offer (05D0:3479); cleared at 05D0:36F0
+DS:04E9	stolen_oil_bought[p]?	byte[], index p	must be 0 for the restaurant offer (05D0:346B); = non-zero selects the police branch (05D0:34C5); cleared at 05D0:3657; set outside the range (name ?)
+DS:0501	lover[p]?	byte[], index p	index into table DS:00E8 (0 'жена', 1 'любовница') at 05D0:3283-328F
+DS:050D	car_accident[p]	byte[], index p	set to (car_level > 0) at 05D0:224E-225D when the accident roll hits; tested and cleared at 05D0:2268-2279
+DS:468C	scratch_dice	byte	holds the last Roll(n): Roll(12) 05D0:23A0, Roll(5) 05D0:2D44, Roll(4) 05D0:3074, Roll(8) 05D0:31BB; used only inside one arm at a time (shared scratch, not a game concept)
+DS:468D	scratch_tax_percent	byte	low byte of Round(wealth/6*Rnd+1) at 05D0:25C6; compared with income_tax_rate at 05D0:25C9
+DS:468E	scratch_counter	byte	newspaper index Roll(10) at 05D0:29E3; loop counter k at 05D0:2883-28BD; shared scratch
+DS:4691	insurance_percent?	byte	printed with '%' at 05D0:227E-2293 ('Мы выплатим N% стоимости машины') and used as the payout share at 05D0:229F; written in MAIN at 0000:2FC0 (car insurance question) and at 0AB6:106D (0AB6:106D)
+DS:4695	current_player	byte	index of the player whose turn/daily event it is; 87 reads in range
+DS:4697	car_insured	byte	non-zero: insurance pays at 05D0:2298; MAIN sets it from the 'застраховать машину' question (0000:301C); one write only (0000:301C): 0 on decline, 1 on accept, nothing else clears it; a single byte shared by all players
+DS:4698	house_insured	byte	MAIN sets it from the 'застраховать дом' question (0000:310A); this range tests it at 05D0:2340 only to show the car-insurance message and clears it at 05D0:2378 (also 05D0:21ED in DC5's range); Open question 3; a single byte shared by all players
+DS:469A	oil_fell	byte (Boolean)	1 when Rnd < 0.3 at 05D0:2CCE, selects price/factor and the text ' упала в цене в '; 0 otherwise
+DS:46A2	text_buffer	string[80] (maxlen 50h given to StrStore/StrLong/StrReal)	StrLong/StrReal/StrStore destination (05D0:228A, 05D0:2617, 05D0:2BB7, 05D0:2CA5, 05D0:322B); then pushed as a message argument
+DS:00E8	lover_name[i]	table of Pascal strings, stride 0Ah, i = 0..1	'жена', 'любовница' (05D0:328F; contents dumped from re/image.bin)
+DS:0554	dish_name[i]	table of Pascal strings, stride 100h, i = 1..10	08bee: Roll(10) shl 8 + 0554; манной кашей ... салатом оливье
+DS:1400	shop_name[i]	table of Pascal strings, stride 18h, i = 1..8	08f57: Roll(8)*18h + 1400; парикмахерской, сауны, супермаркета, ресторана, косметического кабинета, мебельного, комиссионного, ювелирного
+DS:14CA	relative_name[i]	table of Pascal strings, stride 0Eh, i = 1..6	080c9: Roll(6)*0Eh + 14ca; ' дедушка', 'ла бабушка', ' дядя', 'ла тетя', ' прадедушка', 'ла прабабушка'
+DS:1794	news_comment[i]	table of Pascal strings, stride 44h, i = 0..1	088b1: (newspaper > 5)*44h + 1794
+DS:1807	newspaper_name[i]	table of Pascal strings, stride 15h, i = 1..10	088e1: Roll(10)*15h + 1807; Правда ... Комсомольский Огонек
+DS:18D9	disease_name[i]	table of Pascal strings, stride 15h, i = 1..6	05D0:2E6B and 08d2a: Roll(6)*15h + 18d9; грипом, простатитом, воспалением легких, свинкой, дизинтерией, корью
+DS:1960	city_name[i]	table of Pascal strings, stride 0Ch, i = 1..10	08a81: Roll(10)*0Ch + 1960; Москва ... Гомель
+DS:1A3F	news_text[i]	table of Pascal strings, stride 39h, i = 1..5	05D0:2D65 and 08aa7: Roll(5)*39h + 1a3f; Кризис в Персидском заливе ... Инфаркт у нефтяного короля шейха Абу-Стебая
+DS:1A56	price_move_text[i]	table of Pascal strings, stride 11h, i = 0..1	08ad5: oil_fell*11h + 1a56; ' подорожала в ', ' упала в цене в '
+DS:1B87	tax_source[i]	table of Pascal strings, stride 21h, i = 1..3	08336: Roll(3)*21h + 1b87; Решение райисполкома, Постановление Кабинета Министров, Указ президента

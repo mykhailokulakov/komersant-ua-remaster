@@ -1,0 +1,21 @@
+dosbox-x: DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.
+COMERSNT.EXE sha256: f1fdc7285db37f852f38ec0a3e7658596405b189eff8628dfb31dde0d38d1b3a
+VCLOCK.COM sha256: 235e697624d142075eb254d47f2a879f78545e33d9deb4f090b8279fe236ca80
+clock: VCLOCK, starts 12:00:00.00, date 1991-09-27, +37 hundredths per INT 16h AH=00h key read
+seed: 78563412 (4 bytes written in this order to DS:1D08 at every Randomize return)
+keys: fed by VCLOCK (no typing)
+peer check 0.10 s
+BPINT 21 2C sent 0.17 s after the peer check
+intro Randomize stop seen 1.52 s after the peer check
+code segment 1de8
+DS 1faf
+randomize hit 1 at 2.5 s: seed read before 000c0000, set 78563412, stop 0.3 s
+randomize hit 2 at 6.1 s: seed read before 000c4a00, set 78563412, stop 0.2 s
+feed: 1997 keys from VCLOCK.COM, a stop at every key read (BPINT 16 00), dump k after k keys; longest stop 0.9 s
+host: Mac16,8, macOS 27.0.1; start 2026-11-30 18:13:31 load { 4.35 6.27 10.75 }; end 18:47:08 load { 3.11 5.15 6.74 } (load averages 1/5/15 min)
+run time: 33 min 37 s from the host start to the end above (18:13:31 to 18:47:08), 2020.1 s of wall time for the whole `stand run`; 1997 keys, one dump per key; run 2 (meta-run2.txt, with `final final.txt`): 33 min 44 s, 2026.2 s wall, longest stop 1.3 s, "final screen matches", dumps and screens identical to this run (`diff -r`)
+corrective runs: none; run 1 used the predicted script and every arm came at its predicted key count, so run 1 and run 2 are the only runs
+records: the full records of both runs (1998 dumps each) are in ~/work/agent-tmp/kom179-runs/run1/record and ~/work/agent-tmp/kom179-runs/run2/record; this directory keeps only the dumps and screens expect.tsv cites, the last (1997) among them (coordinator Q2, KOM-179)
+arms that fire, by date (dump = keys): 20-Jan-2000 109-110 E11 relative dies («Инюрколлегия», «Завещание»); 15-Mar 406 E9 house fire; 30-Mar 487 E18 homeless illness; 12-Apr 563 hospital bill (turn-calendar rule 5); 30-Apr 660 land bill (taxes.md, «Счет за землю»); 13-May 725-733 E32 phone call, «Никого нет дома»; 14-May 736 E18; 4-Jun 855 hospital bill; 18-Jun 925-928 E33 ransom, paid with `1` at 928; 3-Jul 1006 E18; 15-Jul 1076 bill; 28-Jul 1141 E18; 14-Aug 1238 bill; 22-Aug 1276 E18; 31-Aug 1330 land bill; 12-Sep 1395 bill; 13-Sep 1396 E18; 1-Oct 1498 bill; 15-Oct 1568 E18; 29-Oct 1649 bill; 8-Nov 1698 E18; 1-Dec 1828 bill; 12-Dec 1882 E18; 30-Dec 1984 bill; 31-Dec 1990 land bill, 1991-1992 charts, 1993 «Анонимка», 1994 score table 2000, 1995 «Правило подсчета очков»; 1-Jan-2001 1996; 2-Jan-2001 1997 (end). No racetrack, no casino; no birthday visit on 14-Dec (dump 1892: hosp 11h, in hospital, so the chain does not run, turn-calendar rule 4.8)
+host load: both runs started at a 1-minute load of about 4.4 (4.35 and 4.53 above); the coordinator's stand window kept every agent off the host, `pgrep -lf dosbox-x` found nothing before either run, and `ps -Ao pcpu,comm -r` before run 1 showed the top process to be macOS's Virtualization.framework VM service at about 118% CPU, not an agent or a stand; the dumps of both runs are identical
+arm list dating: each arm is dated by the last date the panel showed (screen line 5) at or before its dump; at a hospital bill (rule 4.3) the day has already advanced (rule 4.2 runs first), so where the panel is not yet redrawn the `date` memdump reads one day later than the date given above (dumps 855, 1498 and 1828 show 4-Jun, 1-Oct and 1-Dec; their memdumps read 5-Jun, 2-Oct and 2-Dec)

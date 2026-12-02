@@ -1,0 +1,8 @@
+# CL3 checklist s06 (spec/checklist.md)
+seed 78563412
+clock vclock
+wait 5
+pace 10
+keys enter 2 enter 6 0 7 8 1 enter a enter f1 f1 f1 f4 a f4 z
+dump start 180 every 10 count 1
+final screens/00.txt

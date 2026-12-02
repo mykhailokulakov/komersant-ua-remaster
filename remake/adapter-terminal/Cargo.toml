@@ -1,0 +1,12 @@
+[package]
+name = "adapter-terminal"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+app = { path = "../app" }
+domain = { path = "../domain" }
+crossterm = "0.29"
+printable = { path = "../../tools/printable" }
+screen = { path = "../../tools/screen" }
+signal-hook = "0.3"

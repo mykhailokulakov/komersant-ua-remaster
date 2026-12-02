@@ -1,0 +1,22 @@
+dosbox-x: DOSBox-X version 2026.10.01 SDL2, copyright 2011-2026 The DOSBox-X Team.
+COMERSNT.EXE sha256: f1fdc7285db37f852f38ec0a3e7658596405b189eff8628dfb31dde0d38d1b3a
+VCLOCK.COM sha256: 0ac3e8a2e9d8d7e7081b6d95d0500524f14917fb65dcd5b65f0c2b74a1bee74f
+clock: VCLOCK, starts 12:00:00.00, date 1991-09-27, +37 hundredths per INT 16h AH=00h key read
+seed: 78563412 (4 bytes written in this order to DS:1D08 at every Randomize return)
+keys: fed by VCLOCK (no typing)
+peer check 0.11 s
+BPINT 21 2C sent 0.11 s after the peer check
+intro Randomize stop seen 1.45 s after the peer check
+code segment 1d09
+DS 1ed0
+randomize hit 1 at 2.5 s: seed read before 000c0000, set 78563412, stop 0.3 s
+randomize hit 2 at 7.0 s: seed read before 000c4a00, set 78563412, stop 0.2 s
+feed: 217 keys from VCLOCK.COM, a stop at every key read (BPINT 16 00), dump k after k keys; longest stop 1.0 s
+host: Mac16,8, macOS 27.0.1; start 2026-12-01 17:18:57 load { 7.25 7.03 7.38 }; end 17:24:29 load { 4.46 5.67 6.62 } (load averages 1/5/15 min)
+run time: run 1 5 min 32 s (17:18:57 to 17:24:29), run 2 5 min 42 s (17:24:57 to 17:30:39), 217 keys, one dump per key; run 2 (meta-run2.txt, with `final final.txt`) reported "final screen matches"; run 1's script is run.in without its `final` line
+route (KOM-249 design note, predicted by the remake through a scratch copy of the seed finder; every step on its predicted read): 11 F3 holiday box (1-Jan); 13-20 F2 car row 7 (ГАЗ-3102, 65233), insurance offered for 15698, `1`; 22-30 F2 house row 7 (35352) refused, «У Вас нет столько денег» (market F-1); 32 F3 Sunday box (2-Jan); 34-37 F3 served, 10 acres (3-Jan); 39-42 F3, 10 barrels (4-Jan); 44-46 F4 sells 5 acres; 48-50 F4 sells 5 barrels; 52 F4 `a`, the car sold (5-Jan); 54 F3 no-car box; 56-57 F2 car row 1 (ЛуАЗ-969), insurance 2575 refused (6-Jan); 59-67 F1, borrow 1000 for 1 month, due day 5; 206 the month end's tax box (31-Jan to 1-Feb); 208 F9 on 1-Feb, 8 lines with «Вы должны вернуть деньги 5-числа.»; 210 `A` (word 1E41h), the copyright box; 211 Enter, the author box; 212 a key ends it (2-Feb); 213 Esc, the quit question; 214 `1`, the 2000 table; 215 the scoring-rule box; 216 advert 1; 217 advert 2, the last key wait
+corrective runs: none; run 1 used the predicted script (no authoring run)
+records: the full records of both runs are in ~/work/agent-tmp/kom249-runs/run1/record and ~/work/agent-tmp/kom249-runs/run2/record; this directory keeps only the dumps and screens expect.tsv cites and the last (217) (ST6's rule, KOM-179 Q2)
+host load: the 1-minute load was 7.25 at the start of run 1 and 3.77 to 4.46 afterwards (meta.txt and meta-run2.txt host lines); no other agent of this project ran (the coordinator's stand window), `pgrep -lf dosbox-x` found nothing before the runs; the dumps of both runs are identical (`diff -r`, 3706 files); the longest key stop was 1.0 s (run 1) and 1.1 s (run 2)
+departures: rows transcribe only what the original shows, and GD4 checks a text row by its id; so no row is written for what only the remake shows (R59's author-box rows after dump 211, R63's «ПРОГРАМИ:» line on dump 217, which the original's 8-row window scrolls away, the R42 hint line), and the original's placeholder score rows «**********» on dump 214 (str_0db6_176f) have no row, since the remake shows only real rows (R40 item 2); the report on dump 208 has 8 lines, so the original's 9-row window keeps them all and R57 changes no row
+expect.tsv: written by a scratch script (KOM-249, R11 item 4) from run 1's screens and dumps: the panel (date, weekday, account, BC) at the first main screen (10), on the main screen before each step and at 205, 207, 209 and 212; every box, window and prompt line from dump 11 on that starts with a catalogue string, under that id, cited at the first dump that shows it (a line drawn straight after a frame character keeps its words from the first one that stands as a whole field, support/run.rs has_whole_field); a typed prompt's row is what follows its colon; the 15 memdumps at every cited dump; the panel's weekday cell (line 6) has a row only at those panel dumps; two ids are left out: str_0000_01e9 (a sub-part of the panel's «Вы должны     :» line) and str_0db6_176f (the score table's placeholder rows, R40 item 2); 1072 rows (review round 1 added 205's date and weekday and the line-6 rows of 216 and 217)
