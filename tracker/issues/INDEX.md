@@ -896,6 +896,7 @@ Order (R49 item 3): M3's open tasks (KOM-181 to KOM-186) take priority; an M4 wa
 | [KOM-339](KOM-339.md) | — | Rows for the two-player market list cells not yet pinned (KOM-256 Q5) | backlog (R30) | KOM-256 | Todo |
 | [KOM-340](KOM-340.md) | — | Exchange and property amount prompts: no way to cancel, 0 is refused (owner) | M4, after the weekly reset, with KOM-335 (owner) | — | Done |
 | [KOM-346](KOM-346.md) | — | Yes/no prompts: say that any other key means "no" (R73) | M4, after the weekly reset (owner) | — | Todo |
+| [KOM-347](KOM-347.md) | — | Linux without a sound card: ALSA error lines over the game screen (tester; a player sees it) | M4, after the weekly reset | — | Todo |
 
 ## M4 critical path (DR-4 § 4)
 
