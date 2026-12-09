@@ -42,7 +42,7 @@ cd komersant-ua-remaster
 cargo run -p komersant
 ```
 
-Гра зберігає рекорди в теці користувача: `~/Library/Application Support/komersant` на macOS, `~/.local/share/komersant` на Linux (або `$XDG_DATA_HOME/komersant`). Іншу теку задає `KOMERSANT_DATA_DIR`. Якщо ваші старі файли рекордів (`COMERSnn.TXT`, `COMERSnn.REC`) лежать у теці, звідки ви запускаєте гру, перенесіть їх туди або запускайте з `KOMERSANT_DATA_DIR=.`.
+Гра зберігає рекорди в теці користувача: `~/Library/Application Support/komersant` на macOS, `~/.local/share/komersant` на Linux (або `$XDG_DATA_HOME/komersant`), `%APPDATA%\komersant` на Windows. Іншу теку задає `KOMERSANT_DATA_DIR`. Якщо ваші старі файли рекордів (`COMERSnn.TXT`, `COMERSnn.REC`) лежать у теці, звідки ви запускаєте гру, перенесіть їх туди або запускайте з `KOMERSANT_DATA_DIR=.` (у PowerShell: `$env:KOMERSANT_DATA_DIR="."`).
 
 ### Як грати
 
@@ -110,7 +110,7 @@ cd komersant-ua-remaster
 cargo run -p komersant
 ```
 
-The game keeps its high scores in the per-user data folder: `~/Library/Application Support/komersant` on macOS, `~/.local/share/komersant` on Linux (or `$XDG_DATA_HOME/komersant`). `KOMERSANT_DATA_DIR` sets another folder. If your old score files (`COMERSnn.TXT`, `COMERSnn.REC`) are in the folder you run the game from, move them there, or run with `KOMERSANT_DATA_DIR=.`.
+The game keeps its high scores in the per-user data folder: `~/Library/Application Support/komersant` on macOS, `~/.local/share/komersant` on Linux (or `$XDG_DATA_HOME/komersant`), `%APPDATA%\komersant` on Windows. `KOMERSANT_DATA_DIR` sets another folder. If your old score files (`COMERSnn.TXT`, `COMERSnn.REC`) are in the folder you run the game from, move them there, or run with `KOMERSANT_DATA_DIR=.` (in PowerShell, `$env:KOMERSANT_DATA_DIR="."`).
 
 ### How to play
 

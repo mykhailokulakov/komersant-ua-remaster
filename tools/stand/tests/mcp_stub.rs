@@ -1,3 +1,4 @@
+#![cfg(unix)]
 mod common;
 use common::{lock, placeholder_original, Scratch};
 use std::fs;

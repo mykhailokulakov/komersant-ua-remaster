@@ -56,6 +56,7 @@ pub fn restore() {
     }
 }
 
+#[cfg(unix)]
 pub fn watch_signals() -> std::io::Result<()> {
     use signal_hook::consts::{SIGHUP, SIGINT, SIGQUIT, SIGTERM};
     let mut signals = signal_hook::iterator::Signals::new([SIGINT, SIGTERM, SIGHUP, SIGQUIT])?;
@@ -65,5 +66,20 @@ pub fn watch_signals() -> std::io::Result<()> {
             std::process::exit(128 + sig);
         }
     });
+    Ok(())
+}
+
+#[cfg(windows)]
+pub fn watch_signals() -> std::io::Result<()> {
+    use signal_hook::consts::{SIGBREAK, SIGINT};
+    for sig in [SIGINT, SIGBREAK] {
+        #[allow(unsafe_code)]
+        unsafe {
+            signal_hook::low_level::register(sig, move || {
+                restore();
+                std::process::exit(128 + sig);
+            })?;
+        }
+    }
     Ok(())
 }

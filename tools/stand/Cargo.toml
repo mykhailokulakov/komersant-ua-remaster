@@ -5,7 +5,9 @@ edition = "2021"
 description = "Runs the original in DOSBox-X from a copy, types a script or feeds it through VCLOCK, records screens (the reference stand)"
 
 [dependencies]
+sha256 = { path = "../sha256" }
+
+[target.'cfg(unix)'.dependencies]
 printable = { path = "../printable" }
 vclock = { path = "../vclock" }
 screen = { path = "../screen" }
-sha256 = { path = "../sha256" }

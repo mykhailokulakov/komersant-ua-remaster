@@ -1,3 +1,4 @@
+#![cfg(unix)]
 use std::io::{Read, Write};
 use std::process::{Child, Command, Stdio};
 use std::sync::{Arc, Mutex};

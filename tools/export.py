@@ -59,7 +59,7 @@ def kind_of(path):
         return "markdown"
     if ext in BINARY:
         return "binary"
-    if name == ".gitignore" or ext in (".txt", ".tsv"):
+    if name in (".gitignore", ".gitattributes") or ext in (".txt", ".tsv"):
         return "hashlines"
     kinds = {".rs": "rust", ".py": "python", ".sh": "sh", ".toml": "toml", ".yml": "yaml", ".yaml": "yaml"}
     if ext not in kinds:
@@ -526,7 +526,7 @@ def refs(text):
             yield m.group(0)
 
 
-def faults(repo, full, entries, dest, quoted_hash=None):
+def faults(repo, full, entries, dest, quoted_hash=None, exec_bits=os.name != "nt"):
     quoted_hash = QUOTED_HASH if quoted_hash is None else quoted_hash
     out = []
     want = {p: m for m, _, p in entries}
@@ -543,7 +543,8 @@ def faults(repo, full, entries, dest, quoted_hash=None):
             seen[rel] = "100755" if os.stat(p).st_mode & 0o100 else "100644"
     out += [f"{p}: not on the allow-list" for p in sorted(set(seen) - set(want))]
     out += [f"{p}: missing from the export" for p in sorted(set(want) - set(seen))]
-    out += [f"{p}: mode {seen[p]}, the commit has {want[p]}" for p in sorted(set(seen) & set(want)) if seen[p] != want[p]]
+    out += [f"{p}: mode {seen[p]}, the commit has {want[p]}" for p in sorted(set(seen) & set(want))
+            if exec_bits and seen[p] != want[p]]
     hashes = {}
     for rel in sorted(set(seen) & set(want)):
         out += [f"{rel}: a tracker reference in the path: {r}" for r in refs(rel)]
@@ -603,6 +604,7 @@ def python_faults(rel, private, public):
 
 def selfcheck():
     bad = []
+    posix = os.name != "nt"
 
     def expect(label, got, want):
         if got != want:
@@ -620,10 +622,18 @@ def selfcheck():
         for path, to in links:
             os.symlink(to, os.path.join(repo, path))
         subprocess.run(["git", "-C", repo, "add", "-A"], check=True)
+        for path in executable:
+            subprocess.run(["git", "-C", repo, "update-index", "--chmod=+x", path], check=True)
         subprocess.run(["git", "-C", repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t"], check=True)
         return repo
 
-    def run(files, quoted=None, tamper=None, executable=()):
+    def rmtree(d):
+        def again(f, p, _):
+            os.chmod(p, 0o700)
+            f(p)
+        shutil.rmtree(d, **({"onexc": again} if sys.version_info >= (3, 12) else {"onerror": again}))
+
+    def run(files, quoted=None, tamper=None, executable=(), exec_bits=posix):
         repo, dest = plant(files, executable), tempfile.mkdtemp(prefix="export-selfcheck-out-")
         try:
             full, entries = export(repo, "HEAD", dest)
@@ -631,10 +641,10 @@ def selfcheck():
             modes = {p: os.stat(os.path.join(dest, p)).st_mode & 0o777 for _, _, p in entries}
             if tamper:
                 tamper(dest)
-            return out, modes, faults(repo, full, entries, dest, quoted or {})
+            return out, modes, faults(repo, full, entries, dest, quoted or {}, exec_bits)
         finally:
-            shutil.rmtree(repo)
-            shutil.rmtree(dest)
+            rmtree(repo)
+            rmtree(dest)
 
     def refused(label, files, why, links=()):
         repo, dest = plant(files, links=links), tempfile.mkdtemp(prefix="export-selfcheck-out-")
@@ -646,8 +656,8 @@ def selfcheck():
                 bad.append(f"{label}: refused as {e}, want {why!r}")
             expect(f"{label}: nothing written", os.listdir(dest), [])
         finally:
-            shutil.rmtree(repo)
-            shutil.rmtree(dest)
+            rmtree(repo)
+            rmtree(dest)
 
     def stripped(strip, src):
         try:
@@ -668,7 +678,7 @@ def selfcheck():
             "          # a shell comment\n          echo \"#\" ${a#b}\n          x=1  # trailing\n      - with:\n          path: |\n            a/b\n")
     files = {"tools/public-files.txt": listing, "README.md": "# Title\n", "a/x.rs": rust, "a/x.py": python, "a/x.sh": sh,
              "a/x.toml": toml, "a/x.yml": yaml, "a/v.txt": "# header\n1 2\n", "a/t.tsv": "id\tx\n# note\nr\t1\n",
-             "a/.gitignore": "# why\ntarget/\n", "a/LICENSE": "MIT\n", "a/Cargo.lock": "# cargo's header\nversion = 4\n", "a/p.png": "png", "a/private.rs": "fn p() {}\n"}
+             "a/.gitignore": "# why\ntarget/\n", "a/.gitattributes": "# why\n* -text\n", "a/LICENSE": "MIT\n", "a/Cargo.lock": "# cargo's header\nversion = 4\n", "a/p.png": "png", "a/private.rs": "fn p() {}\n"}
 
     out, modes, found = run(files, executable=("a/x.sh",))
     expect("the second scan names the quoted `#`", found,
@@ -681,11 +691,13 @@ def selfcheck():
     expect("toml", out["a/x.toml"], "[package]\nname = \"a#b\"\ns = \"\"\"\n# inside\n\"\"\"\nl = 'x#y'\n")
     expect("yaml", out["a/x.yml"], "on:\n  push:\n    paths: [\"a # b\"]\njobs:\n  a:\n    steps:\n      - uses: x@1\n      - run: |\n"
            "          echo \"#\" ${a#b}\n          x=1\n      - with:\n          path: |\n            a/b\n")
-    expect("txt, tsv, .gitignore", (out["a/v.txt"], out["a/t.tsv"], out["a/.gitignore"]), ("1 2\n", "id\tx\nr\t1\n", "target/\n"))
+    expect("txt, tsv, .gitignore, .gitattributes", (out["a/v.txt"], out["a/t.tsv"], out["a/.gitignore"], out["a/.gitattributes"]),
+           ("1 2\n", "id\tx\nr\t1\n", "target/\n", "* -text\n"))
     expect("verbatim and binary", (out["README.md"], out["a/LICENSE"], out["a/Cargo.lock"], out["a/p.png"]),
            ("# Title\n", "MIT\n", "# cargo's header\nversion = 4\n", "png"))
     expect("the list's own `#` lines", out["tools/public-files.txt"], "tools/public-files.txt\nREADME.md\na/**\n!a/private.rs\n")
-    expect("modes", (modes["a/x.sh"], modes["a/x.rs"]), (0o755, 0o644))
+    if posix:
+        expect("modes", (modes["a/x.sh"], modes["a/x.rs"]), (0o755, 0o644))
 
     expect("rust '\\u{…}' and '\\x..'", stripped(strip_rust, "let u = '\\u{2F}'; // a\nlet h = '\\x2F'; // b\n"),
            "let u = '\\u{2F}';\nlet h = '\\x2F';\n")
@@ -704,6 +716,13 @@ def selfcheck():
             "a/x.yml:3: a `#` that could start a comment", "a/gone.sh: in the quoted-`#` allowance but not exported"])
     files = {**files, "a/x.sh": sh.replace("# quoted text", "quoted text"), "a/x.yml": yaml.replace("a # b", "a b")}
     expect("clean", run(files)[2], [])
+
+    def no_bit(dest):
+        os.chmod(os.path.join(dest, "a/x.sh"), 0o644)
+    expect("no execute bits", run(files, tamper=no_bit, executable=("a/x.sh",), exec_bits=False)[2], [])
+    if posix:
+        expect("execute bits", run(files, tamper=no_bit, executable=("a/x.sh",), exec_bits=True)[2],
+               ["a/x.sh: mode 100644, the commit has 100755"])
 
     forms = ["KO" + "M-7", "KO" + "M 7", "KO" + "M7", "ko" + "m_7", "P" + "R-1", "D" + "R 5", "R" + "9", "r" + "12", "TR" + "5",
              "G" + "6", "G" + "S2", "OR" + "3", "Hu" + "nt 4", "hu" + "nt-4", "_r" + "12"]
@@ -726,8 +745,8 @@ def selfcheck():
             f.write("y = 2  # left\n")
     expect("the tree checks", sorted(run(files, tamper=tamper)[2]), sorted([
         "a/link.rs: a link", "a/extra.txt: not on the allow-list", "a/v.txt: missing from the export",
-        "a/x.rs: mode 100755, the commit has 100644", "a/x.py:11: a comment", "a/t.tsv:3: a `#` line",
-        "a/x.py: its syntax tree differs from the source's without the bare strings"]))
+        "a/x.py:11: a comment", "a/t.tsv:3: a `#` line", "a/x.py: its syntax tree differs from the source's without the bare strings"]
+        + ["a/x.rs: mode 100755, the commit has 100644"] * posix))
     expect("sh -n", run({**files, "a/bad.sh": "if true; then\n"})[2], ["a/bad.sh: sh -n fails"])
 
     HEREDOC = "a here-document, which the export refuses"
@@ -841,10 +860,11 @@ def selfcheck():
             os.makedirs(d)
         with open(os.path.join(full, "keep"), "w") as f:
             f.write("x")
-        os.symlink(repo, os.path.join(links, "repo"))
+        os.symlink(repo, os.path.join(links, "repo"), target_is_directory=True)
         targets = [("the repository", repo), ("inside it", sub), ("a worktree", wt), ("inside a worktree", os.path.join(wt, "sub")),
-                   ("another clone's empty folder", other_sub), ("a link to it", os.path.join(links, "repo", "new")),
-                   ("a relative path", os.path.relpath(os.path.join(sub, "new")))]
+                   ("another clone's empty folder", other_sub), ("a link to it", os.path.join(links, "repo", "new"))]
+        if os.path.splitdrive(os.getcwd())[0] == os.path.splitdrive(sub)[0]:
+            targets.append(("a relative path", os.path.relpath(os.path.join(sub, "new"))))
         if os.path.isdir(os.path.join(repo, "case").swapcase()):
             targets.append(("its empty folder in another case", os.path.join(repo, "case").swapcase()))
         for label, dest in targets + [("not empty", full)]:

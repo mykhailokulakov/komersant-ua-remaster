@@ -22,7 +22,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ toJSON(github.event.repository.private) == 'false' && fromJSON('["ubuntu-24.04", "macos-26"]') || fromJSON('["ubuntu-24.04"]') }}
+        os: ${{ toJSON(github.event.repository.private) == 'false' && fromJSON('["ubuntu-24.04", "macos-26", "windows-2025"]') || fromJSON('["ubuntu-24.04"]') }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

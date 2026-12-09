@@ -789,7 +789,7 @@ pub fn write(dir: &Path, parts: &Parts) -> Result<()> {
 fn write_via_temp(dir: &Path, files: &[(&str, &[u8])]) -> Result<()> {
     let temp = |name: &str| dir.join(format!(".{name}.tmp"));
     for (i, (name, bytes)) in files.iter().enumerate() {
-        let made = fs::OpenOptions::new().write(true).create_new(true).open(temp(name))
+        let made = no_follow(fs::OpenOptions::new().write(true).create_new(true)).open(temp(name))
             .and_then(|mut f| f.write_all(bytes));
         if let Err(e) = made {
             files[..i].iter().for_each(|(n, _)| drop(fs::remove_file(temp(n))));
@@ -801,6 +801,15 @@ fn write_via_temp(dir: &Path, files: &[(&str, &[u8])]) -> Result<()> {
     }
     Ok(())
 }
+
+fn no_follow(options: &mut fs::OpenOptions) -> &mut fs::OpenOptions {
+    #[cfg(windows)]
+    std::os::windows::fs::OpenOptionsExt::custom_flags(options, FILE_FLAG_OPEN_REPARSE_POINT);
+    options
+}
+
+#[cfg(windows)]
+const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
 
 fn holds_translation(c: &Entry, verbatim_uk: &str) -> bool {
     !c.speaker.is_empty() || (!c.uk.is_empty() && c.uk != verbatim_uk)

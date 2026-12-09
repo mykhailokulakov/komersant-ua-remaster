@@ -5,7 +5,10 @@ use std::ffi::OsStr;
 use std::fmt::Write as _;
 use std::fs::{File, OpenOptions};
 use std::io::{ErrorKind, Read, Write};
+#[cfg(unix)]
 use std::os::unix::fs::OpenOptionsExt;
+#[cfg(windows)]
+use std::os::windows::fs::OpenOptionsExt;
 use std::path::{Component, Path, PathBuf};
 
 const SIGNATURE: &str = "KOMERSANT SCORES 1";
@@ -190,7 +193,11 @@ fn make_folder(base: &Path, below: &Path) -> Result<(), SaveProblem> {
 }
 
 fn open_regular(path: &Path) -> Result<Option<File>, ScoreProblem> {
-    let file = match OpenOptions::new().read(true).custom_flags(libc::O_NONBLOCK).open(path) {
+    #[cfg(unix)]
+    let flags = libc::O_NONBLOCK;
+    #[cfg(windows)]
+    let flags = FILE_FLAG_BACKUP_SEMANTICS;
+    let file = match OpenOptions::new().read(true).custom_flags(flags).open(path) {
         Err(e) if e.kind() == ErrorKind::NotFound => return Ok(None),
         Err(_) => return Err(ScoreProblem::Unreadable),
         Ok(f) => f,
@@ -210,8 +217,19 @@ fn clear_temp(temp: &Path) -> Result<(), SaveProblem> {
 }
 
 fn create_temp(path: &Path) -> std::io::Result<File> {
-    OpenOptions::new().write(true).create_new(true).mode(0o644).open(path)
+    let mut options = OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    options.mode(0o644);
+    #[cfg(windows)]
+    options.custom_flags(FILE_FLAG_OPEN_REPARSE_POINT);
+    options.open(path)
 }
+
+#[cfg(windows)]
+const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
+#[cfg(windows)]
+const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
 
 fn set_aside(target: &Path) -> Result<(), SaveProblem> {
     for k in 0..=BAD_MAX {
@@ -350,7 +368,6 @@ fn score_row(r: rec::Row) -> ScoreRow {
 
 #[cfg(test)]
 mod tests {
-    use std::os::unix::ffi::OsStrExt;
 
     #[test]
     fn first_any_case_takes_the_exact_name_then_byte_order() {
@@ -360,12 +377,19 @@ mod tests {
         assert_eq!(pick(&["comers01.txt"], "COMERS01.TXT").as_deref(), Some("comers01.txt"));
         let near = ["COMERS1.TXT", "COMERS01.TXT.bad", ".COMERS01.TXT.tmp", "COMERS01.TX", "COMERS01.REC", "СOMERS01.TXT"];
         assert_eq!(pick(&near, "COMERS01.TXT"), None, "the last starts with a Cyrillic С");
-        let not_utf8 = [OsStr::from_bytes(b"COMERS01.TX\xff"), OsStr::new("comers01.txt")];
+        #[cfg(unix)]
+        let bad = <OsStr as std::os::unix::ffi::OsStrExt>::from_bytes(b"COMERS01.TX\xff").to_owned();
+        #[cfg(windows)]
+        let bad = <std::ffi::OsString as std::os::windows::ffi::OsStringExt>::from_wide(&[0x43, 0x4F, 0x4D, 0xD800]);
+        let not_utf8 = [bad.as_os_str(), OsStr::new("comers01.txt")];
         assert_eq!(first_any_case(not_utf8, "COMERS01.TXT"), Some("comers01.txt"));
     }
 
     use super::*;
+    #[cfg(unix)]
     use std::os::unix::fs::symlink;
+    #[cfg(windows)]
+    use std::os::windows::fs::symlink_file as symlink;
 
     fn table_with(row: usize, name: &str, date: &str) -> ScoreTable {
         let mut t = ScoreTable::empty();
@@ -400,6 +424,10 @@ mod tests {
         let got = create_temp(&d.join(".COMERS01.TXT.tmp")).map(|mut f| f.write_all(b"table"));
         assert_eq!(got.err().map(|e| e.kind()), Some(ErrorKind::AlreadyExists));
         assert_eq!(std::fs::read_to_string(d.join("victim")).unwrap(), "keep me");
+        symlink(d.join("gone"), d.join(".COMERS02.TXT.tmp")).unwrap();
+        let got = create_temp(&d.join(".COMERS02.TXT.tmp")).map(|mut f| f.write_all(b"table"));
+        assert_eq!(got.err().map(|e| e.kind()), Some(ErrorKind::AlreadyExists));
+        assert!(!d.join("gone").exists(), "the dangling link's target was made");
         std::fs::remove_dir_all(&d).unwrap();
     }
 }

@@ -54,7 +54,12 @@ impl Ws {
         fs::write(p, text).unwrap();
     }
     fn check(&self, n: u8) -> (bool, String) {
-        let path = format!("/opt/homebrew/opt/rustup/bin:{}", std::env::var("PATH").unwrap_or_default());
+        self.check_with(n, &[])
+    }
+    fn check_with(&self, n: u8, first: &[PathBuf]) -> (bool, String) {
+        let rest = std::env::var_os("PATH").unwrap_or_default();
+        let ahead = first.iter().cloned().chain([PathBuf::from("/opt/homebrew/opt/rustup/bin")]);
+        let path = std::env::join_paths(ahead.chain(std::env::split_paths(&rest))).unwrap();
         let o = Command::new("sh")
             .args([self.0.join("tools/check_arch.sh").to_str().unwrap(), &n.to_string(), self.0.to_str().unwrap()])
             .env("PATH", path)
@@ -185,4 +190,35 @@ fn extra_build_script_fails_check_5() {
     w.passes(5);
     w.write("remake/domain/build.rs", "fn main() {}\n");
     w.fails_with(5, &["build.rs"]);
+}
+
+const METADATA_CARGO: &str = r#"#!/bin/sh
+[ $# = 4 ] && [ "$*" = "metadata --no-deps --format-version 1" ] || exit 2
+printf '%s\n' '{"packages":[{"targets":[{"kind":["custom-build"],"src_path":"C:\\w\\remake\\domain\\build.rs"}]}]}'
+"#;
+
+#[test]
+fn the_metadata_stand_in_refuses_other_calls() {
+    let file = Path::new(env!("CARGO_TARGET_TMPDIR")).join("layering-metadata-cargo");
+    fs::write(&file, METADATA_CARGO).unwrap();
+    let code = |args: &[&str]| Command::new("sh").arg(&file).args(args).output().unwrap().status.code();
+    assert_eq!(code(&["metadata", "--no-deps", "--format-version", "1"]), Some(0));
+    assert_eq!(code(&["build", "--workspace"]), Some(2), "another command");
+    assert_eq!(code(&["metadata --no-deps", "--format-version", "1"]), Some(2), "the words split otherwise");
+    fs::remove_file(&file).unwrap();
+}
+
+#[test]
+fn a_build_script_in_windows_form_fails_check_5() {
+    let w = Ws::new("x5w");
+    let bin = w.0.join("bin");
+    w.write("bin/cargo", METADATA_CARGO);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(bin.join("cargo"), fs::Permissions::from_mode(0o755)).unwrap();
+    }
+    let (ok, t) = w.check_with(5, &[bin]);
+    assert!(!ok, "check 5 must fail on a Windows-form build script path:\n{t}");
+    assert!(t.contains("build.rs") && t.starts_with('1'), "check 5 output:\n{t}");
 }

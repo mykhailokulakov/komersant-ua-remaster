@@ -7,4 +7,6 @@ edition = "2021"
 app = { path = "../app" }
 domain = { path = "../domain" }
 rec = { path = "../../tools/rec" }
+
+[target.'cfg(unix)'.dependencies]
 libc = "0.2"

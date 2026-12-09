@@ -25,7 +25,10 @@ fn timestamp(secs: libc::time_t, hundredths: u32) -> Timestamp {
 fn local_tm(secs: libc::time_t) -> libc::tm {
     unsafe {
         let mut tm: libc::tm = std::mem::zeroed();
+        #[cfg(unix)]
         libc::localtime_r(&secs, &mut tm);
+        #[cfg(windows)]
+        libc::localtime_s(&mut tm, &secs);
         tm
     }
 }
@@ -51,9 +54,18 @@ mod tests {
 
     fn set_tz(tz: &str) {
         std::env::set_var("TZ", tz);
+        #[cfg(windows)]
+        #[allow(unsafe_code)]
+        unsafe {
+            let value = std::ffi::CString::new(tz).unwrap();
+            assert_eq!(libc::putenv_s(c"TZ".as_ptr(), value.as_ptr()), 0);
+        }
+        #[cfg(unix)]
         extern "C" {
             fn tzset();
         }
+        #[cfg(windows)]
+        use libc::tzset;
         #[allow(unsafe_code)]
         unsafe {
             tzset()
@@ -84,7 +96,7 @@ mod tests {
     #[test]
     fn day_walk_matches_an_independent_calendar() {
         let _g = TZ_LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        set_tz("UTC");
+        set_tz("UTC0");
         let leap = |y: u16| y % 4 == 0 && (y % 100 != 0 || y % 400 == 0);
         let (mut y, mut m, mut d) = (1970u16, 1u8, 1u8);
         let mut secs: libc::time_t = 0;

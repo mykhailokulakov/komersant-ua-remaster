@@ -2,6 +2,7 @@ use adapter_highscores::HighScoreFiles;
 use app::ports::HighScoreRepository;
 use domain::high_scores::ScoreTable;
 use std::fs;
+#[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
@@ -121,6 +122,7 @@ fn with_a_rec_only_a_save_writes_comers01_txt() {
     fs::remove_dir_all(&d).unwrap();
 }
 
+#[cfg(unix)]
 #[test]
 fn a_folder_that_cannot_be_listed_still_loads_and_saves() {
     let d = dir("unlisted");

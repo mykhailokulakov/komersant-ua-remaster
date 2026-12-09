@@ -12,11 +12,11 @@ case $n in
 domain v0.1.0" ] || fail "check 3: dependency set is not exactly app and domain" ;;
 4) out=$(grep -L '^#!\[no_std\]' remake/domain/src/lib.rs remake/app/src/lib.rs || true)
    [ -z "$out" ] || fail "check 4: no #![no_std] line in: $out" ;;
-5) cargo metadata --no-deps --format-version 1 | python3 -I -c '
+5) cargo metadata --no-deps --format-version 1 | "${PYTHON:-python3}" -I -c '
 import json, sys
 m = json.load(sys.stdin)
 bad = [t["src_path"] for p in m["packages"] for t in p["targets"]
-       if "custom-build" in t["kind"] and ("/remake/domain/" in t["src_path"] or "/remake/app/" in t["src_path"])]
+       if "custom-build" in t["kind"] and any(d in t["src_path"].replace("\\", "/") for d in ("/remake/domain/", "/remake/app/"))]
 print(len(bad)); [print(b) for b in bad]; sys.exit(1 if bad else 0)' ;;
 6) out=$(grep -rnE 'cfg_attr|target_|\b(unix|windows|feature)\b|\binclude|\bpath\b|\bextern\b' remake/domain/src remake/app/src --include='*.rs' \
      | grep -vxE '[^:]+:[0-9]+:extern crate alloc;' || true)

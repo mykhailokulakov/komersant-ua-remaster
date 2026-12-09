@@ -141,10 +141,17 @@ fn game_seed(now: Timestamp) -> u32 {
     std::env::var("KOMERSANT_SEED").ok().and_then(|s| u32::from_str_radix(&s, 16).ok()).unwrap_or_else(|| randomize_seed(now))
 }
 
+#[cfg(windows)]
+const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
+
 fn open_log(music: Option<(&str, &[u8])>) -> Result<(PathBuf, Shared), String> {
     let t = SystemClock.now();
     let name = format!("komersant-debug-{:04}{:02}{:02}-{:02}{:02}{:02}.log", t.year, t.month, t.day, t.hour, t.minute, t.second);
-    let file = std::fs::File::options().write(true).create_new(true).open(&name).map_err(|_| name.clone())?;
+    let mut options = std::fs::File::options();
+    options.write(true).create_new(true);
+    #[cfg(windows)]
+    std::os::windows::fs::OpenOptionsExt::custom_flags(&mut options, FILE_FLAG_OPEN_REPARSE_POINT);
+    let file = options.open(&name).map_err(|_| name.clone())?;
     let sha = music.map(|(f, bytes)| (f, sha256(bytes)));
     let log = Log::create(Box::new(file), Box::new(|| SystemClock.now()), BUILD, sha.as_ref().map(|(f, s)| (*f, s.as_str())));
     Ok((PathBuf::from(name), log))

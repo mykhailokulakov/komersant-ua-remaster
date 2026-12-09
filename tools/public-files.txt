@@ -27,3 +27,4 @@ docs/screenshot.png
 .github/workflows/checks.yml
 .github/workflows/release.yml
 .gitignore
+.gitattributes

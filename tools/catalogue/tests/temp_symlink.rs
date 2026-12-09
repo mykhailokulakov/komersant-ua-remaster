@@ -1,5 +1,9 @@
 use catalogue::{Parts, SCREEN_IMAGE_FILE};
-use std::{fs, os::unix::fs::symlink, path::{Path, PathBuf}};
+#[cfg(unix)]
+use std::os::unix::fs::symlink;
+#[cfg(windows)]
+use std::os::windows::fs::symlink_file as symlink;
+use std::{fs, path::{Path, PathBuf}};
 
 fn scratch(tag: &str) -> (PathBuf, PathBuf, PathBuf) {
     let base = std::env::temp_dir().join(format!("{tag}-{}", std::process::id()));

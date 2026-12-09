@@ -3,6 +3,14 @@ set -eu
 cd "$(dirname "$0")/.."
 root=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "public-tree: not inside a git checkout" >&2; exit 1; }
 cd "$root"
+py=/usr/bin/python3
+windows=
+case $(uname -s) in MINGW* | MSYS* | CYGWIN*) windows=1 ;; esac
+if [ -n "$windows" ]; then
+  py=$(command -v python || command -v python3) || { echo "public-tree: no python on PATH" >&2; exit 1; }
+  "$py" -c 'import sys; sys.exit(sys.version_info < (3, 9))' || { echo "public-tree: $py is not Python 3.9 or later" >&2; exit 1; }
+fi
+export PYTHON="$py"
 made=
 tmp=
 cleanup() {
@@ -18,12 +26,15 @@ if [ -f EXPORTED_FROM ]; then
   tree=$root
 else
   [ $# -eq 1 ] || { echo "public-tree: give DIR, a folder that does not exist yet" >&2; exit 1; }
-  case "$1" in /*) ;; *) echo "public-tree: DIR must be an absolute path" >&2; exit 1 ;; esac
+  dir=$1
+  [ -z "$windows" ] || dir=$(cygpath -m "$dir")
+  set -- "$dir"
+  case "$1" in /*) ;; [A-Za-z]:/*) [ -n "$windows" ] || { echo "public-tree: DIR must be an absolute path" >&2; exit 1; } ;; *) echo "public-tree: DIR must be an absolute path" >&2; exit 1 ;; esac
   [ ! -e "$1" ] && [ ! -L "$1" ] || { echo "public-tree: $1 already exists" >&2; exit 1; }
   [ -d "$(dirname "$1")" ] || { echo "public-tree: the folder that holds $1 does not exist" >&2; exit 1; }
   made=$1
   export CARGO_TARGET_DIR="$made/target"
-  /usr/bin/python3 -I tools/export.py HEAD "$made"
+  "$py" -I tools/export.py HEAD "$made"
   git -C "$made" init -q
   git -C "$made" add -A
   git -C "$made" -c user.name="public-tree" -c user.email="public-tree@commers.local" commit -qm "public tree"
@@ -36,8 +47,8 @@ for n in 1 2 3 4 5 6; do tools/check_arch.sh "$n"; done
 tools/release-build.sh
 cargo run -q --locked -p catalogue -- check .
 cargo run -q --locked -p catalogue -- complete .
-/usr/bin/python3 -I tools/real48.py 84 0 2000
-/usr/bin/python3 -I tools/export.py --selfcheck
+"$py" -I tools/real48.py 84 0 2000
+"$py" -I tools/export.py --selfcheck
 tmp=$(mktemp -d)
 log=$tmp/test.log
 { cargo test --workspace --locked --no-fail-fast 2>&1 && s=0 || s=$?; echo "$s" >"$tmp/status"; } | tee "$log"

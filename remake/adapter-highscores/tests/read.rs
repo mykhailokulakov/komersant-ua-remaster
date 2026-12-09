@@ -3,11 +3,14 @@ use app::ports::{HighScoreRepository, ScoreProblem};
 use domain::high_scores::ScoreTable;
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::process::Command;
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{mpsc, Arc};
-use std::thread;
-use std::time::Duration;
+#[cfg(unix)]
+use std::{
+    process::Command,
+    sync::atomic::{AtomicBool, Ordering},
+    sync::{mpsc, Arc},
+    thread,
+    time::Duration,
+};
 
 fn data() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/rada-1991")
@@ -154,17 +157,22 @@ fn a_length_byte_over_its_field_refuses_the_file() {
 #[test]
 fn a_file_that_is_not_regular_is_refused() {
     let dir = dir_with("not-regular", None);
+    #[cfg(unix)]
     std::os::unix::fs::symlink("/dev/zero", dir.join(file_name(0))).unwrap();
+    #[cfg(windows)]
+    std::os::windows::fs::symlink_dir(&dir, dir.join(file_name(0))).unwrap();
     fs::create_dir(dir.join(file_name(1))).unwrap();
     let files = HighScoreFiles::new(dir);
     assert_eq!(files.load(0), Err(ScoreProblem::NotAFile));
     assert_eq!(files.load(1), Err(ScoreProblem::NotAFile));
 }
 
+#[cfg(unix)]
 fn mkfifo(path: &Path) {
     assert!(Command::new("mkfifo").arg(path).status().unwrap().success());
 }
 
+#[cfg(unix)]
 fn within_5_s<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> T {
     let (tx, rx) = mpsc::channel();
     thread::spawn(move || tx.send(f()));
@@ -172,6 +180,7 @@ fn within_5_s<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> T {
         .expect("load blocked for over 5 s")
 }
 
+#[cfg(unix)]
 #[test]
 fn a_fifo_and_a_symlink_to_a_fifo_are_refused_without_blocking() {
     let dir = dir_with("fifo", None);
@@ -188,6 +197,7 @@ fn a_fifo_and_a_symlink_to_a_fifo_are_refused_without_blocking() {
     );
 }
 
+#[cfg(unix)]
 #[test]
 fn a_fifo_swapped_in_during_loads_never_blocks() {
     let dir = dir_with("swap", None);

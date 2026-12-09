@@ -3,7 +3,8 @@ use app::ports::{HighScoreRepository, SaveProblem, ScoreProblem};
 use domain::high_scores::{ScoreRow, ScoreTable, ShippedPlayer};
 use domain::real48::Real48;
 use std::fs;
-use std::os::unix::fs::{symlink, PermissionsExt};
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::mpsc;
@@ -19,11 +20,26 @@ fn dir(test: &str) -> PathBuf {
     if dir.exists() {
         #[cfg(target_os = "macos")]
         let _ = Command::new("chflags").arg("-R").arg("nouchg").arg(&dir).status();
+        #[cfg(unix)]
         let _ = fs::set_permissions(&dir, fs::Permissions::from_mode(0o755));
         fs::remove_dir_all(&dir).unwrap();
     }
     fs::create_dir_all(&dir).unwrap();
     dir
+}
+
+fn link_file(target: impl AsRef<Path>, link: impl AsRef<Path>) {
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(target, link).unwrap();
+    #[cfg(windows)]
+    std::os::windows::fs::symlink_file(target, link).unwrap();
+}
+
+fn link_dir(target: impl AsRef<Path>, link: impl AsRef<Path>) {
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(target, link).unwrap();
+    #[cfg(windows)]
+    std::os::windows::fs::symlink_dir(target, link).unwrap();
 }
 
 fn entries(dir: &Path) -> Vec<String> {
@@ -177,6 +193,7 @@ fn a_table_the_reader_would_refuse_is_not_written() {
     assert!(entries(&d).is_empty());
 }
 
+#[cfg(unix)]
 #[test]
 fn a_write_failure_is_reported_and_keeps_the_old_file() {
     let d = dir("read-only");
@@ -211,7 +228,7 @@ fn a_symlink_is_set_aside_and_never_written_through() {
     let outside = dir("outside");
     fs::write(outside.join("victim"), "keep me").unwrap();
     let d = dir("symlink");
-    symlink(outside.join("victim"), d.join(txt_name(5))).unwrap();
+    link_file(outside.join("victim"), d.join(txt_name(5)));
     HighScoreFiles::new(&d).save(5, &table()).unwrap();
     assert_eq!(fs::read_to_string(outside.join("victim")).unwrap(), "keep me");
     assert!(fs::symlink_metadata(d.join("COMERS05.TXT.bad")).unwrap().file_type().is_symlink());
@@ -225,7 +242,7 @@ fn a_symlink_to_a_good_table_is_set_aside_too() {
     HighScoreFiles::new(&outside).save(5, &ScoreTable::empty()).unwrap();
     let before = fs::read(outside.join(txt_name(5))).unwrap();
     let d = dir("symlink-good");
-    symlink(outside.join(txt_name(5)), d.join(txt_name(5))).unwrap();
+    link_file(outside.join(txt_name(5)), d.join(txt_name(5)));
     assert_eq!(HighScoreFiles::new(&d).load(5), Ok(ScoreTable::empty()), "the reader follows it and accepts the table");
     HighScoreFiles::new(&d).save(5, &table()).unwrap();
     assert!(fs::symlink_metadata(d.join("COMERS05.TXT.bad")).unwrap().file_type().is_symlink(), "the link is set aside");
@@ -238,7 +255,7 @@ fn a_symlink_at_the_temp_name_is_never_written_through() {
     let outside = dir("outside-temp");
     fs::write(outside.join("victim"), "keep me").unwrap();
     let d = dir("temp-symlink");
-    symlink(outside.join("victim"), d.join(".COMERS02.TXT.tmp")).unwrap();
+    link_file(outside.join("victim"), d.join(".COMERS02.TXT.tmp"));
     assert_eq!(HighScoreFiles::new(&d).save(2, &table()), Ok(()));
     assert_eq!(fs::read_to_string(outside.join("victim")).unwrap(), "keep me");
     assert_eq!(entries(&outside), ["victim"]);
@@ -286,8 +303,28 @@ fn the_temp_file_is_removed_after_a_failed_write() {
     assert_eq!(fs::read(d.join(txt_name(9))).unwrap(), before);
 }
 
+#[cfg(windows)]
+#[test]
+fn the_temp_file_is_removed_after_a_failed_rename_over_a_held_file() {
+    use std::os::windows::fs::OpenOptionsExt;
+    let d = dir("held");
+    let files = HighScoreFiles::new(&d);
+    files.save(9, &ScoreTable::empty()).unwrap();
+    let before = fs::read(d.join(txt_name(9))).unwrap();
+    const FILE_SHARE_READ: u32 = 1;
+    let held = fs::OpenOptions::new().read(true).share_mode(FILE_SHARE_READ).open(d.join(txt_name(9))).unwrap();
+    let got = files.save(9, &table());
+    let left = entries(&d);
+    drop(held);
+    assert_eq!(got, Err(SaveProblem::Unwritable));
+    assert_eq!(left, ["COMERS09.TXT"], "no temp file left");
+    assert_eq!(fs::read(d.join(txt_name(9))).unwrap(), before);
+}
+
+#[cfg(unix)]
 const OVER_LIMIT_CHILD: &str = "KOMERSANT_OVER_LIMIT_DIR";
 
+#[cfg(unix)]
 #[test]
 fn the_temp_file_is_removed_after_a_write_over_the_size_limit() {
     if let Some(d) = std::env::var_os(OVER_LIMIT_CHILD) {
@@ -316,15 +353,18 @@ fn the_temp_file_is_removed_after_a_write_over_the_size_limit() {
 fn a_directory_or_a_fifo_is_set_aside_without_blocking() {
     let d = dir("not-a-file");
     fs::create_dir(d.join(txt_name(6))).unwrap();
+    let tables: &'static [u8] = if cfg!(unix) { &[6, 7] } else { &[6] };
+    #[cfg(unix)]
     assert!(Command::new("mkfifo").arg(d.join(txt_name(7))).status().unwrap().success());
     let (tx, rx) = mpsc::channel();
     let dd = d.clone();
     thread::spawn(move || {
         let files = HighScoreFiles::new(&dd);
-        tx.send((files.save(6, &table()), files.save(7, &table()))).unwrap();
+        tx.send(tables.iter().map(|&n| files.save(n, &table())).collect::<Vec<_>>()).unwrap();
     });
-    assert_eq!(rx.recv_timeout(Duration::from_secs(5)).expect("save blocked"), (Ok(()), Ok(())));
-    assert_eq!(entries(&d), ["COMERS06.TXT", "COMERS06.TXT.bad", "COMERS07.TXT", "COMERS07.TXT.bad"]);
+    assert_eq!(rx.recv_timeout(Duration::from_secs(5)).expect("save blocked"), vec![Ok(()); tables.len()]);
+    let want: Vec<String> = tables.iter().flat_map(|&n| [txt_name(n), format!("{}.bad", txt_name(n))]).collect();
+    assert_eq!(entries(&d), want);
     assert!(fs::metadata(d.join("COMERS06.TXT.bad")).unwrap().is_dir());
 }
 
@@ -386,15 +426,21 @@ fn the_base_is_never_made() {
 fn a_symlink_where_the_folder_goes_is_refused() {
     let outside = dir("folder-link-target");
     let d = dir("folder-link");
-    symlink(&outside, d.join("komersant")).unwrap();
+    link_dir(&outside, d.join("komersant"));
     for form in ["komersant", "komersant/", "komersant/.", "./komersant/./"] {
         assert_eq!(HighScoreFiles::new(d.join(form)).save(1, &table()), Err(SaveProblem::Unwritable), "{form}");
         assert_eq!(HighScoreFiles::with_shipped_below(&d, form).save(1, &table()), Err(SaveProblem::Unwritable), "{form} below the base");
     }
-    symlink(&outside, d.join("share")).unwrap();
+    link_dir(&outside, d.join("share"));
     assert_eq!(HighScoreFiles::with_shipped_below(&d, "share/komersant").save(1, &table()), Err(SaveProblem::Unwritable), "a link at a level");
-    symlink(outside.join("made"), d.join("dangling")).unwrap();
+    link_dir(outside.join("made"), d.join("dangling"));
     assert_eq!(HighScoreFiles::new(d.join("dangling")).save(1, &table()), Err(SaveProblem::Unwritable), "a dangling link");
+    #[cfg(windows)]
+    {
+        let made = Command::new("cmd").arg("/C").arg("mklink").arg("/J").arg(d.join("junction")).arg(&outside).output().unwrap();
+        assert!(made.status.success(), "mklink /J: {}", String::from_utf8_lossy(&made.stderr));
+        assert_eq!(HighScoreFiles::new(d.join("junction")).save(1, &table()), Err(SaveProblem::Unwritable), "a junction");
+    }
     assert!(entries(&outside).is_empty(), "nothing written or made through a link");
     fs::write(d.join("file"), "keep me").unwrap();
     assert_eq!(HighScoreFiles::new(d.join("file")).save(1, &table()), Err(SaveProblem::Unwritable));
@@ -405,7 +451,7 @@ fn a_symlink_where_the_folder_goes_is_refused() {
 fn a_link_at_the_base_is_followed() {
     let real = dir("base-real");
     let d = dir("base-link");
-    symlink(&real, d.join("home")).unwrap();
+    link_dir(&real, d.join("home"));
     HighScoreFiles::with_shipped_below(d.join("home"), "share/komersant").save(1, &table()).unwrap();
     assert_eq!(entries(&real.join("share/komersant")), ["COMERS01.TXT"]);
 }

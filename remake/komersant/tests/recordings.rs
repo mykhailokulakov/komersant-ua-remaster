@@ -386,6 +386,7 @@ fn a_dump_file_not_named_as_the_stand_names_it_is_a_fault() {
     assert_one_fault(&copy, "dumps/7.cash: not NN.EXT");
 }
 
+#[cfg(unix)]
 #[test]
 #[cfg_attr(no_verify, ignore = "private file (KOMERSANT_NO_VERIFY)")]
 fn an_unreadable_dump_file_is_a_fault() {

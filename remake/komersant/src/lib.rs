@@ -287,6 +287,9 @@ pub fn data_dir(os: &str, var: impl Fn(&str) -> Option<OsString>, is_dir: impl F
         return adapter_highscores::split(dir);
     }
     let usable = |name: &str| set(name).filter(|p| p.is_absolute() && is_dir(p));
+    if os == "windows" {
+        return usable("APPDATA").map_or_else(|| (PathBuf::from("."), PathBuf::new()), |appdata| (appdata, PathBuf::from("komersant")));
+    }
     let xdg = (os != "macos").then(|| usable("XDG_DATA_HOME")).flatten();
     let below = if os == "macos" { "Library/Application Support/komersant" } else { ".local/share/komersant" };
     match (xdg, usable("HOME")) {
@@ -469,37 +472,47 @@ mod tests {
         assert!(Music::from_bytes(BUILT_IN_MUSIC).is_some());
     }
 
-    fn data_dir_with(os: &str, vars: &[(&str, &str)]) -> (String, String) {
-        let (base, below) = data_dir(os, |k| vars.iter().find(|(n, _)| *n == k).map(|(_, v)| OsString::from(v)), |p| ["/h", "/x"].contains(&p.to_str().unwrap()));
-        (base.to_str().unwrap().to_owned(), below.to_str().unwrap().to_owned())
+    fn abs(name: &str) -> String {
+        if cfg!(windows) { format!("C:\\{name}") } else { format!("/{name}") }
+    }
+
+    fn data_dir_with(os: &str, vars: &[(&str, &str)]) -> (PathBuf, PathBuf) {
+        let folders = [abs("h"), abs("x")].map(PathBuf::from);
+        data_dir(os, |k| vars.iter().find(|(n, _)| *n == k).map(|(_, v)| OsString::from(v)), |p| folders.iter().any(|f| f == p))
     }
 
     #[test]
     fn the_data_folder_per_system() {
-        let p = |base: &str, below: &str| (base.to_owned(), below.to_owned());
-        let mac = p("/h", "Library/Application Support/komersant");
-        let linux = p("/h", ".local/share/komersant");
-        assert_eq!(data_dir_with("macos", &[("HOME", "/h")]), mac);
-        assert_eq!(data_dir_with("macos", &[("HOME", "/h"), ("XDG_DATA_HOME", "/x")]), mac, "macOS has no XDG");
-        assert_eq!(data_dir_with("macos", &[("XDG_DATA_HOME", "/x")]), p(".", ""), "macOS has no XDG, even with no HOME");
-        assert_eq!(data_dir_with("linux", &[("HOME", "/h")]), linux);
-        assert_eq!(data_dir_with("linux", &[("HOME", "/h"), ("XDG_DATA_HOME", "/x")]), p("/x", "komersant"));
-        assert_eq!(data_dir_with("linux", &[("XDG_DATA_HOME", "/x")]), p("/x", "komersant"), "no HOME, a usable XDG_DATA_HOME (SPEC 5)");
-        for xdg in ["", "x", "./x", "/gone"] {
-            assert_eq!(data_dir_with("linux", &[("HOME", "/h"), ("XDG_DATA_HOME", xdg)]), linux, "XDG_DATA_HOME {xdg:?}");
+        let p = |base: &str, below: &str| (PathBuf::from(base), PathBuf::from(below));
+        let (h, x, gone) = (abs("h"), abs("x"), abs("gone"));
+        let (h, x, gone) = (h.as_str(), x.as_str(), gone.as_str());
+        let mac = p(h, "Library/Application Support/komersant");
+        let linux = p(h, ".local/share/komersant");
+        let windows = p(h, "komersant");
+        assert_eq!(data_dir_with("macos", &[("HOME", h)]), mac);
+        assert_eq!(data_dir_with("macos", &[("HOME", h), ("XDG_DATA_HOME", x)]), mac, "macOS has no XDG");
+        assert_eq!(data_dir_with("macos", &[("XDG_DATA_HOME", x)]), p(".", ""), "macOS has no XDG, even with no HOME");
+        assert_eq!(data_dir_with("linux", &[("HOME", h)]), linux);
+        assert_eq!(data_dir_with("linux", &[("HOME", h), ("XDG_DATA_HOME", x)]), p(x, "komersant"));
+        assert_eq!(data_dir_with("linux", &[("XDG_DATA_HOME", x)]), p(x, "komersant"), "no HOME, a usable XDG_DATA_HOME (SPEC 5)");
+        for xdg in ["", "x", "./x", gone] {
+            assert_eq!(data_dir_with("linux", &[("HOME", h), ("XDG_DATA_HOME", xdg)]), linux, "XDG_DATA_HOME {xdg:?}");
             assert_eq!(data_dir_with("linux", &[("XDG_DATA_HOME", xdg)]), p(".", ""), "XDG_DATA_HOME {xdg:?} and no HOME");
         }
-        for os in ["macos", "linux"] {
-            let home = if os == "macos" { &mac } else { &linux };
-            for (dir, want) in [("/d", p("/", "d")), ("/d/", p("/", "d")), ("/d/.", p("/", "d")), ("/h/k", p("/h", "k")), (".", p(".", "")), ("x", p(".", "x")), ("s/c/", p("s", "c"))] {
-                assert_eq!(data_dir_with(os, &[("HOME", "/h"), ("XDG_DATA_HOME", "/x"), ("KOMERSANT_DATA_DIR", dir)]), want, "{os}: the override {dir:?}");
+        assert_eq!(data_dir_with("windows", &[("APPDATA", h)]), windows);
+        assert_eq!(data_dir_with("windows", &[("APPDATA", h), ("HOME", x), ("XDG_DATA_HOME", x)]), windows, "Windows has no HOME or XDG");
+        assert_eq!(data_dir_with("windows", &[("HOME", h), ("XDG_DATA_HOME", x)]), p(".", ""), "no APPDATA: the current folder");
+        let not_absolute: &[&str] = if cfg!(windows) { &["\\h", "C:h"] } else { &[] };
+        for (os, home, var) in [("macos", &mac, "HOME"), ("linux", &linux, "HOME"), ("windows", &windows, "APPDATA")] {
+            for (dir, want) in [("/d", p("/", "d")), ("/d/", p("/", "d")), ("/d/.", p("/", "d")), (&*format!("{h}/k"), p(h, "k")), (".", p(".", "")), ("x", p(".", "x")), ("s/c/", p("s", "c"))] {
+                assert_eq!(data_dir_with(os, &[(var, h), ("XDG_DATA_HOME", x), ("KOMERSANT_DATA_DIR", dir)]), want, "{os}: the override {dir:?}");
             }
-            for dir in ["", "..", "../x", "a/../b", "/h/.."] {
-                assert_eq!(&data_dir_with(os, &[("HOME", "/h"), ("KOMERSANT_DATA_DIR", dir)]), home, "{os}: the override {dir:?} is refused");
+            for dir in ["", "..", "../x", "a/../b", &*format!("{h}/..")] {
+                assert_eq!(&data_dir_with(os, &[(var, h), ("KOMERSANT_DATA_DIR", dir)]), home, "{os}: the override {dir:?} is refused");
             }
-            for h in [None, Some(""), Some("h"), Some("/gone")] {
-                let vars: Vec<(&str, &str)> = h.map(|h| ("HOME", h)).into_iter().collect();
-                assert_eq!(data_dir_with(os, &vars), p(".", ""), "{os}: HOME {h:?}");
+            for v in [None, Some(""), Some("h"), Some(gone)].into_iter().chain(not_absolute.iter().map(|v| Some(*v))) {
+                let vars: Vec<(&str, &str)> = v.map(|v| (var, v)).into_iter().collect();
+                assert_eq!(data_dir_with(os, &vars), p(".", ""), "{os}: {var} {v:?}");
             }
         }
     }
@@ -537,6 +550,7 @@ mod tests {
         }
     }
 
+    #[cfg(unix)]
     #[test]
     fn a_fifo_never_blocks_the_start() {
         let d = dir("fifo");
