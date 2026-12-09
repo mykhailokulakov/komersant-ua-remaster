@@ -1,0 +1,38 @@
+name: checks
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["tracker/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  GIT_OPTIONAL_LOCKS: "0"
+jobs:
+  public-tree:
+    name: public tree (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ toJSON(github.event.repository.private) == 'false' && fromJSON('["ubuntu-24.04", "macos-26"]') || fromJSON('["ubuntu-24.04"]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: libasound (cpal's ALSA host), lsof (the stand's peer check), and no sound card
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -q -y libasound2-dev pkg-config lsof
+          if ls /dev/snd/pcm* 2>/dev/null; then echo "::error::the runner has a sound device"; exit 1; fi
+      - name: Rust toolchain from rust-toolchain.toml (with x86_64-unknown-none for check 2)
+        run: rustup toolchain install && cargo --version
+      - name: the public tree's checks (the export of HEAD, or this checkout when it is an export)
+        run: tools/public-tree.sh "$RUNNER_TEMP/public-tree"

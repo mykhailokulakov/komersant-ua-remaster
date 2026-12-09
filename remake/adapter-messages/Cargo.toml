@@ -1,0 +1,12 @@
+[package]
+name = "adapter-messages"
+version = "0.1.0"
+edition = "2021"
+build = "../../tools/no_verify.rs"
+
+[dependencies]
+app = { path = "../app" }
+domain = { path = "../domain" }
+
+[dev-dependencies]
+catalogue = { path = "../../tools/catalogue" }

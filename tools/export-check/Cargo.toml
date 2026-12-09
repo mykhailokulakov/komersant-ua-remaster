@@ -1,0 +1,9 @@
+[package]
+name = "export-check"
+version = "0.1.0"
+edition = "2021"
+description = "Checks a public export with other lexers than the stripper's: no comment left in Rust or TOML, and no other token changed"
+
+[dependencies]
+proc-macro2 = { version = "=1.0.107", default-features = false, features = ["span-locations"] }
+toml_parser = { version = "=1.1.6", default-features = false, features = ["std"] }

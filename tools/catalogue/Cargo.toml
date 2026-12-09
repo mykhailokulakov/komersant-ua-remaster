@@ -1,0 +1,10 @@
+[package]
+name = "catalogue"
+version = "0.1.0"
+edition = "2021"
+build = "../../tools/no_verify.rs"
+description = "Extracts every user-visible string referenced by the original's code into the translation catalogue"
+
+[dependencies]
+printable = { path = "../printable" }
+encoding_rs = "0.8"

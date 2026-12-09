@@ -1,0 +1,9 @@
+.venv
+__pycache__/
+.DS_Store
+re/image.bin
+re/asm/
+/target/
+.part*.tmp
+re/image.bin.new
+re/procs.tsv

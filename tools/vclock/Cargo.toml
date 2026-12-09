@@ -1,0 +1,6 @@
+[package]
+name = "vclock"
+version = "0.1.0"
+edition = "2021"
+build = "../../tools/no_verify.rs"
+description = "Writes VCLOCK.COM, a DOS resident virtual clock for the reference stand"
