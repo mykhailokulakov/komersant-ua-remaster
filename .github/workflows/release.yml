@@ -1,0 +1,144 @@
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: the tag of an existing release, such as v1.0.1
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ inputs.tag }}
+  cancel-in-progress: false
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  GIT_OPTIONAL_LOCKS: "0"
+  TAG: ${{ inputs.tag }}
+jobs:
+  macos:
+    if: toJSON(github.event.repository.private) == 'false'
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.pack.outputs.sha }}
+    steps:
+      - name: the tag is a version tag
+        run: |
+          case $TAG in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "::error::not a version tag"; exit 1 ;; esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - name: toolchain with both macOS targets
+        run: rustup toolchain install && rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: both slices through release-build.sh, one universal file, the launcher, one zip
+        id: pack
+        run: |
+          for t in aarch64-apple-darwin x86_64-apple-darwin; do CARGO_BUILD_TARGET=$t tools/release-build.sh; done
+          mkdir -p pkg/Komersant
+          lipo -create -output pkg/Komersant/komersant target/aarch64-apple-darwin/release/komersant target/x86_64-apple-darwin/release/komersant
+          for a in arm64 x86_64; do lipo pkg/Komersant/komersant -verify_arch "$a"; done
+          cp tools/launch/macos.sh pkg/Komersant/Komersant.command
+          chmod 755 pkg/Komersant/komersant pkg/Komersant/Komersant.command
+          f=komersant-$TAG-macos.zip
+          (cd pkg && ditto -c -k --norsrc --noextattr --noacl --keepParent Komersant "../$f")
+          sha=$(shasum -a 256 "$f" | cut -d' ' -f1)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: attach
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "komersant-$TAG-macos.zip" --clobber
+  linux:
+    if: toJSON(github.event.repository.private) == 'false'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.pack.outputs.sha }}
+    steps:
+      - name: the tag is a version tag
+        run: |
+          case $TAG in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "::error::not a version tag"; exit 1 ;; esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - name: libasound (cpal's ALSA host)
+        run: sudo apt-get update -q && sudo apt-get install -q -y libasound2-dev pkg-config
+      - name: toolchain
+        run: rustup toolchain install
+      - name: the binary through release-build.sh, the launcher, one tar.gz
+        id: pack
+        run: |
+          tools/release-build.sh
+          mkdir -p pkg/Komersant
+          cp target/release/komersant pkg/Komersant/komersant
+          cp tools/launch/linux.sh pkg/Komersant/komersant.sh
+          chmod 755 pkg/Komersant/komersant pkg/Komersant/komersant.sh
+          echo "highest glibc symbol: $(objdump -T pkg/Komersant/komersant | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -n 1)"
+          f=komersant-$TAG-linux-x86_64.tar.gz
+          tar -C pkg -czf "$f" Komersant
+          sha=$(sha256sum "$f" | cut -d' ' -f1)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: attach
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "komersant-$TAG-linux-x86_64.tar.gz" --clobber
+  windows:
+    if: vars.KOMERSANT_WINDOWS_RELEASE == 'on'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: off until the owner has tried a Windows build
+        run: exit 1
+  sums:
+    needs: [macos, linux]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: SHA256SUMS from the builds, checked against the attached files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAC_SHA: ${{ needs.macos.outputs.sha }}
+          LINUX_SHA: ${{ needs.linux.outputs.sha }}
+        run: |
+          mkdir sums
+          cd sums
+          printf '%s  %s\n' "$MAC_SHA" "komersant-$TAG-macos.zip" "$LINUX_SHA" "komersant-$TAG-linux-x86_64.tar.gz" > SHA256SUMS
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "komersant-$TAG-macos.zip" -p "komersant-$TAG-linux-x86_64.tar.gz"
+          sha256sum -c SHA256SUMS
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" SHA256SUMS --clobber
+
+  linux-start:
+    needs: sums
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: download, check, unpack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dl
+          cd dl
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "komersant-$TAG-linux-x86_64.tar.gz" -p SHA256SUMS
+          sha256sum -c --ignore-missing SHA256SUMS
+          tar -xzf "komersant-$TAG-linux-x86_64.tar.gz"
+          test -x Komersant/komersant && test -x Komersant/komersant.sh
+          ldd Komersant/komersant
+      - name: the launcher starts the game to its opening picture
+        run: |
+          mkdir "$RUNNER_TEMP/home"
+          log=$RUNNER_TEMP/start.log
+          sleep 8 | HOME=$RUNNER_TEMP/home TERM=xterm-256color timeout 15 script -q -e -c "stty rows 25 cols 80; ./dl/Komersant/komersant.sh" "$log" > /dev/null || s=$?
+          echo "script exit: ${s:-0}"
+          n=$(grep -o '▒' "$log" | wc -l)
+          echo "shade cells drawn: $n"
+          if grep -q 'Замалий' "$log"; then echo "::error::the game said the terminal is too small"; exit 1; fi
+          [ "$n" -ge 1000 ] || { echo "::error::no opening picture"; exit 1; }
+          test -z "$(ls -A "$RUNNER_TEMP/home")"

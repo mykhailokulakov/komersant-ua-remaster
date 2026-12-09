@@ -114,7 +114,7 @@ str_0ab6_1c05	0AB6:1C05	____________________________	U0AB6.proc_1c3a; not text: 
 str_0ab6_1c22	0AB6:1C22	   Починайте роботу	U0AB6.proc_1c3a; Ви-imperative (institution); follows the player name	system
 str_0db6_0660	0DB6:0660	 	U0DB6.proc_0662; not text: blank cell	system
 str_0db6_0907	0DB6:0907	 	U0DB6.proc_0909; not text: blank cell	system
-str_0db6_0ad2	0DB6:0AD2	ня 	U0DB6.proc_0b1e; unit suffix after a number ending in 1: the stem str_0db6_0afb + this row = гривня; the original applies this by last digit only, teens included, reproduced as is	system
+str_0db6_0ad2	0DB6:0AD2	ня 	U0DB6.proc_0b1e; unit suffix after a number ending in 1 but not 11: the stem str_0db6_0afb + this row = гривня; the remake chooses the ending by the last two digits, teens included, so 11-14 take str_0db6_0ad8 (money_ending_index); the original's last-digit choice is bank F-5	system
 str_0db6_0ad5	0DB6:0AD5	ні 	U0DB6.proc_0b1e; after last digit 2-4: the stem str_0db6_0afb + this row = гривні	system
 str_0db6_0ad8	0DB6:0AD8	ень	U0DB6.proc_0b1e; all other endings: the stem str_0db6_0afb + this row = гривень; the Russian row is the whole ending, this row's ru	system
 str_0db6_0afb	0DB6:0AFB	 грив	U0DB6.proc_0b1e; glossary: hryvnia (the currency); the ending comes from rows 116-118	system
