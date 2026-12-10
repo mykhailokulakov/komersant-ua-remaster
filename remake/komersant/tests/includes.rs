@@ -61,6 +61,10 @@ fn target(root: &Path, file: &Path, lit: &str) -> Result<String, String> {
     Ok(parts.join("/"))
 }
 
+fn repo_name(rel: &Path) -> String {
+    rel.to_string_lossy().replace('\\', "/")
+}
+
 fn offences(root: &Path, list: &str) -> Vec<String> {
     let mut files = vec![];
     for d in ["remake", "tools"] {
@@ -70,7 +74,7 @@ fn offences(root: &Path, list: &str) -> Vec<String> {
     let mut out = vec![];
     for f in &files {
         let source = std::fs::read_to_string(f).unwrap_or_else(|e| panic!("{}: {e}", f.display()));
-        let name = f.strip_prefix(root).unwrap().display().to_string();
+        let name = repo_name(f.strip_prefix(root).unwrap());
         for (line, lit) in includes(&strip_comments(&source)) {
             let why = match lit.map(|lit| target(root, f, lit)) {
                 None => "cannot read a plain string literal path here, so it is refused".to_string(),
@@ -109,6 +113,12 @@ fn the_list_reads_globs_and_exceptions() {
         assert!(!is_public(list, p), "{p}");
     }
     assert!(glob("a/*.bin", "a/x.bin") && !glob("a/*.bin", "a/b/x.bin") && glob("a/b*", "a/b"));
+}
+
+#[test]
+fn a_windows_path_is_named_with_slashes() {
+    assert_eq!(repo_name(Path::new(r"remake\x\src\lib.rs")), "remake/x/src/lib.rs");
+    assert_eq!(repo_name(Path::new("remake/x/src/lib.rs")), "remake/x/src/lib.rs");
 }
 
 #[test]

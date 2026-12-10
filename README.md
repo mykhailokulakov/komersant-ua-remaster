@@ -19,9 +19,9 @@
 1. Відкрийте [сторінку останнього випуску](https://github.com/mykhailokulakov/komersant-ua-remaster/releases/latest) і завантажте файл для своєї системи:
    - Mac (Intel чи Apple silicon): `komersant-<версія>-macos.zip`;
    - Linux (x86_64): `komersant-<версія>-linux-x86_64.tar.gz`.
-2. Відкрийте завантажений файл: з'явиться тека «Komersant». Safari розпаковує її сам.
+2. Розпакуйте завантажений архів: з'явиться тека «Komersant». Safari на Mac розпаковує архів сам. На Linux розпакуйте його у файловому менеджері або командою `tar -xzf komersant-<версія>-linux-x86_64.tar.gz`.
 3. **Mac:** двічі клацніть `Komersant.command`. Програма не підписана в Apple, тому першого разу macOS її не відкриє. Тоді виберіть меню Apple > «Системні параметри» > «Приватність і безпека», знайдіть унизу повідомлення про `Komersant.command` і натисніть «Все одно відкрити». Введіть пароль і ще раз двічі клацніть `Komersant.command`. Це потрібно лише один раз. Кнопка з'являється приблизно на годину після спроби відкрити файл.
-4. **Linux:** двічі клацніть `komersant.sh`. Якщо файл відкрився як текст, клацніть його правою кнопкою й виберіть «Запустити як програму». Якщо такого пункту немає, увімкніть у властивостях файлу «Дозволити виконання як програми».
+4. **Linux:** двічі клацніть `komersant.sh` у теці «Komersant». Якщо файл відкрився як текст, клацніть його правою кнопкою й виберіть «Запустити як програму». Якщо такого пункту немає, увімкніть у властивостях файлу «Дозволити виконання як програми». Грі потрібна звукова бібліотека ALSA, і зазвичай вона вже є в системі. Якщо гра не запускається, на Ubuntu чи Debian встановіть бібліотеку: `sudo apt install libasound2t64`, а на старіших випусках `sudo apt install libasound2`.
 5. Гра відкриється у вікні терміналу розміром 80 × 25. Якщо вікно замале, розтягніть його й запустіть гру знову. Рекорди зберігаються самі.
 
 Перевірити завантаження можна за файлом `SHA256SUMS` на тій самій сторінці.
@@ -87,9 +87,9 @@ No programming or installing needed.
 1. Open the [latest release page](https://github.com/mykhailokulakov/komersant-ua-remaster/releases/latest) and download the file for your system:
    - Mac (Intel or Apple silicon): `komersant-<version>-macos.zip`;
    - Linux (x86_64): `komersant-<version>-linux-x86_64.tar.gz`.
-2. Open the downloaded file to get a «Komersant» folder. Safari unpacks it for you.
+2. Unpack the downloaded archive to get a «Komersant» folder. Safari on a Mac unpacks it for you. On Linux, unpack it in your file manager or with `tar -xzf komersant-<version>-linux-x86_64.tar.gz`.
 3. **Mac:** double-click `Komersant.command`. The program is not signed with Apple, so the first time macOS will not open it. Choose Apple menu > System Settings > Privacy & Security, find the message about `Komersant.command` near the bottom, and click "Open Anyway". Enter your password and double-click `Komersant.command` again. You need to do this only once. The button stays there for about an hour after you try to open the file.
-4. **Linux:** double-click `komersant.sh`. If it opens as text, right-click it and choose "Run as a Program". If there is no such item, allow it to run as a program in the file's properties.
+4. **Linux:** double-click `komersant.sh` in the «Komersant» folder. If it opens as text, right-click it and choose "Run as a Program". If there is no such item, allow it to run as a program in the file's properties. The game needs the ALSA sound library, and it is usually already on the system. If the game does not start, on Ubuntu or Debian install the library: `sudo apt install libasound2t64`, or on older releases `sudo apt install libasound2`.
 5. The game opens in an 80 × 25 terminal window. If the window is too small, make it larger and start the game again. High scores are saved automatically.
 
 You can check a download against the `SHA256SUMS` file on the same page.

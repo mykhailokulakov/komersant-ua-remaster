@@ -16,8 +16,23 @@ env:
   GIT_OPTIONAL_LOCKS: "0"
   TAG: ${{ inputs.tag }}
 jobs:
-  macos:
+  tag:
     if: toJSON(github.event.repository.private) == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: the tag is a version tag, and its release exists and is still a pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          [[ $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::not a version tag"; exit 1; }
+          p=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isPrerelease --jq .isPrerelease) || {
+            echo "::error::no release for this tag, or gh failed"; exit 1; }
+          [ "$p" = true ] || { echo "::error::the release is not a pre-release; a Latest release is never rebuilt"; exit 1; }
+
+  macos:
+    needs: tag
     runs-on: macos-26
     timeout-minutes: 30
     permissions:
@@ -25,9 +40,6 @@ jobs:
     outputs:
       sha: ${{ steps.pack.outputs.sha }}
     steps:
-      - name: the tag is a version tag
-        run: |
-          case $TAG in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "::error::not a version tag"; exit 1 ;; esac
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: refs/tags/${{ inputs.tag }}
@@ -50,9 +62,12 @@ jobs:
       - name: attach
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" "komersant-$TAG-macos.zip" --clobber
+        run: |
+          [ "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isPrerelease --jq .isPrerelease)" = true ] || { echo "::error::the release is no longer a pre-release"; exit 1; }
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "komersant-$TAG-macos.zip" --clobber
+
   linux:
-    if: toJSON(github.event.repository.private) == 'false'
+    needs: tag
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     permissions:
@@ -60,9 +75,6 @@ jobs:
     outputs:
       sha: ${{ steps.pack.outputs.sha }}
     steps:
-      - name: the tag is a version tag
-        run: |
-          case $TAG in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "::error::not a version tag"; exit 1 ;; esac
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: refs/tags/${{ inputs.tag }}
@@ -87,7 +99,10 @@ jobs:
       - name: attach
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" "komersant-$TAG-linux-x86_64.tar.gz" --clobber
+        run: |
+          [ "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isPrerelease --jq .isPrerelease)" = true ] || { echo "::error::the release is no longer a pre-release"; exit 1; }
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "komersant-$TAG-linux-x86_64.tar.gz" --clobber
+
   windows:
     if: vars.KOMERSANT_WINDOWS_RELEASE == 'on'
     runs-on: windows-2025
@@ -112,7 +127,8 @@ jobs:
           cd sums
           printf '%s  %s\n' "$MAC_SHA" "komersant-$TAG-macos.zip" "$LINUX_SHA" "komersant-$TAG-linux-x86_64.tar.gz" > SHA256SUMS
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "komersant-$TAG-macos.zip" -p "komersant-$TAG-linux-x86_64.tar.gz"
-          sha256sum -c SHA256SUMS
+          sha256sum -c --strict SHA256SUMS
+          [ "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isPrerelease --jq .isPrerelease)" = true ] || { echo "::error::the release is no longer a pre-release"; exit 1; }
           gh release upload "$TAG" -R "$GITHUB_REPOSITORY" SHA256SUMS --clobber
 
   linux-start:
@@ -127,18 +143,23 @@ jobs:
           mkdir dl
           cd dl
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "komersant-$TAG-linux-x86_64.tar.gz" -p SHA256SUMS
-          sha256sum -c --ignore-missing SHA256SUMS
+          sha256sum -c --strict --ignore-missing SHA256SUMS
           tar -xzf "komersant-$TAG-linux-x86_64.tar.gz"
-          test -x Komersant/komersant && test -x Komersant/komersant.sh
-          ldd Komersant/komersant
+          test -x Komersant/komersant
+          test -x Komersant/komersant.sh
+          ldd Komersant/komersant > ldd.txt
+          cat ldd.txt
+          if grep -q 'not found' ldd.txt; then echo "::error::a library the game needs is missing"; exit 1; fi
       - name: the launcher starts the game to its opening picture
         run: |
           mkdir "$RUNNER_TEMP/home"
           log=$RUNNER_TEMP/start.log
-          sleep 8 | HOME=$RUNNER_TEMP/home TERM=xterm-256color timeout 15 script -q -e -c "stty rows 25 cols 80; ./dl/Komersant/komersant.sh" "$log" > /dev/null || s=$?
+          sleep 8 | env -u XDG_DATA_HOME -u KOMERSANT_DATA_DIR HOME="$RUNNER_TEMP/home" TERM=xterm-256color timeout 15 script -q -e -c "stty rows 25 cols 80; ./dl/Komersant/komersant.sh" "$log" > /dev/null || s=$?
           echo "script exit: ${s:-0}"
           n=$(grep -o '▒' "$log" | wc -l)
           echo "shade cells drawn: $n"
           if grep -q 'Замалий' "$log"; then echo "::error::the game said the terminal is too small"; exit 1; fi
           [ "$n" -ge 1000 ] || { echo "::error::no opening picture"; exit 1; }
+          if grep -q 'Гра завершилася з помилкою' "$log"; then echo "::error::the game exited with an error"; exit 1; fi
+          [ "${s:-0}" = 124 ] || { echo "::error::the game ended by itself (exit ${s:-0})"; exit 1; }
           test -z "$(ls -A "$RUNNER_TEMP/home")"
