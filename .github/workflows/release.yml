@@ -104,14 +104,50 @@ jobs:
           gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "komersant-$TAG-linux-x86_64.tar.gz" --clobber
 
   windows:
+    needs: tag
     if: vars.KOMERSANT_WINDOWS_RELEASE == 'on'
     runs-on: windows-2025
     timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.pack.outputs.sha }}
+    defaults:
+      run:
+        shell: bash
     steps:
-      - name: off until the owner has tried a Windows build
-        run: exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - name: toolchain
+        run: rustup toolchain install
+      - name: the binary through release-build.sh, the launcher, one zip
+        id: pack
+        run: |
+          tools/release-build.sh
+          mkdir -p pkg/Komersant
+          cp target/release-build/komersant.exe pkg/Komersant/komersant.exe
+          sed 's/$/\r/' tools/launch/windows.bat > pkg/Komersant/Komersant.bat
+          timeout 60 cmd //c 'pkg\Komersant\Komersant.bat' < /dev/null > smoke.txt 2>&1 || s=$?
+          echo "launcher exit: ${s:-0}"
+          cat smoke.txt
+          [ "${s:-0}" != 124 ] || { echo "::error::the game did not end without a console"; exit 1; }
+          grep -q 'Гра завершилася з помилкою' smoke.txt || { echo "::error::the launcher did not print its error line"; exit 1; }
+          f=komersant-$TAG-windows-x86_64.zip
+          (cd pkg && 7z a -tzip -bd "../$f" Komersant)
+          sha=$(sha256sum "$f" | cut -d' ' -f1)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: attach
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isPrerelease --jq .isPrerelease)" = true ] || { echo "::error::the release is no longer a pre-release"; exit 1; }
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "komersant-$TAG-windows-x86_64.zip" --clobber
+
   sums:
-    needs: [macos, linux]
+    needs: [macos, linux, windows]
+    if: ${{ !cancelled() && needs.macos.result == 'success' && needs.linux.result == 'success' && needs.windows.result != 'failure' && needs.windows.result != 'cancelled' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -122,17 +158,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MAC_SHA: ${{ needs.macos.outputs.sha }}
           LINUX_SHA: ${{ needs.linux.outputs.sha }}
+          WIN_SHA: ${{ needs.windows.outputs.sha }}
         run: |
           mkdir sums
           cd sums
           printf '%s  %s\n' "$MAC_SHA" "komersant-$TAG-macos.zip" "$LINUX_SHA" "komersant-$TAG-linux-x86_64.tar.gz" > SHA256SUMS
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "komersant-$TAG-macos.zip" -p "komersant-$TAG-linux-x86_64.tar.gz"
+          if [ -n "$WIN_SHA" ]; then
+            printf '%s  %s\n' "$WIN_SHA" "komersant-$TAG-windows-x86_64.zip" >> SHA256SUMS
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "komersant-$TAG-windows-x86_64.zip"
+          fi
           sha256sum -c --strict SHA256SUMS
           [ "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isPrerelease --jq .isPrerelease)" = true ] || { echo "::error::the release is no longer a pre-release"; exit 1; }
           gh release upload "$TAG" -R "$GITHUB_REPOSITORY" SHA256SUMS --clobber
 
   linux-start:
     needs: sums
+    if: ${{ !cancelled() && needs.sums.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

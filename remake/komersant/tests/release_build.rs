@@ -80,7 +80,7 @@ fn the_stand_ins_refuse_other_calls() {
 
 #[test]
 fn a_clean_windows_binary_passes_with_the_windows_flags() {
-    let root = checkout("clean", "no path here");
+    let root = checkout("clean", "/cargo\\registry\\src\\x\\lib.rs");
     let (ok, said) = run(&root);
     assert!(ok && said == "release-build ok\n", "{said}");
     assert_eq!(fs::read(root.join("target/release-build/komersant.exe")).unwrap(), fs::read(root.join("komersant.exe")).unwrap());
@@ -95,6 +95,15 @@ fn a_clean_windows_binary_passes_with_the_windows_flags() {
             "-Ctarget-feature=+crt-static".to_owned(),
         ]
     );
+    fs::remove_dir_all(&root).unwrap();
+}
+
+#[test]
+fn a_remap_rewritten_by_msys_fails_the_scan() {
+    let root = checkout("msys", "C:/msys64/cargo\\registry\\src\\x\\lib.rs");
+    let (ok, said) = run(&root);
+    assert!(!ok && said == "release-build: the binary holds Git Bash's folder on 1 lines\n", "{said}");
+    assert!(!root.join("target/release-build").exists(), "a failed run leaves no copy");
     fs::remove_dir_all(&root).unwrap();
 }
 

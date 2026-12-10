@@ -28,7 +28,9 @@ fn local_tm(secs: libc::time_t) -> libc::tm {
         #[cfg(unix)]
         libc::localtime_r(&secs, &mut tm);
         #[cfg(windows)]
-        libc::localtime_s(&mut tm, &secs);
+        if libc::localtime_s(&mut tm, &secs) != 0 {
+            tm = std::mem::zeroed();
+        }
         tm
     }
 }
@@ -123,5 +125,15 @@ mod tests {
         set_tz("EET-2");
         let t = timestamp(951863405, 7);
         assert_eq!((t.year, t.month, t.day, t.hour, t.minute, t.second, t.hundredths), (2000, 3, 1, 0, 30, 5, 7));
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn a_time_localtime_s_refuses_gives_a_zeroed_tm() {
+        let _g = TZ_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        set_tz("UTC0");
+        let tm = local_tm(-1);
+        let fields = [tm.tm_sec, tm.tm_min, tm.tm_hour, tm.tm_mday, tm.tm_mon, tm.tm_year, tm.tm_wday, tm.tm_yday, tm.tm_isdst];
+        assert_eq!(fields, [0; 9]);
     }
 }

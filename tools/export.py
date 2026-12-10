@@ -61,7 +61,7 @@ def kind_of(path):
         return "binary"
     if name in (".gitignore", ".gitattributes") or ext in (".txt", ".tsv"):
         return "hashlines"
-    kinds = {".rs": "rust", ".py": "python", ".sh": "sh", ".toml": "toml", ".yml": "yaml", ".yaml": "yaml"}
+    kinds = {".rs": "rust", ".py": "python", ".sh": "sh", ".toml": "toml", ".yml": "yaml", ".yaml": "yaml", ".bat": "batch"}
     if ext not in kinds:
         raise Refused(f"{path}: no stripping rule for this file type")
     return kinds[ext]
@@ -444,6 +444,13 @@ def strip_hashlines(src):
     return "".join(l for l in src.splitlines(keepends=True) if not l.startswith("#"))
 
 
+def strip_batch(src):
+    for n, line in enumerate(src.splitlines(), 1):
+        if re.search(r"(?i)\brem\b|::|%=|^\s*@?\s*:", line):
+            raise Refused(f"line {n}: a batch comment (`rem`, `::`, a `:` label or `%=`), which the export refuses")
+    return src
+
+
 def strip_markdown(src):
     for n, line in enumerate(src.splitlines(), 1):
         if "<!--" in line:
@@ -454,7 +461,7 @@ def strip_markdown(src):
 
 
 STRIP = {"rust": strip_rust, "python": strip_python, "sh": strip_sh, "toml": strip_toml, "yaml": strip_yaml,
-         "hashlines": strip_hashlines, "markdown": strip_markdown, "verbatim": lambda s: s}
+         "hashlines": strip_hashlines, "batch": strip_batch, "markdown": strip_markdown, "verbatim": lambda s: s}
 
 
 def git(repo, *args):
@@ -676,9 +683,10 @@ def selfcheck():
     toml = '# head\n[package]\nname = "a#b"  # trailing\ns = """\n# inside\n"""\nl = \'x#y\'\n'
     yaml = ("# head\non:\n  push:\n    paths: [\"a # b\"]\njobs:\n  a:\n    steps:\n      - uses: x@1 # v1\n      - run: |\n"
             "          # a shell comment\n          echo \"#\" ${a#b}\n          x=1  # trailing\n      - with:\n          path: |\n            a/b\n")
+    BAT = '@echo off\nchcp 65001 >nul\nif "%s%"=="0" exit /b 0\necho Remark: «x» & set /p _=\n'
     files = {"tools/public-files.txt": listing, "README.md": "# Title\n", "a/x.rs": rust, "a/x.py": python, "a/x.sh": sh,
              "a/x.toml": toml, "a/x.yml": yaml, "a/v.txt": "# header\n1 2\n", "a/t.tsv": "id\tx\n# note\nr\t1\n",
-             "a/.gitignore": "# why\ntarget/\n", "a/.gitattributes": "# why\n* -text\n", "a/LICENSE": "MIT\n", "a/Cargo.lock": "# cargo's header\nversion = 4\n", "a/p.png": "png", "a/private.rs": "fn p() {}\n"}
+             "a/.gitignore": "# why\ntarget/\n", "a/.gitattributes": "# why\n* -text\n", "a/x.bat": BAT, "a/LICENSE": "MIT\n", "a/Cargo.lock": "# cargo's header\nversion = 4\n", "a/p.png": "png", "a/private.rs": "fn p() {}\n"}
 
     out, modes, found = run(files, executable=("a/x.sh",))
     expect("the second scan names the quoted `#`", found,
@@ -693,6 +701,7 @@ def selfcheck():
            "          echo \"#\" ${a#b}\n          x=1\n      - with:\n          path: |\n            a/b\n")
     expect("txt, tsv, .gitignore, .gitattributes", (out["a/v.txt"], out["a/t.tsv"], out["a/.gitignore"], out["a/.gitattributes"]),
            ("1 2\n", "id\tx\nr\t1\n", "target/\n", "* -text\n"))
+    expect("bat, byte for byte", out["a/x.bat"], BAT)
     expect("verbatim and binary", (out["README.md"], out["a/LICENSE"], out["a/Cargo.lock"], out["a/p.png"]),
            ("# Title\n", "MIT\n", "# cargo's header\nversion = 4\n", "png"))
     expect("the list's own `#` lines", out["tools/public-files.txt"], "tools/public-files.txt\nREADME.md\na/**\n!a/private.rs\n")
@@ -839,6 +848,9 @@ def selfcheck():
         ("python shared line", "a/z.py", 'x = 1; "s"\n', "a/z.py: line 1: a bare string shares its line"),
         ("python shared line, after", "a/z.py", 'y = 0\n"s"; x = 1\n', "a/z.py: line 2: a bare string shares its line"),
         ("python parse", "a/z.py", "def (\n", "a/z.py: does not parse"),
+        *[(f"bat {label}", "a/z.bat", f"@echo off\n{text}\n", "a/z.bat: line 2: a batch comment")
+          for label, text in (("rem", "rem x"), ("@REM", "@REM x"), ("rem after &", "echo a & rem x"), ("::", ":: x"),
+                              ("rem alone", "Rem"), ("label", " @:x note"), ("%= =%", "echo a %= note =%"))],
     ]
     for label, path, text, why in cases:
         refused(label, {**files, path: text}, why)

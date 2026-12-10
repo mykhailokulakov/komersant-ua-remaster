@@ -25,7 +25,7 @@ n=$(printf '%s\n' "$bin" | awk 'NF { n++ } END { print n + 0 }')
 [ -f "$bin" ] || { echo "release-build: the executable cargo named is not a file" >&2; exit 1; }
 forms() {
   printf '%s\n' "$1"
-  [ -z "$windows" ] || { printf '%s\n' "$1" | tr '\\' /; cygpath -u "$1"; }
+  [ -z "$windows" ] || { printf '%s\n' "$1" | tr '\\' /; cygpath -u "$1" | grep -v -x / || :; }
 }
 icase=
 [ -z "$windows" ] || icase=-i
@@ -41,6 +41,7 @@ scan() {
 scan "the home folder" "$home"
 scan "cargo's home" "$cargo_home"
 scan "this checkout's path" "$root"
+[ -z "$windows" ] || scan "Git Bash's folder" "$(cygpath -w /)"
 [ "$bad" = 0 ] || exit 1
 mkdir -p target
 mkdir "$copy"
