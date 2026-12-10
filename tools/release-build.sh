@@ -2,6 +2,8 @@
 set -eu
 cd "$(dirname "$0")/.."
 root=$(pwd -P)
+copy=target/release-build
+rm -rf "$copy"
 home=$HOME
 cargo_home=${CARGO_HOME:-$HOME/.cargo}
 windows=
@@ -40,4 +42,7 @@ scan "the home folder" "$home"
 scan "cargo's home" "$cargo_home"
 scan "this checkout's path" "$root"
 [ "$bad" = 0 ] || exit 1
+mkdir -p target
+mkdir "$copy"
+cp "$bin" "$copy/"
 echo "release-build ok"

@@ -83,6 +83,7 @@ fn a_clean_windows_binary_passes_with_the_windows_flags() {
     let root = checkout("clean", "no path here");
     let (ok, said) = run(&root);
     assert!(ok && said == "release-build ok\n", "{said}");
+    assert_eq!(fs::read(root.join("target/release-build/komersant.exe")).unwrap(), fs::read(root.join("komersant.exe")).unwrap());
     let flags: Vec<String> = fs::read_to_string(root.join("flags")).unwrap().split('\u{1f}').map(String::from).collect();
     let checkout = format!("C:\\msys64{}", root.display()).replace('/', "\\");
     assert_eq!(
@@ -107,9 +108,12 @@ fn a_planted_windows_form_path_fails_the_scan() {
         ("cargo", "C:\\Users\\tester\\.cargo\\registry", "cargo's home"),
     ] {
         let root = checkout(name, planted);
+        fs::create_dir_all(root.join("target/release-build")).unwrap();
+        fs::write(root.join("target/release-build/komersant.exe"), "MZ\0stale\0").unwrap();
         let (ok, said) = run(&root);
         assert!(!ok && said.contains(&format!("release-build: the binary holds {kind} on 1 lines")), "{planted}: {said}");
         assert!(!said.contains("tester"), "the output names no path: {said}");
+        assert!(!root.join("target/release-build").exists(), "{planted}: a failed scan leaves no copy");
         fs::remove_dir_all(&root).unwrap();
     }
     let root = checkout("checkout", "");

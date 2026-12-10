@@ -49,9 +49,9 @@ jobs:
       - name: both slices through release-build.sh, one universal file, the launcher, one zip
         id: pack
         run: |
-          for t in aarch64-apple-darwin x86_64-apple-darwin; do CARGO_BUILD_TARGET=$t tools/release-build.sh; done
+          for t in aarch64-apple-darwin x86_64-apple-darwin; do CARGO_BUILD_TARGET=$t tools/release-build.sh; mv target/release-build/komersant "komersant-$t"; done
           mkdir -p pkg/Komersant
-          lipo -create -output pkg/Komersant/komersant target/aarch64-apple-darwin/release/komersant target/x86_64-apple-darwin/release/komersant
+          lipo -create -output pkg/Komersant/komersant komersant-aarch64-apple-darwin komersant-x86_64-apple-darwin
           for a in arm64 x86_64; do lipo pkg/Komersant/komersant -verify_arch "$a"; done
           cp tools/launch/macos.sh pkg/Komersant/Komersant.command
           chmod 755 pkg/Komersant/komersant pkg/Komersant/Komersant.command
@@ -88,7 +88,7 @@ jobs:
         run: |
           tools/release-build.sh
           mkdir -p pkg/Komersant
-          cp target/release/komersant pkg/Komersant/komersant
+          cp target/release-build/komersant pkg/Komersant/komersant
           cp tools/launch/linux.sh pkg/Komersant/komersant.sh
           chmod 755 pkg/Komersant/komersant pkg/Komersant/komersant.sh
           echo "highest glibc symbol: $(objdump -T pkg/Komersant/komersant | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -n 1)"

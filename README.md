@@ -14,13 +14,13 @@
 
 ### Завантажити й грати
 
-Програмувати чи щось встановлювати не треба.
+Нічого збирати не треба.
 
 1. Відкрийте [сторінку останнього випуску](https://github.com/mykhailokulakov/komersant-ua-remaster/releases/latest) і завантажте файл для своєї системи:
    - Mac (Intel чи Apple silicon): `komersant-<версія>-macos.zip`;
    - Linux (x86_64): `komersant-<версія>-linux-x86_64.tar.gz`.
 2. Розпакуйте завантажений архів: з'явиться тека «Komersant». Safari на Mac розпаковує архів сам. На Linux розпакуйте його у файловому менеджері або командою `tar -xzf komersant-<версія>-linux-x86_64.tar.gz`.
-3. **Mac:** двічі клацніть `Komersant.command`. Програма не підписана в Apple, тому першого разу macOS її не відкриє. Тоді виберіть меню Apple > «Системні параметри» > «Приватність і безпека», знайдіть унизу повідомлення про `Komersant.command` і натисніть «Все одно відкрити». Введіть пароль і ще раз двічі клацніть `Komersant.command`. Це потрібно лише один раз. Кнопка з'являється приблизно на годину після спроби відкрити файл.
+3. **Mac:** двічі клацніть `Komersant.command`. Програма не має підпису Apple, тому першого разу macOS її не відкриє: з'явиться вікно «"Komersant.command" Not Opened» (назва з англійської macOS). Натисніть у ньому «Готово» ("Done"). Потім виберіть меню Apple > «Системні параметри» > «Приватність і безпека», знайдіть унизу повідомлення про `Komersant.command` і натисніть «Все одно відкрити» ("Open Anyway"). Кнопка буде там приблизно годину після спроби відкрити файл. Далі з'явиться вікно «Open "Komersant.command"?» (назва з англійської macOS): у ньому теж натисніть «Все одно відкрити» ("Open Anyway"). macOS може ще попросити пароль або Touch ID. Після цього гра відкриватиметься звичайним подвійним клацанням.
 4. **Linux:** двічі клацніть `komersant.sh` у теці «Komersant». Якщо файл відкрився як текст, клацніть його правою кнопкою й виберіть «Запустити як програму». Якщо такого пункту немає, увімкніть у властивостях файлу «Дозволити виконання як програми». Грі потрібна звукова бібліотека ALSA, і зазвичай вона вже є в системі. Якщо гра не запускається, на Ubuntu чи Debian встановіть бібліотеку: `sudo apt install libasound2t64`, а на старіших випусках `sudo apt install libasound2`.
 5. Гра відкриється у вікні терміналу розміром 80 × 25. Якщо вікно замале, розтягніть його й запустіть гру знову. Рекорди зберігаються самі.
 
@@ -28,7 +28,7 @@
 
 ### Встановлення з вихідного коду
 
-Потрібні [Rust](https://rustup.rs) (rustup сам встановить потрібну версію) і термінал з UTF-8, кольорами та шрифтом із символами рамок і тіней (░▒▓), щонайменше 80 × 25. Перевірено на macOS і Linux (Ubuntu 24.04); Windows заплановано.
+Потрібні [Rust](https://rustup.rs) (rustup сам встановить потрібну версію) і термінал з UTF-8, кольорами та шрифтом із символами рамок і тіней (░▒▓), щонайменше 80 × 25. Перевірено на macOS і Linux (Ubuntu 24.04). На Windows гра збирається й проходить автоматичні перевірки, але вручну її ще не перевіряли.
 
 На Linux (Ubuntu чи Debian) спершу встановіть git, curl, засоби збирання й звукову бібліотеку ALSA:
 
@@ -76,19 +76,19 @@ cargo run -p komersant
 
 ## English
 
-A remaster of «Комерсант», an economic strategy game for DOS made in Kyiv in 1991. The original was written by V. A. Kharchenko and published by Rada Ltd. The remaster was made out of nostalgia, to preserve a Ukrainian game from 1991. It is fully translated into Ukrainian and runs in a modern terminal. The game's rules, numbers and randomness follow the original faithfully, except for a few deliberate changes.
+A remaster of «Комерсант», an economic strategy game for DOS made in Kyiv in 1991. The original was written by V. A. Kharchenko and published by Rada Ltd. The remaster was made out of nostalgia, to preserve a classic of Ukrainian game-making. It is fully translated into Ukrainian and runs in a modern terminal. The game's rules, numbers and randomness follow the original faithfully, except for a few deliberate changes.
 
 Status: fully playable, and checked against the original.
 
 ### Download and play
 
-No programming or installing needed.
+You don't need to build anything.
 
 1. Open the [latest release page](https://github.com/mykhailokulakov/komersant-ua-remaster/releases/latest) and download the file for your system:
    - Mac (Intel or Apple silicon): `komersant-<version>-macos.zip`;
    - Linux (x86_64): `komersant-<version>-linux-x86_64.tar.gz`.
 2. Unpack the downloaded archive to get a «Komersant» folder. Safari on a Mac unpacks it for you. On Linux, unpack it in your file manager or with `tar -xzf komersant-<version>-linux-x86_64.tar.gz`.
-3. **Mac:** double-click `Komersant.command`. The program is not signed with Apple, so the first time macOS will not open it. Choose Apple menu > System Settings > Privacy & Security, find the message about `Komersant.command` near the bottom, and click "Open Anyway". Enter your password and double-click `Komersant.command` again. You need to do this only once. The button stays there for about an hour after you try to open the file.
+3. **Mac:** double-click `Komersant.command`. The program is not signed with Apple, so the first time macOS will not open it: a window says "Komersant.command" Not Opened. Click "Done" in it. Then choose Apple menu > System Settings > Privacy & Security, find the message about `Komersant.command` near the bottom, and click "Open Anyway". The button stays there for about an hour after you try to open the file. A window then asks Open "Komersant.command"?: click "Open Anyway" in it as well. macOS may also ask for your password or Touch ID. After that the game opens with a plain double-click.
 4. **Linux:** double-click `komersant.sh` in the «Komersant» folder. If it opens as text, right-click it and choose "Run as a Program". If there is no such item, allow it to run as a program in the file's properties. The game needs the ALSA sound library, and it is usually already on the system. If the game does not start, on Ubuntu or Debian install the library: `sudo apt install libasound2t64`, or on older releases `sudo apt install libasound2`.
 5. The game opens in an 80 × 25 terminal window. If the window is too small, make it larger and start the game again. High scores are saved automatically.
 
@@ -96,7 +96,7 @@ You can check a download against the `SHA256SUMS` file on the same page.
 
 ### Install from source
 
-You need [Rust](https://rustup.rs) (rustup installs the right version itself) and a terminal with UTF-8, colours and a font with box and shade characters (░▒▓), at least 80 × 25. Tested on macOS and Linux (Ubuntu 24.04); Windows is planned.
+You need [Rust](https://rustup.rs) (rustup installs the right version itself) and a terminal with UTF-8, colours and a font with box and shade characters (░▒▓), at least 80 × 25. Tested on macOS and Linux (Ubuntu 24.04). On Windows the game builds and passes the automated checks, but no one has tried it by hand yet.
 
 On Linux (Ubuntu or Debian), first install git, curl, the build tools and the ALSA sound library:
 
