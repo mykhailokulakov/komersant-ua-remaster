@@ -132,8 +132,16 @@ jobs:
           timeout 60 cmd //c 'pkg\Komersant\Komersant.bat' < /dev/null > smoke.txt 2>&1 || s=$?
           echo "launcher exit: ${s:-0}"
           cat smoke.txt
-          [ "${s:-0}" != 124 ] || { echo "::error::the game did not end without a console"; exit 1; }
-          grep -q 'Гра завершилася з помилкою' smoke.txt || { echo "::error::the launcher did not print its error line"; exit 1; }
+          n=$({ grep -o '▒' smoke.txt || true; } | wc -l)
+          echo "shade cells drawn: $n"
+          t=$(tasklist //NH //FI "IMAGENAME eq komersant.exe")
+          case $t in *komersant.exe*) echo "komersant.exe still running, killed"; taskkill //F //IM komersant.exe ;; esac
+          t=$(tasklist //NH //FI "IMAGENAME eq komersant.exe")
+          case $t in *komersant.exe*) echo "::error::komersant.exe is still running"; exit 1 ;; esac
+          if grep -q 'Замалий' smoke.txt; then echo "::error::the game said the console is too small"; exit 1; fi
+          [ "$n" -ge 1000 ] || { echo "::error::no opening picture"; exit 1; }
+          [ "${s:-0}" = 124 ] || { echo "::error::the game ended by itself (exit ${s:-0})"; exit 1; }
+          [ "$(shopt -s dotglob; set -- pkg/Komersant/*; echo $#)" -eq 2 ] || { echo "::error::the game wrote into the package folder"; exit 1; }
           f=komersant-$TAG-windows-x86_64.zip
           (cd pkg && 7z a -tzip -bd "../$f" Komersant)
           sha=$(sha256sum "$f" | cut -d' ' -f1)
